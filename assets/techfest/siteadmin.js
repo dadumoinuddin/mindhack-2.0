@@ -114,11 +114,16 @@
 
   /* ── Data ────────────────────────────────────────────────── */
   async function load() {
+    if (state.preview) { applyData(demoCategories(), new Date().toISOString()); return; }
     const { ok, status, data } = await api("/api/siteadmin/registrations");
     if (status === 401) { showLogin(); return; }
     if (!ok) { toast(data.message || "Could not load registrations."); return; }
-    state.categories = data.categories || [];
-    state.generatedAt = data.generated_at;
+    applyData(data.categories || [], data.generated_at);
+  }
+
+  function applyData(categories, generatedAt) {
+    state.categories = categories;
+    state.generatedAt = generatedAt;
     if (!state.categories.some((c) => c.key === state.active)) state.active = state.categories[0]?.key;
     showApp();
     $("stamp").textContent = `Updated ${fmtDate(state.generatedAt)} IST`;
@@ -512,7 +517,7 @@
     doc.setFont("helvetica", "normal");
     doc.setFontSize(11);
     doc.setTextColor(...SOFT);
-    doc.text(pdfText(`Generated ${stamp}  |  Hackathon + Techfest arenas`), M, 130);
+    doc.text(pdfText(`Generated ${stamp}  |  Hackathon + Techfest arenas${state.preview ? "  |  DEMO DATA" : ""}`), M, 130);
     doc.setDrawColor(...INK);
     doc.setLineWidth(2);
     doc.line(M, 146, PW - M, 146);
@@ -636,8 +641,74 @@
     }, 20);
   });
 
+  /* ── Demo mode (GitHub Pages only) ─────────────────────────
+     Static hosting has no server, so there is no real data and nothing to protect:
+     the ledger opens without a login and shows a few demo registrations per board.
+     Every feature (tabs, chart, search, drawer, PDF) works as normal.
+     Real servers (python server.py) keep the password and show real data. */
+  const DEMO = {
+    hackathon: { name: "MindHack AI Hackathon", prefix: "MH26-D", teams: [
+      ["Byte Bandits", "Aarav Mehta", "ICEAS Bangalore", 4, "AI / Machine Learning"],
+      ["Neural Nomads", "Diya Raman", "RV College of Engineering", 3, "HealthTech"],
+      ["Chain Reaction", "Kabir Shah", "PES University", 5, "Web3 / Blockchain"],
+      ["Green Pixels", "Meera Iyer", "BMS College of Engineering", 2, "Open Innovation"],
+    ] },
+    "prompt-engineering": { name: "Prompt Engineering", prefix: "TFPE-D", teams: [
+      ["Token Tamers", "Rohan Das", "ICEAS Bangalore", 2],
+      ["Context Kings", "Ananya Rao", "Christ University", 3],
+      ["Zero Shot Squad", "Vikram Nair", "RV College of Engineering", 2],
+    ] },
+    "robo-race": { name: "Robo Race Grand Prix", prefix: "TFRR-D", teams: [
+      ["Torque Titans", "Riya Menon", "ICEAS Bangalore", 4],
+      ["Circuit Breakers", "Arjun Kulkarni", "MS Ramaiah Institute of Technology", 3],
+      ["Line Followers", "Sneha Pillai", "PES University", 4],
+      ["Gear Shift", "Farhan Ali", "Dayananda Sagar College", 5],
+    ] },
+    crickverse: { name: "Crickverse", prefix: "TFCV-D", teams: [
+      ["Six Sigma", "Ishaan Gupta", "ICEAS Bangalore", 5],
+      ["Boundary Hunters", "Kavya Reddy", "Jain University", 4],
+      ["Googly Gang", "Nikhil Joshi", "BMS College of Engineering", 3],
+    ] },
+  };
+  const DEMO_MATES = ["Aditi Sharma", "Rahul Verma", "Pooja Hegde", "Sameer Khan", "Tanvi Desai", "Varun Bhat"];
+
+  function demoCategories() {
+    const now = Date.now();
+    return Object.entries(DEMO).map(([key, cat]) => ({
+      key, name: cat.name,
+      rows: cat.teams.map(([team, leader, college, size, track], i) => {
+        const slug = team.toLowerCase().replace(/[^a-z]+/g, "");
+        return {
+          id: `${cat.prefix}${String(i + 1).padStart(3, "0")}`,
+          created_at: new Date(now - ((i + 1) * 7 + key.length) * 3600000).toISOString(),
+          team_name: team,
+          team_size: size,
+          primary_email: `${slug}@example.com`,
+          leader_name: leader,
+          leader_phone: `+91 90000 0${String(10 + i * 7 + key.length).padStart(4, "0")}`,
+          college,
+          teammates: DEMO_MATES.slice(i % 2, i % 2 + size - 1).map((n) => ({ name: n, email: `${n.split(" ")[0].toLowerCase()}.${slug}@example.com` })),
+          status: "SUBMITTED",
+          ...(key === "hackathon" ? {
+            track, registration_status: i % 2 ? "CONFIRMED" : "PAYMENT_PENDING", payment_status: i % 2 ? "PAID" : "PENDING",
+            project_summary: `${team} is building a ${track.toLowerCase()} solution for campus problems. (Demo entry.)`,
+          } : {}),
+        };
+      }),
+    }));
+  }
+
+  function enterDemo() {
+    state.preview = true;
+    $("logout-btn").style.display = "none";           // no login to sign out of
+    const mid = document.querySelector(".dateline span:nth-child(2)");
+    if (mid) mid.textContent = "Demo data · GitHub Pages preview";
+    load();
+  }
+
   /* ── Boot ────────────────────────────────────────────────── */
   (async function boot() {
+    if (location.hostname.endsWith("github.io") && !window.TF_API_BASE) { enterDemo(); return; }
     try {
       const { data, noBackend } = await api("/api/siteadmin/session");
       if (noBackend) showLogin(STATIC_HINT);
