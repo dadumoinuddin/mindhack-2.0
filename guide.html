@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MindHack 2.0 — Rules & Eligibility, How to Participate, and Frequently Asked Questions." />
+  <meta name="theme-color" content="#000000" />
+
+  <title>MindHack 2.0 — Guidelines, Rules &amp; FAQs</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── Guide Page Custom Layout & Tab Styles ── */
+    .guide-page-hero {
+      position: relative;
+      padding-top: calc(var(--nav-height) + 3rem);
+      padding-bottom: clamp(3rem, 6vw, 4.5rem);
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(38, 11, 104, 0.45) 0%, transparent 70%),
+        radial-gradient(circle 450px at 50% 35%, rgba(76, 93, 215, 0.16) 0%, transparent 65%),
+        #000000;
+      border-bottom: 1px solid rgba(76, 93, 215, 0.18);
+    }
+
+    .guide-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--beige-500);
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 1.15rem;
+      border-radius: 9999px;
+      background: rgba(241, 239, 247, 0.05);
+      border: 1px solid rgba(241, 239, 247, 0.14);
+    }
+
+    .guide-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple-400);
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.8);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .guide-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--off-white);
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin: 0 auto 1rem auto;
+      max-width: 900px;
+      line-height: 1.15;
+    }
+
+    .guide-hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: var(--gray-soft);
+      max-width: 680px;
+      margin: 0 auto 2.25rem auto;
+      line-height: 1.6;
+    }
+
+    /* Quick jump tab pill bar */
+    .guide-quick-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      background: rgba(15, 7, 32, 0.7);
+      border: 1px solid rgba(76, 93, 215, 0.25);
+      border-radius: 9999px;
+      padding: 0.45rem 0.6rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .guide-tab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-soft);
+      padding: 0.65rem 1.35rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .guide-tab-link:hover,
+    .guide-tab-link.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(114, 92, 255, 0.35) 0%, rgba(76, 93, 215, 0.35) 100%);
+      box-shadow: 0 0 16px rgba(114, 92, 255, 0.3);
+    }
+
+    /* FAQ interactive search input */
+    .faq-search-box {
+      max-width: 580px;
+      margin: 0 auto 2.5rem auto;
+      position: relative;
+    }
+
+    .faq-search-input {
+      width: 100%;
+      padding: 1rem 1.25rem 1rem 3rem;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      background: rgba(38, 11, 104, 0.18);
+      border: 1px solid rgba(76, 93, 215, 0.28);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      outline: none;
+      transition: all 0.25s ease;
+      box-sizing: border-box;
+    }
+
+    .faq-search-input:focus {
+      border-color: rgba(167, 139, 250, 0.7);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+      background: rgba(38, 11, 104, 0.3);
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 1.15rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-soft);
+      pointer-events: none;
+    }
+
+    /* Still have questions banner */
+    .guide-contact-card {
+      margin-top: 3.5rem;
+      padding: clamp(1.8rem, 3.5vw, 2.5rem);
+      background: rgba(38, 11, 104, 0.22);
+      border: 1px solid rgba(76, 93, 215, 0.25);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-contact-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple-400), transparent);
+    }
+
+    .guide-contact-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--off-white);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .guide-contact-desc {
+      font-family: var(--font-body);
+      color: var(--gray-soft);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+      .nav-inner-subpage {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--nav-height);
+        width: 100%;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+        gap: clamp(0.75rem, 1.5vw, 1.5rem);
+        box-sizing: border-box;
+      }
+
+      .nav-inner-subpage .nav-back-btn {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--off-white);
+        text-decoration: none;
+        padding: 0.52rem 1.15rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        white-space: nowrap;
+        transition: all 0.25s ease;
+        z-index: 2;
+      }
+
+        .nav-inner-subpage .nav-back-btn:hover {
+          background: rgba(114, 92, 255, 0.25);
+          border-color: rgba(167, 139, 250, 0.5);
+          transform: translateX(-3px);
+          color: #ffffff;
+        }
+
+        .nav-inner-subpage .nav-links {
+          position: static !important;
+          left: auto !important;
+          transform: none !important;
+          flex: 1 1 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(0.2rem, 0.6vw, 0.45rem);
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          white-space: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-inner-subpage .nav-links::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav-inner-subpage .nav-link {
+          padding: 0.45rem clamp(0.5rem, 0.8vw, 0.9rem);
+          font-family: var(--font-display);
+          font-size: clamp(0.68rem, 0.78vw, 0.75rem);
+          font-weight: 600;
+          color: var(--gray-soft);
+          border-radius: var(--radius-xs);
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          white-space: nowrap;
+          transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .nav-inner-subpage .nav-link:hover,
+        .nav-inner-subpage .nav-link.active {
+          color: var(--beige-500);
+          background: rgba(241, 239, 247, 0.08);
+        }
+
+        .nav-inner-subpage .nav-cta-btn {
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--font-display);
+          font-size: 0.76rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #ffffff;
+          text-decoration: none;
+          padding: 0.52rem 1.35rem;
+          border-radius: 9999px;
+          background: linear-gradient(135deg, var(--purple-700, #4C5DD7), var(--blue-500, #3B82F6));
+          box-shadow: 0 0 16px rgba(76, 93, 215, 0.45);
+          border: 1px solid rgba(167, 139, 250, 0.35);
+          white-space: nowrap;
+          transition: all 0.25s ease;
+          z-index: 2;
+        }
+
+        .nav-inner-subpage .nav-cta-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 24px rgba(139, 92, 246, 0.7);
+          border-color: rgba(245, 158, 11, 0.5);
+          color: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+          .nav-inner-subpage {
+            padding-inline: 1rem;
+            gap: 0.5rem;
+          }
+
+          .nav-inner-subpage .nav-back-btn {
+            padding: 0.42rem 0.85rem;
+            font-size: 0.7rem;
+          }
+
+          .nav-inner-subpage .nav-cta-btn {
+            padding: 0.42rem 1rem;
+            font-size: 0.72rem;
+          }
+
+          .nav-inner-subpage .nav-link {
+            padding: 0.35rem 0.55rem;
+            font-size: 0.65rem;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .nav-inner-subpage {
+            padding-inline: 0.5rem;
+            gap: 0.35rem;
+          }
+
+          .nav-inner-subpage .nav-back-btn {
+            padding: 0.35rem 0.65rem;
+            font-size: 0.65rem;
+          }
+
+          .nav-inner-subpage .nav-cta-btn {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.68rem;
+          }
+        }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+  ══════════════════════════════════════════════════════════ -->
+  <header class="nav-wrapper" id="navbar" role="banner">
+      <nav class="nav-inner nav-inner-subpage" aria-label="Main navigation">
+
+        <!-- Left: Back to Home -->
+        <a href="index.html" class="nav-back-btn" aria-label="Return to Homepage">
+          &larr; Back to Home
+        </a>
+
+        <!-- Center navigation links -->
+          <ul class="nav-links" role="list">
+            <li><a href="#rules" class="nav-link">Rules</a></li>
+            <li><a href="#how-to" class="nav-link">How to Join</a></li>
+            <li><a href="#faq" class="nav-link">FAQs</a></li>
+          </ul>
+
+          <!-- Right: Register CTA -->
+            <a href="register.html" class="nav-cta-btn" aria-label="Register for MindHack 2.0">
+              Register Now
+            </a>
+
+      </nav>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     GUIDE HERO SECTION
+  ══════════════════════════════════════════════════════════ -->
+  <section class="guide-page-hero">
+    <div class="container">
+      <div class="guide-hero-badge">
+        <span class="guide-badge-dot" aria-hidden="true"></span>
+        Official Event Handbook
+      </div>
+      <h1 class="guide-hero-title">Rules, Participation &amp; FAQs</h1>
+      <p class="guide-hero-subtitle">
+        Everything you need to know about competing, eligibility criteria, step-by-step participation flow, and answers
+        to common questions for MindHack 2.0.
+      </p>
+
+      <!-- Quick Jump Pill Tabs -->
+      <div class="guide-quick-nav" role="tablist" aria-label="Page Sections">
+        <a href="#rules" class="guide-tab-link active">
+          <span>&bull;</span> Rules &amp; Eligibility
+        </a>
+        <a href="#how-to" class="guide-tab-link">
+          <span>&bull;</span> How to Participate
+        </a>
+        <a href="#faq" class="guide-tab-link">
+          <span>&bull;</span> Frequently Asked Questions
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     1. RULES & ELIGIBILITY
+  ══════════════════════════════════════════════════════════ -->
+  <section class="section rules-section" id="rules" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Participation Guidelines</span>
+        <h2 class="section-title" id="rules-title">Rules &amp; Eligibility</h2>
+      </div>
+
+      <div class="rules-grid">
+        <!-- Block 1: Eligibility -->
+        <div class="rules-block">
+          <h3 class="rules-block-title">
+            <svg class="rule-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            Eligibility
+          </h3>
+          <ul class="rules-list" id="eligibility-list">
+            <li>Open to all undergraduate and postgraduate students from recognized colleges/universities.</li>
+            <li>Students must carry and present a valid college identity card at check-in.</li>
+            <li>Inter-college and cross-department teams are permitted and encouraged.</li>
+            <li>Each participant may register under only one team for MindHack 2.0.</li>
+            <li>Teams must consist of 2 to 5 enrolled student members.</li>
+          </ul>
+        </div>
+
+        <!-- Block 2: General Rules -->
+        <div class="rules-block">
+          <h3 class="rules-block-title">
+            <svg class="rule-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            General Rules
+          </h3>
+          <ul class="rules-list">
+            <li>All source code must be written during the official 24-hour hackathon window. Pre-built codebases are
+              strictly prohibited.</li>
+            <li>Use of standard open-source libraries, frameworks, and public APIs is permitted with proper attribution.
+            </li>
+            <li>Projects must directly address one of the announced domain problem statements.</li>
+            <li>Teams must present a functioning prototype or demonstrable proof-of-concept during final jury rounds.
+            </li>
+            <li>Plagiarism or intellectual property infringement will result in immediate disqualification.</li>
+            <li>All registered team members must be present during the final pitch and demo.</li>
+            <li>Decisions made by the jury and organizing committee are final and binding.</li>
+            <li>Participants must maintain professional, ethical, and respectful conduct at all times.</li>
+          </ul>
+        </div>
+
+        <!-- Block 3: Judging Criteria -->
+        <div class="rules-block">
+          <h3 class="rules-block-title">
+            <svg class="rule-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            Judging Criteria
+          </h3>
+          <ul class="rules-list">
+            <li><strong>Innovation (25%)</strong> — Originality, creative problem-solving, and novelty of approach.</li>
+            <li><strong>Technical Complexity (25%)</strong> — Depth of engineering, architecture, code quality, and
+              technical execution.</li>
+            <li><strong>Feasibility (20%)</strong> — Real-world practicality, viability, and scalability of the proposed
+              solution.</li>
+            <li><strong>Impact (20%)</strong> — Potential societal, industry, environmental, or economic value created.
+            </li>
+            <li><strong>Presentation (10%)</strong> — Clarity, demo quality, live presentation, and Q&amp;A defense.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     2. HOW TO PARTICIPATE
+  ══════════════════════════════════════════════════════════ -->
+  <section class="section how-section" id="how-to" aria-labelledby="how-title" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Getting Started</span>
+        <h2 class="section-title" id="how-title">How to Participate</h2>
+        <p class="section-subtitle">Follow these five simple steps to compete in MindHack 2.0.</p>
+      </div>
+
+      <ol class="steps-list" aria-label="Participation steps">
+        <li class="step-card">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div class="step-body">
+            <h3 class="step-title">Form Your Team</h3>
+            <p class="step-desc">
+              Assemble a team of 2 to 5 motivated students. Teams can be from the same institution or across different
+              colleges. Cross-department skillsets (developers, designers, domain specialists) are strongly encouraged.
+            </p>
+          </div>
+        </li>
+        <li class="step-card">
+          <div class="step-number" aria-hidden="true">02</div>
+          <div class="step-body">
+            <h3 class="step-title">Complete Online Registration</h3>
+            <p class="step-desc">
+              Register your team through our official registration portal. Provide team details, member contact info,
+              and college affiliations before the registration deadline.
+            </p>
+          </div>
+        </li>
+        <li class="step-card">
+          <div class="step-number" aria-hidden="true">03</div>
+          <div class="step-body">
+            <h3 class="step-title">Choose a Challenge Domain</h3>
+            <p class="step-desc">
+              Explore the released problem tracks (AI/ML, Web3, FinTech, Healthcare, Smart Cities, Open Innovation) and
+              select the domain best suited to your team's strengths.
+            </p>
+          </div>
+        </li>
+        <li class="step-card">
+          <div class="step-number" aria-hidden="true">04</div>
+          <div class="step-body">
+            <h3 class="step-title">Submit Your Abstract</h3>
+            <p class="step-desc">
+              Draft and submit a concise project abstract detailing your problem analysis, proposed technical
+              architecture, and anticipated impact. Shortlisted teams will be invited to the on-site hackathon.
+            </p>
+          </div>
+        </li>
+        <li class="step-card">
+          <div class="step-number" aria-hidden="true">05</div>
+          <div class="step-body">
+            <h3 class="step-title">Hack &amp; Present to the Jury</h3>
+            <p class="step-desc">
+              Arrive at the arena for 24 hours of non-stop building, attend expert mentorship checkpoints, deploy your
+              working demo, and present to our esteemed panel of jury judges.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     3. FREQUENTLY ASKED QUESTIONS
+  ══════════════════════════════════════════════════════════ -->
+  <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Got Questions?</span>
+        <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">
+          Find instant answers to common questions about eligibility, logistics, equipment, and judging.
+        </p>
+      </div>
+
+      <!-- FAQ Search Filter -->
+      <div class="faq-search-box">
+        <svg class="faq-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="faq-search" class="faq-search-input"
+          placeholder="Search questions (e.g., team size, fees, food, laptops)..." aria-label="Search FAQs" />
+      </div>
+
+      <!-- FAQ Accordion List -->
+      <div class="faq-list" id="faq-list" role="list">
+        <!-- Item 1 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>Who can participate in MindHack 2.0?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>MindHack 2.0 is open to all undergraduate and postgraduate students from recognized colleges and
+              universities. Participants must carry a valid college ID card. Inter-college and cross-department teams
+              are warmly welcomed.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is the permitted team size?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Teams must consist of a minimum of 2 and a maximum of 5 members. Solo participation is not permitted to
+              encourage collaborative engineering and team synergy.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is the registration fee?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Registration details, including any nominal fee and waivers, will be published on our portal upon
+              official announcement. Follow our announcements for early updates.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>Do I need to know a specific technology stack?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No! Teams are free to leverage any programming languages, frameworks, cloud platforms, or hardware tools.
+              Your project will be evaluated on innovation, execution quality, and problem relevance, not specific
+              language choices.</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>Will food, refreshments, and accommodation be provided?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Complimentary meals, continuous midnight refreshments, snacks, energy drinks, and designated
+              rest/breakout zones will be provided on-site throughout the 24-hour event.</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>What should participants bring to the venue?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Every participant must bring their laptop, chargers, extension cords, government/college ID card, and any
+              specific IoT or hardware kits their project requires. Wi-Fi and power strips will be provided.</p>
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>How will projects be evaluated?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Projects are evaluated by a panel of industry experts across five core criteria: Innovation (25%),
+              Technical Complexity (25%), Feasibility (20%), Practical Impact (20%), and Live Presentation/Demo (10%).
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false">
+            <span>Will mentors be available during the hackathon?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! Industry mentors and academic advisors will conduct periodic checkpoint rounds throughout the
+              24-hour hackathon to review progress, unblock technical issues, and provide guidance.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Still have questions card -->
+      <div class="guide-contact-card">
+        <h3 class="guide-contact-title">Still Have Questions?</h3>
+        <p class="guide-contact-desc">
+          Can't find the answers you're looking for? Reach out directly to our organizing team.
+        </p>
+        <a href="index.html#contact" class="btn btn-outline">
+          Contact Organizers &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand footer-nav-brand">
+            <span class="brand-icon" aria-hidden="true">⟨/⟩</span>
+            <span class="brand-text">MindHack <span class="brand-version">2.0</span></span>
+          </a>
+          <p class="footer-tagline">Hack the Future. Build the Impossible.</p>
+        </div>
+
+        <nav class="footer-links-group" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Main Site</h4>
+            <ul role="list">
+              <li><a href="index.html#hero">Home</a></li>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="index.html#highlights">Highlights</a></li>
+              <li><a href="domains.html">Hackathon Domains</a></li>
+              <li><a href="prizes.html">Prizes</a></li>
+              <li><a href="hackathon.html#timeline">Timeline</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Guidelines</h4>
+            <ul role="list">
+              <li><a href="#rules">Rules &amp; Eligibility</a></li>
+              <li><a href="#how-to">How to Participate</a></li>
+              <li><a href="#faq">Frequently Asked Questions</a></li>
+              <li><a href="register.html">Register Now</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Connect</h4>
+            <ul role="list">
+              <li><a href="sponsors.html">Sponsors</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+              <li><a href="admin-login.html">Admin Login</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="footer-year">2026</span> MindHack 2.0. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    // FAQ Accordion functionality
+    document.addEventListener("DOMContentLoaded", () => {
+      // Smooth scroll for hash links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+          const targetId = this.getAttribute("href").slice(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            const navHeight = 72;
+            const topPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({ top: topPos, behavior: "smooth" });
+            // Update active tab in quick nav
+            document.querySelectorAll(".guide-tab-link").forEach(tab => {
+              tab.classList.toggle("active", tab.getAttribute("href") === `#${targetId}`);
+            });
+          }
+        });
+      });
+
+      // FAQ accordion toggle
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(item => {
+        const btn = item.querySelector(".faq-question");
+        btn.addEventListener("click", () => {
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+          // Close others
+          faqItems.forEach(other => {
+            other.classList.remove("active");
+            other.querySelector(".faq-question")?.setAttribute("aria-expanded", "false");
+          });
+          // Toggle clicked
+          if (!isExpanded) {
+            item.classList.add("active");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      // FAQ search filter
+      const searchInput = document.getElementById("faq-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          faqItems.forEach(item => {
+            const question = item.querySelector(".faq-question span")?.textContent.toLowerCase() || "";
+            const answer = item.querySelector(".faq-answer p")?.textContent.toLowerCase() || "";
+            if (question.includes(query) || answer.includes(query)) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        });
+      }
+
+      // Handle anchor on initial page load (e.g. guide.html#rules, guide.html#how-to, guide.html#faq)
+      if (window.location.hash) {
+        const hash = window.location.hash.slice(1);
+        const target = document.getElementById(hash);
+        if (target) {
+          setTimeout(() => {
+            const navHeight = 76;
+            const topPos = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({ top: topPos, behavior: "smooth" });
+            document.querySelectorAll(".guide-tab-link").forEach(tab => {
+              tab.classList.toggle("active", tab.getAttribute("href") === `#${hash}`);
+            });
+          }, 150);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

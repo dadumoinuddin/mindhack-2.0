@@ -1,0 +1,10 @@
+# Private data — never publish
+data/
+storage/
+.env
+*.db
+
+# Local / generated
+__pycache__/
+*.pyc
+.temp_chrome_admin/

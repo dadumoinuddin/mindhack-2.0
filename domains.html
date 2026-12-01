@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MindHack 2.0 — Hackathon Domains and Challenge Tracks: AI/ML, Web3, HealthTech, CleanTech, EdTech, and Cybersecurity." />
+  <meta name="theme-color" content="#000000" />
+
+  <title>MindHack 2.0 — Hackathon Domains</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--nav-height) + 3.2rem);
+      padding-bottom: clamp(3rem, 6vw, 4.5rem);
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(38, 11, 104, 0.45) 0%, transparent 70%),
+        radial-gradient(circle 450px at 50% 35%, rgba(76, 93, 215, 0.16) 0%, transparent 65%),
+        #000000;
+      border-bottom: 1px solid rgba(76, 93, 215, 0.18);
+    }
+
+    .page-hero-badge {
+      display: none !important;
+    }
+
+    .domain-status-tag {
+      display: none !important;
+    }
+
+    .page-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple-400);
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.8);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .page-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--off-white);
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin: 0 auto 1rem auto;
+      max-width: 900px;
+      line-height: 1.15;
+    }
+
+    .page-hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: var(--gray-soft);
+      max-width: 680px;
+      margin: 0 auto 1.5rem auto;
+      line-height: 1.6;
+    }
+
+      .nav-inner-subpage {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--nav-height);
+        width: 100%;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+        gap: clamp(0.75rem, 1.5vw, 1.5rem);
+        box-sizing: border-box;
+      }
+
+      .nav-inner-subpage .nav-back-btn {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--off-white);
+        text-decoration: none;
+        padding: 0.52rem 1.15rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        white-space: nowrap;
+        transition: all 0.25s ease;
+        z-index: 2;
+      }
+
+        .nav-inner-subpage .nav-back-btn:hover {
+          background: rgba(114, 92, 255, 0.25);
+          border-color: rgba(167, 139, 250, 0.5);
+          transform: translateX(-3px);
+          color: #ffffff;
+        }
+
+        .nav-inner-subpage .nav-links {
+          position: static !important;
+          left: auto !important;
+          transform: none !important;
+          flex: 1 1 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(0.2rem, 0.6vw, 0.45rem);
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          white-space: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-inner-subpage .nav-links::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav-inner-subpage .nav-link {
+          padding: 0.45rem clamp(0.5rem, 0.8vw, 0.9rem);
+          font-family: var(--font-display);
+          font-size: clamp(0.68rem, 0.78vw, 0.75rem);
+          font-weight: 600;
+          color: var(--gray-soft);
+          border-radius: var(--radius-xs);
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          white-space: nowrap;
+          transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .nav-inner-subpage .nav-link:hover,
+        .nav-inner-subpage .nav-link.active {
+          color: var(--beige-500);
+          background: rgba(241, 239, 247, 0.08);
+        }
+
+        .nav-inner-subpage .nav-cta-btn {
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--font-display);
+          font-size: 0.76rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #ffffff;
+          text-decoration: none;
+          padding: 0.52rem 1.35rem;
+          border-radius: 9999px;
+          background: linear-gradient(135deg, var(--purple-700, #4C5DD7), var(--blue-500, #3B82F6));
+          box-shadow: 0 0 16px rgba(76, 93, 215, 0.45);
+          border: 1px solid rgba(167, 139, 250, 0.35);
+          white-space: nowrap;
+          transition: all 0.25s ease;
+          z-index: 2;
+        }
+
+        .nav-inner-subpage .nav-cta-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 24px rgba(139, 92, 246, 0.7);
+          border-color: rgba(245, 158, 11, 0.5);
+          color: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+          .nav-inner-subpage {
+            padding-inline: 1rem;
+            gap: 0.5rem;
+          }
+
+          .nav-inner-subpage .nav-back-btn {
+            padding: 0.42rem 0.85rem;
+            font-size: 0.7rem;
+          }
+
+          .nav-inner-subpage .nav-cta-btn {
+            padding: 0.42rem 1rem;
+            font-size: 0.72rem;
+          }
+
+          .nav-inner-subpage .nav-link {
+            padding: 0.35rem 0.55rem;
+            font-size: 0.65rem;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .nav-inner-subpage {
+            padding-inline: 0.5rem;
+            gap: 0.35rem;
+          }
+
+          .nav-inner-subpage .nav-back-btn {
+            padding: 0.35rem 0.65rem;
+            font-size: 0.65rem;
+          }
+
+          .nav-inner-subpage .nav-cta-btn {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.68rem;
+          }
+        }
+
+        .domain-full-card {
+          background: rgba(38, 11, 104, 0.22);
+          border: 1px solid rgba(76, 93, 215, 0.22);
+          border-radius: var(--radius-md);
+          padding: clamp(1.75rem, 3vw, 2.5rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .domain-full-card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 15%;
+          right: 15%;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, var(--purple-400), var(--blue-500), transparent);
+          opacity: 0.7;
+          transition: opacity 0.25s ease, left 0.25s ease, right 0.25s ease;
+        }
+
+        .domain-full-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(139, 92, 246, 0.55);
+          box-shadow: 0 14px 36px rgba(5, 2, 10, 0.6), 0 0 24px rgba(139, 92, 246, 0.16);
+        }
+
+        .domain-full-card:hover::before {
+          left: 5%;
+          right: 5%;
+          opacity: 1;
+        }
+
+        .domain-tags-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-top: 1.25rem;
+        }
+
+        .domain-pill-tag {
+          font-family: var(--font-display);
+          font-size: 0.68rem;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 0.3rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(76, 93, 215, 0.15);
+          border: 1px solid rgba(76, 93, 215, 0.25);
+          color: var(--beige-400);
+        }
+
+        .domains-callout-card {
+          margin-top: 4rem;
+          padding: clamp(2rem, 4vw, 3rem);
+          background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(38, 11, 104, 0.35) 0%, rgba(13, 7, 28, 0.6) 50%, #000000 100%);
+          border: 1px solid rgba(76, 93, 215, 0.25);
+          border-radius: var(--radius-lg);
+          text-align: center;
+          box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+          position: relative;
+          overflow: hidden;
+        }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+  ══════════════════════════════════════════════════════════ -->
+  <header class="nav-wrapper" id="navbar" role="banner">
+      <nav class="nav-inner nav-inner-subpage" aria-label="Main navigation">
+
+        <!-- Left: Back to Home -->
+        <a href="index.html" class="nav-back-btn" aria-label="Return to Homepage">
+          &larr; Back to Home
+        </a>
+
+        <!-- Center navigation links -->
+          <ul class="nav-links" role="list">
+            <li><a href="domains.html" class="nav-link active">Hackathon Domains</a></li>
+            <li><a href="prizes.html" class="nav-link">Prizes</a></li>
+            <li><a href="sponsors.html" class="nav-link">Sponsors</a></li>
+            <li><a href="guide.html" class="nav-link">Guidelines</a></li>
+          </ul>
+
+          <!-- Right: Register CTA -->
+            <a href="register.html" class="nav-cta-btn" aria-label="Register for MindHack 2.0">
+              Register Now
+            </a>
+
+      </nav>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     HERO SECTION
+  ══════════════════════════════════════════════════════════ -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Hackathon Domains</h1>
+      <p class="page-hero-subtitle">
+        Six technological frontiers. Choose the problem statement that matches your team's skillset, passion, and vision
+        to build transformative solutions.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     DOMAINS GRID
+  ══════════════════════════════════════════════════════════ -->
+  <section class="section domains-page-section" style="padding-block: clamp(48px, 6vw, 80px);">
+    <div class="container">
+
+      <div class="domains-grid" id="domains-grid"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem);">
+
+        <!-- Track 01 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                01</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              Artificial Intelligence &amp; Machine Learning</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Architect intelligent systems, autonomous agents, computer vision pipelines, natural language models, and
+              predictive algorithms solving complex industry and community challenges.
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">GenAI &amp; LLMs</span>
+            <span class="domain-pill-tag">Neural Nets</span>
+            <span class="domain-pill-tag">Computer Vision</span>
+            <span class="domain-pill-tag">Predictive Analytics</span>
+          </div>
+        </article>
+
+        <!-- Track 02 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                02</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              Web3 &amp; Decentralised Technologies</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Explore trustless decentralized architectures, smart contract security, zero-knowledge proofs, DeFi
+              protocols, and decentralized physical infrastructure networks (DePIN).
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">Smart Contracts</span>
+            <span class="domain-pill-tag">DeFi &amp; DAOs</span>
+            <span class="domain-pill-tag">Zero Knowledge</span>
+            <span class="domain-pill-tag">Cross-Chain</span>
+          </div>
+        </article>
+
+        <!-- Track 03 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                03</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              HealthTech &amp; MedTech</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Develop innovative digital health solutions: remote clinical diagnostics, patient monitoring wearables,
+              mental wellness assistants, and equitable healthcare delivery systems.
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">Telemedicine</span>
+            <span class="domain-pill-tag">IoT Wearables</span>
+            <span class="domain-pill-tag">Diagnostic AI</span>
+            <span class="domain-pill-tag">EMR Systems</span>
+          </div>
+        </article>
+
+        <!-- Track 04 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                04</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              Sustainability &amp; CleanTech</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Engineer software and hardware prototypes for carbon tracking, renewable energy grid balancing, urban
+              waste reduction, precision agriculture, and climate resilience.
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">Carbon Tracking</span>
+            <span class="domain-pill-tag">Clean Energy</span>
+            <span class="domain-pill-tag">Smart Agriculture</span>
+            <span class="domain-pill-tag">Circular Economy</span>
+          </div>
+        </article>
+
+        <!-- Track 05 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                05</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              EdTech &amp; Social Impact</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Reimagine democratized education, personalized learning agents, accessibility software for disabled
+              individuals, rural digital literacy, and community emergency response networks.
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">Accessible Tech</span>
+            <span class="domain-pill-tag">Adaptive Learning</span>
+            <span class="domain-pill-tag">Civic Tech</span>
+            <span class="domain-pill-tag">Inclusive UX</span>
+          </div>
+        </article>
+
+        <!-- Track 06 -->
+        <article class="domain-full-card">
+          <div>
+            <div class="domain-card-header"
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <span class="domain-track-label"
+                style="font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--blue-500); text-transform: uppercase;">Track
+                06</span>
+              <span class="domain-status-tag"
+                style="font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(76, 93, 215, 0.15); border: 1px solid rgba(76, 93, 215, 0.3); color: var(--purple-400);">CONFIRMED
+                TRACK</span>
+            </div>
+            <h2 class="domain-title"
+              style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.85rem; line-height: 1.3;">
+              Cybersecurity &amp; Digital Privacy</h2>
+            <p class="domain-desc"
+              style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.65; margin: 0;">
+              Create defensive security tooling, identity verification without data leakage, vulnerability scanner
+              agents, encrypted messaging protocols, and critical infrastructure shields.
+            </p>
+          </div>
+          <div class="domain-tags-row">
+            <span class="domain-pill-tag">Zero Trust</span>
+            <span class="domain-pill-tag">Data Encryption</span>
+            <span class="domain-pill-tag">Threat Detection</span>
+            <span class="domain-pill-tag">Privacy Tech</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Problem Statements Callout -->
+      <div class="domains-callout-card">
+        <h3
+          style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--off-white); margin-bottom: 0.75rem;">
+          Ready to Tackle These Challenges?
+        </h3>
+        <p
+          style="font-family: var(--font-body); color: var(--gray-soft); font-size: 1rem; max-width: 620px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
+          Detailed problem statements and corporate challenge prompts will be released prior to the event. Register your
+          team now to receive prompt releases and resource toolkits.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="register.html" class="btn btn-primary" style="padding: 0.85rem 1.85rem; border-radius: 9999px;">
+            Register Your Team &rarr;
+          </a>
+          <a href="guide.html#rules" class="btn btn-outline" style="padding: 0.85rem 1.85rem; border-radius: 9999px;">
+            Review Hackathon Rules
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand footer-nav-brand">
+            <span class="brand-icon" aria-hidden="true">⟨/⟩</span>
+            <span class="brand-text">MindHack <span class="brand-version">2.0</span></span>
+          </a>
+          <p class="footer-tagline">Hack the Future. Build the Impossible.</p>
+        </div>
+
+        <nav class="footer-links-group" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul role="list">
+              <li><a href="index.html#hero">Home</a></li>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="index.html#highlights">Highlights</a></li>
+              <li><a href="domains.html">Domains</a></li>
+              <li><a href="prizes.html">Prizes</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Guidelines</h4>
+            <ul role="list">
+              <li><a href="guide.html#rules">Rules &amp; Eligibility</a></li>
+              <li><a href="guide.html#how-to">How to Participate</a></li>
+              <li><a href="guide.html#faq">FAQs</a></li>
+              <li><a href="sponsors.html">Sponsors</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Connect</h4>
+            <ul role="list">
+              <li><a href="index.html#contact">Contact</a></li>
+              <li><a href="register.html">Register</a></li>
+              <li><a href="admin-login.html">Admin Portal</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="footer-year">2026</span> MindHack 2.0. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="config.js"></script>
+</body>
+
+</html>

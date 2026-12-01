@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindHack 2.0 Techfest — Crickverse, a new three-round arena. Details coming soon; team registration open." />
+  <meta name="theme-color" content="#08060d" />
+  <title>Crickverse — MindHack 2.0 Techfest</title>
+
+  <link rel="icon" href="assets/techfest/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/techfest/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="assets/techfest/tf.css" />
+  <link rel="stylesheet" href="assets/techfest/tf-form.css" />
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+
+<body class="tf-body">
+
+  <header class="tf-nav" data-fade data-y="-20">
+    <ul class="tf-nav-links" role="list">
+      <li><a href="techfest.html" class="tf-nav-link tf-nav-home">&larr; Techfest</a></li>
+      <li class="tf-hide-sm"><a href="#overview" class="tf-nav-link">Overview</a></li>
+      <li class="tf-hide-sm"><a href="#rounds" class="tf-nav-link">Rounds</a></li>
+      <li class="tf-hide-xs"><a href="techfest.html#arenas" class="tf-nav-link">All arenas</a></li>
+    </ul>
+    <a href="#register" class="tf-pill">Register</a>
+  </header>
+
+  <main>
+    <section class="tf-hero" aria-labelledby="arena-title">
+      <div class="tf-hero-top">
+        <span class="tf-eyebrow" data-fade data-delay="0.05">Techfest &nbsp;//&nbsp; Arena 03 &nbsp;//&nbsp; Coming soon</span>
+        <h1 class="tf-heading tf-hero-title tf-hero-title--fit" id="arena-title" data-fade data-delay="0.15" data-y="40">Crickverse</h1>
+      </div>
+
+      <canvas class="tf-hero-canvas" data-scene="crick" aria-hidden="true"></canvas>
+      <div class="tf-hero-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <div class="tf-hero-bottom">
+        <p class="tf-hero-lede" data-fade data-delay="0.35" data-y="20">Three rounds. One winner. The rest is under wraps — for now.</p>
+        <div class="tf-hero-actions" data-fade data-delay="0.5" data-y="20">
+          <a href="#register" class="tf-pill" data-magnet="60" data-strength="5">Register now</a>
+          <a href="#rounds" class="tf-ghost">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-statement" id="overview" aria-labelledby="ov-title" style="min-height: auto;">
+      <h2 class="tf-heading tf-heading--xl" id="ov-title" data-fade data-y="40">Overview</h2>
+      <p class="tf-reveal-text" data-reveal-text>
+        Crickverse is a brand-new arena joining MindHack 2.0 Techfest — a game played across three rounds. The
+        organisers are finalising the format, rules and round details, and will reveal everything soon. Register
+        your team now to be first in line when the gates open.
+      </p>
+      <div class="tf-facts" data-fade data-delay="0.1">
+        <div class="tf-fact"><div class="tf-fact-label">Format</div><div class="tf-fact-value">3 rounds</div></div>
+        <div class="tf-fact"><div class="tf-fact-label">Team size</div><div class="tf-fact-value">2 – 5 members</div></div>
+        <div class="tf-fact"><div class="tf-fact-label">Rules</div><div class="tf-fact-value">To be announced</div></div>
+        <div class="tf-fact"><div class="tf-fact-label">Registration</div><div class="tf-fact-value">Open</div></div>
+      </div>
+    </section>
+
+    <section class="tf-light" id="rounds" aria-labelledby="rd-title">
+      <h2 class="tf-heading tf-heading--xl tf-heading--dark" id="rd-title" data-fade data-y="40">Three Rounds</h2>
+      <div class="tf-rounds-wrap" data-fade data-delay="0.1">
+        <div class="tf-rounds" aria-hidden="true">
+          <div class="tf-round">
+            <span class="tf-row-num">01</span>
+            <div><h3 class="tf-row-title">Round one</h3><p class="tf-row-desc">Details to be announced by the organisers.</p></div>
+          </div>
+          <div class="tf-round">
+            <span class="tf-row-num">02</span>
+            <div><h3 class="tf-row-title">Round two</h3><p class="tf-row-desc">Details to be announced by the organisers.</p></div>
+          </div>
+          <div class="tf-round">
+            <span class="tf-row-num">03</span>
+            <div><h3 class="tf-row-title">Round three</h3><p class="tf-row-desc">Details to be announced by the organisers.</p></div>
+          </div>
+        </div>
+        <div class="tf-rounds-veil" role="status">
+          <strong>Coming soon</strong>
+          <span>Round details to be announced</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-register" id="register" aria-labelledby="reg-title">
+      <div class="tf-register-head">
+        <h2 class="tf-heading tf-heading--xl" id="reg-title" data-fade data-y="40">Register</h2>
+        <p data-fade data-delay="0.1">Crickverse · team registration — format details will be emailed once announced</p>
+      </div>
+      <div data-arena-form="crickverse" data-arena-name="Crickverse" data-min="2" data-max="5"></div>
+    </section>
+  </main>
+
+  <footer class="tf-footer" role="contentinfo">
+    <div class="tf-footer-grid">
+      <div>
+        <a href="index.html" class="tf-footer-brand" style="color: var(--tf-ink);">MindHack <span>2.0</span></a>
+        <p class="tf-footer-tag">Hack the Future. Build the Impossible.</p>
+      </div>
+      <nav aria-label="Techfest arenas">
+        <h4>Techfest</h4>
+        <ul role="list">
+          <li><a href="techfest.html">All Arenas</a></li>
+          <li><a href="techfest-prompt.html">Prompt Engineering</a></li>
+          <li><a href="techfest-roborace.html">Robo Race Grand Prix</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Participate">
+        <h4>Participate</h4>
+        <ul role="list">
+          <li><a href="hackathon.html">Hackathon</a></li>
+          <li><a href="prizes.html">Prizes &amp; Rewards</a></li>
+          <li><a href="guide.html#rules">Rules &amp; Eligibility</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Connect">
+        <h4>Connect</h4>
+        <ul role="list">
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="guide.html#faq">FAQs</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="tf-footer-bottom">
+      <span>&copy; <span data-year>2026</span> MindHack 2.0. All rights reserved dev-vampmoin</span>
+      <span>Website under development. All details are subject to change.</span>
+    </div>
+  </footer>
+
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="assets/techfest/tf.js" defer></script>
+  <script src="assets/techfest/tf-form.js" defer></script>
+  <script src="assets/techfest/tf-3d.js" defer></script>
+</body>
+
+</html>

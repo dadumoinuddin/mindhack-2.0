@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register for MindHack 2.0 — Official College Hackathon Registration" />
+  <meta name="theme-color" content="#000000" />
+
+  <title>Register for MindHack 2.0</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Website Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Razorpay Checkout Script (Official SDK) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="reg-page-body">
+
+  <!-- Top Navigation Bar -->
+  <header class="reg-nav">
+    <a href="index.html" class="reg-nav-brand">
+      MINDHACK <span>2.0</span>
+    </a>
+    <a href="index.html" class="reg-nav-back">
+      <span>&larr;</span> Back to MindHack 2.0
+    </a>
+  </header>
+
+  <main class="reg-page-container">
+
+    <!-- Header Block -->
+    <div class="reg-header-block">
+      <div class="reg-eyebrow">Official Registration Portal</div>
+      <h1 class="reg-main-heading">REGISTER FOR MINDHACK 2.0</h1>
+      <p class="reg-main-subtitle">
+        Bring your ideas. Build solutions. Compete with innovators.
+      </p>
+    </div>
+
+    <!-- Alert / Message Banner -->
+    <div id="form-alert" class="form-alert-box" role="alert" aria-live="assertive">
+      <span id="alert-icon" class="alert-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      </span>
+      <div id="alert-content"></div>
+    </div>
+
+    <!-- Registration Form Shell -->
+    <form id="registration-form" class="reg-form-shell" novalidate enctype="multipart/form-data">
+
+      <!-- ========================================================
+           SECTION A: TEAM INFORMATION
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">A</span>
+          <h2 class="form-section-title">Team Information</h2>
+        </div>
+
+        <div class="form-grid-2">
+          <!-- 1. Primary Email -->
+          <div class="form-group">
+            <label for="primary_email" class="form-label">
+              Primary Team Contact Email <span class="req-star">*</span>
+            </label>
+            <input
+              type="email"
+              id="primary_email"
+              name="primary_email"
+              class="form-input"
+              placeholder="teamlead@college.edu"
+              required
+              autocomplete="email"
+            />
+            <span class="form-help-text">Used for all official hackathon updates and confirmations.</span>
+          </div>
+
+          <!-- 2. Team Name -->
+          <div class="form-group">
+            <label for="team_name" class="form-label">
+              Team Name <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="team_name"
+              name="team_name"
+              class="form-input"
+              placeholder="e.g. ByteCraft Innovations"
+              required
+              minlength="2"
+              maxlength="60"
+            />
+          </div>
+        </div>
+
+        <!-- 3. Team Size -->
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="team_size" class="form-label">
+            Team Size (Including Leader) <span class="req-star">*</span>
+          </label>
+          <select id="team_size" name="team_size" class="form-select" required>
+            <option value="2">2 Members (Team Leader + 1 Teammate)</option>
+            <option value="3">3 Members (Team Leader + 2 Teammates)</option>
+            <option value="4" selected>4 Members (Team Leader + 3 Teammates)</option>
+            <option value="5">5 Members (Team Leader + 4 Teammates)</option>
+          </select>
+          <span class="form-help-text">Minimum 2 members, maximum 5 members per team.</span>
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION B: TEAM LEADER INFORMATION
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">B</span>
+          <h2 class="form-section-title">Team Leader Information</h2>
+        </div>
+
+        <div class="form-grid-2">
+          <!-- 4. Leader Full Name -->
+          <div class="form-group">
+            <label for="leader_name" class="form-label">
+              Leader Full Name <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="leader_name"
+              name="leader_name"
+              class="form-input"
+              placeholder="Enter leader's full name"
+              required
+            />
+          </div>
+
+          <!-- 5. Leader Phone / WhatsApp -->
+          <div class="form-group">
+            <label for="leader_phone" class="form-label">
+              Leader Phone / WhatsApp <span class="req-star">*</span>
+            </label>
+            <input
+              type="tel"
+              id="leader_phone"
+              name="leader_phone"
+              class="form-input"
+              placeholder="+91 98765 43210"
+              required
+              autocomplete="tel"
+            />
+            <span class="form-help-text">Include country code for international numbers.</span>
+          </div>
+        </div>
+
+        <!-- 6. College / Organization -->
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="college" class="form-label">
+            College / University / Organization <span class="req-star">*</span>
+          </label>
+          <input
+            type="text"
+            id="college"
+            name="college"
+            class="form-input"
+            placeholder="e.g. National Institute of Technology"
+            required
+          />
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION C: TEAMMATES (DYNAMIC)
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">C</span>
+          <h2 class="form-section-title">Teammates</h2>
+        </div>
+        <p class="form-help-text" style="margin-bottom: 1rem;">
+          Both Name and Email are mandatory for each teammate. Fields dynamically adjust to your selected team size.
+        </p>
+
+        <!-- Dynamic Teammates Container -->
+        <div id="teammates-list" class="teammates-container">
+          <!-- Injected via JavaScript -->
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION D: HACKATHON TRACK SELECTION
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">D</span>
+          <h2 class="form-section-title">Hackathon Track <span class="req-star">*</span></h2>
+        </div>
+        <p class="form-help-text" style="margin-bottom: 1.25rem;">
+          Select one primary challenge track for your project.
+        </p>
+
+        <div class="track-selection-grid">
+          <!-- 1. AI / ML -->
+          <label>
+            <input type="radio" name="track" value="AI / Machine Learning" class="track-radio-input" required checked />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">AI / Machine Learning</div>
+            </div>
+          </label>
+
+          <!-- 2. Web3 / Blockchain -->
+          <label>
+            <input type="radio" name="track" value="Web3 / Blockchain" class="track-radio-input" required />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">Web3 / Blockchain</div>
+            </div>
+          </label>
+
+          <!-- 3. FinTech -->
+          <label>
+            <input type="radio" name="track" value="FinTech" class="track-radio-input" required />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">FinTech</div>
+            </div>
+          </label>
+
+          <!-- 4. HealthTech -->
+          <label>
+            <input type="radio" name="track" value="HealthTech" class="track-radio-input" required />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">HealthTech</div>
+            </div>
+          </label>
+
+          <!-- 5. Open Innovation -->
+          <label>
+            <input type="radio" name="track" value="Open Innovation" class="track-radio-input" required />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"></line><line x1="10" y1="22" x2="14" y2="22"></line><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">Open Innovation</div>
+            </div>
+          </label>
+
+          <!-- 6. Other -->
+          <label>
+            <input type="radio" name="track" value="Other" class="track-radio-input" id="track-other-radio" required />
+            <div class="track-card">
+              <div class="track-card-top">
+                <span class="track-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </span>
+                <span class="track-check-indicator"></span>
+              </div>
+              <div class="track-title">Other</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Conditional Other Track Input -->
+        <div id="other-track-field" class="other-track-wrapper">
+          <div class="form-group">
+            <label for="other_track" class="form-label">
+              Please specify your track <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="other_track"
+              name="other_track"
+              class="form-input"
+              placeholder="e.g. EdTech, AR/VR, CyberSecurity"
+            />
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION E: PROJECT INFORMATION
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">E</span>
+          <h2 class="form-section-title">Project Information</h2>
+        </div>
+
+        <!-- 9. Project Summary -->
+        <div class="form-group">
+          <label for="project_summary" class="form-label">
+            Project Idea / Summary <span class="req-star">*</span>
+          </label>
+          <textarea
+            id="project_summary"
+            name="project_summary"
+            class="form-textarea"
+            rows="6"
+            placeholder="Describe your proposed problem statement, architecture, tech stack, and impact..."
+            required
+            maxlength="2000"
+          ></textarea>
+          <div class="char-counter-bar">
+            <span id="char-counter">0</span> / 2000 characters
+          </div>
+        </div>
+
+        <!-- 10. PPT Presentation Upload -->
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label class="form-label">
+            Project Presentation (PPT) <span class="req-star">*</span>
+          </label>
+
+          <!-- Hidden native file input -->
+          <input
+            type="file"
+            id="ppt_file"
+            name="ppt_file"
+            accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            style="display: none;"
+            required
+          />
+
+          <!-- Drag and drop zone -->
+          <div id="ppt-dropzone" class="ppt-dropzone">
+            <div class="ppt-icon-halo">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <div class="ppt-dropzone-title">UPLOAD YOUR PROJECT PRESENTATION</div>
+            <div class="ppt-dropzone-desc">Drag & drop your presentation here, or browse from device</div>
+            <button type="button" id="browse-ppt-btn" class="ppt-browse-btn">Browse Files</button>
+            <div class="form-help-text" style="margin-top: 0.85rem;">
+              Accepted formats: <strong>.ppt, .pptx</strong> (Maximum size: <strong>10 MB</strong>)
+            </div>
+          </div>
+
+          <!-- Selected File Preview Badge -->
+          <div id="ppt-preview" class="ppt-file-preview">
+            <div class="ppt-file-info">
+              <span class="ppt-file-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </span>
+              <div>
+                <div id="ppt-filename" class="ppt-filename">filename.pptx</div>
+                <div id="ppt-filesize" class="ppt-filesize">2.4 MB • Ready for submission</div>
+              </div>
+            </div>
+            <button type="button" id="ppt-remove-btn" class="ppt-remove-btn">Replace</button>
+          </div>
+        </div>
+
+        <!-- 11. GitHub / Portfolio Link -->
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label for="github_url" class="form-label">
+            GitHub / Portfolio Link <span style="font-weight: normal; color: rgba(235,220,196,0.5);">(Optional)</span>
+          </label>
+          <input
+            type="url"
+            id="github_url"
+            name="github_url"
+            class="form-input"
+            placeholder="https://github.com/your-team/mindhack-project"
+          />
+          <span class="form-help-text">Links to prototypes, repositories, or designer portfolios.</span>
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION F: RULES AGREEMENT
+      ======================================================== -->
+      <section class="form-section-block">
+        <div class="form-section-header">
+          <span class="form-section-number">F</span>
+          <h2 class="form-section-title">Terms & Agreement</h2>
+        </div>
+
+        <label class="agreement-container">
+          <input type="checkbox" id="agreement" name="agreement" class="agreement-checkbox" required />
+          <span class="agreement-label">
+            I agree to follow the official hackathon rules, adhere to the code of conduct, and ensure all submitted work is original and built within the hackathon duration.
+          </span>
+        </label>
+      </section>
+
+
+      <!-- ========================================================
+           SECTION G: PAYMENT SECTION
+      ======================================================== -->
+      <div class="payment-section-card">
+        <div class="payment-header">
+          <h3 class="payment-title">COMPLETE YOUR REGISTRATION</h3>
+          <p class="payment-desc">Finalise your team entry and project submission for MindHack 2.0.</p>
+        </div>
+
+        <div class="payment-meta-grid">
+          <div class="payment-meta-box">
+            <div class="payment-meta-label">Registration Fee</div>
+            <div id="reg-fee-display" class="payment-meta-value">To Be Announced</div>
+          </div>
+          <div class="payment-meta-box">
+            <div class="payment-meta-label">Payment Status</div>
+            <div class="payment-meta-value">
+              <span id="payment-status-badge" class="payment-status-badge">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="payment-notice" class="payment-notice-box">
+          <span class="payment-notice-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </span>
+          <div>
+            The official registration fee will be confirmed by organizers. If fee is "To Be Announced", your registration and PPT presentation will be saved immediately with status <strong>PAYMENT_PENDING</strong>, and you will receive your unique Registration ID.
+          </div>
+        </div>
+
+        <div class="payment-actions">
+          <button type="submit" id="submit-btn" class="pay-now-btn">
+            <span id="btn-spinner" class="spinner-svg-icon" style="display: none;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+            </span>
+            <span id="btn-text">PAY NOW / SUBMIT REGISTRATION</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Registration Logic & Razorpay Client Handler -->
+  <script>
+    (function() {
+      // ── Central Configuration ───────────────────────────────
+      // Organizers can configure fees or retrieve from backend /api/config
+      const getApiBase = () => {
+        if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000")) {
+          return "http://localhost:5000";
+        }
+        return "";
+      };
+      const API_BASE = getApiBase();
+
+      const nativeFetch = window.fetch;
+      window.fetch = function(url, options = {}) {
+        if (typeof url === "string" && url.startsWith("/api/")) {
+          url = API_BASE + url;
+          options.credentials = options.credentials || "include";
+        }
+        return nativeFetch(url, options);
+      };
+
+      let CONFIG = {
+        fee: null, // null = TBA
+        fee_display: "To Be Announced",
+        gateway_ready: false,
+        razorpay_key_id: null,
+        max_file_size_mb: 10
+      };
+
+      const form = document.getElementById("registration-form");
+      const teamSizeSelect = document.getElementById("team_size");
+      const teammatesList = document.getElementById("teammates-list");
+      const otherTrackRadio = document.getElementById("track-other-radio");
+      const otherTrackField = document.getElementById("other-track-field");
+      const otherTrackInput = document.getElementById("other_track");
+      const projectSummary = document.getElementById("project_summary");
+      const charCounter = document.getElementById("char-counter");
+      const pptInput = document.getElementById("ppt_file");
+      const pptDropzone = document.getElementById("ppt-dropzone");
+      const browsePptBtn = document.getElementById("browse-ppt-btn");
+      const pptPreview = document.getElementById("ppt-preview");
+      const pptFilename = document.getElementById("ppt-filename");
+      const pptFilesize = document.getElementById("ppt-filesize");
+      const pptRemoveBtn = document.getElementById("ppt-remove-btn");
+      const alertBox = document.getElementById("form-alert");
+      const alertContent = document.getElementById("alert-content");
+      const submitBtn = document.getElementById("submit-btn");
+      const btnText = document.getElementById("btn-text");
+      const btnSpinner = document.getElementById("btn-spinner");
+      const feeDisplay = document.getElementById("reg-fee-display");
+
+      // ── Fetch Public Backend Config ─────────────────────────
+      async function fetchConfig() {
+        try {
+          const res = await fetch("/api/config");
+          if (res.ok) {
+            const data = await res.json();
+            CONFIG = Object.assign(CONFIG, data);
+            if (feeDisplay) {
+              feeDisplay.textContent = CONFIG.fee_display;
+            }
+            if (CONFIG.gateway_ready && CONFIG.fee > 0) {
+              btnText.textContent = `PAY ₹${CONFIG.fee} & REGISTER`;
+            } else {
+              btnText.textContent = "COMPLETE REGISTRATION";
+            }
+          }
+        } catch (e) {
+          console.warn("Could not reach /api/config. Operating in offline/static mode.", e);
+        }
+      }
+      fetchConfig();
+
+      // ── Render Dynamic Teammate Fields ──────────────────────
+      function renderTeammates() {
+        const teamSize = parseInt(teamSizeSelect.value, 10);
+        const teammateCount = teamSize - 1; // Leader is member #1
+
+        // Preserve already typed teammate values if possible
+        const existingData = [];
+        const existingCards = teammatesList.querySelectorAll(".teammate-card");
+        existingCards.forEach(card => {
+          const nameInput = card.querySelector(".mate-name");
+          const emailInput = card.querySelector(".mate-email");
+          if (nameInput || emailInput) {
+            existingData.push({
+              name: nameInput ? nameInput.value : "",
+              email: emailInput ? emailInput.value : ""
+            });
+          }
+        });
+
+        teammatesList.innerHTML = "";
+
+        for (let i = 1; i <= teammateCount; i++) {
+          const card = document.createElement("div");
+          card.className = "teammate-card";
+          const prev = existingData[i - 1] || { name: "", email: "" };
+
+          card.innerHTML = `
+            <div class="teammate-card-header">
+              <span class="teammate-badge">Teammate #${i}</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">
+                  Full Name <span class="req-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-input mate-name"
+                  placeholder="Teammate ${i} full name"
+                  value="${escapeHtml(prev.name)}"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">
+                  Email Address <span class="req-star">*</span>
+                </label>
+                <input
+                  type="email"
+                  class="form-input mate-email"
+                  placeholder="teammate${i}@college.edu"
+                  value="${escapeHtml(prev.email)}"
+                  required
+                />
+              </div>
+            </div>
+          `;
+          teammatesList.appendChild(card);
+        }
+      }
+
+      teamSizeSelect.addEventListener("change", renderTeammates);
+      renderTeammates(); // Initial call
+
+      // ── Track Selection & Other Track Field ─────────────────
+      document.querySelectorAll('input[name="track"]').forEach(radio => {
+        radio.addEventListener("change", function() {
+          if (this.value === "Other") {
+            otherTrackField.classList.add("show");
+            otherTrackInput.setAttribute("required", "required");
+            otherTrackInput.focus();
+          } else {
+            otherTrackField.classList.remove("show");
+            otherTrackInput.removeAttribute("required");
+            otherTrackInput.value = "";
+          }
+        });
+      });
+
+      // ── Character Counter for Project Summary ───────────────
+      projectSummary.addEventListener("input", function() {
+        const len = this.value.length;
+        charCounter.textContent = len;
+        if (len > 1900) {
+          charCounter.style.color = "#f87171";
+        } else {
+          charCounter.style.color = "rgba(235, 220, 196, 0.5)";
+        }
+      });
+
+      // ── Presentation PPT Upload (Drag & Drop + Browse) ──────
+      browsePptBtn.addEventListener("click", () => pptInput.click());
+      pptDropzone.addEventListener("click", (e) => {
+        if (e.target !== browsePptBtn) pptInput.click();
+      });
+
+      pptDropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        pptDropzone.classList.add("dragover");
+      });
+
+      pptDropzone.addEventListener("dragleave", () => {
+        pptDropzone.classList.remove("dragover");
+      });
+
+      pptDropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        pptDropzone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          handleFileSelection(e.dataTransfer.files[0]);
+        }
+      });
+
+      pptInput.addEventListener("change", () => {
+        if (pptInput.files && pptInput.files.length > 0) {
+          handleFileSelection(pptInput.files[0]);
+        }
+      });
+
+      pptRemoveBtn.addEventListener("click", () => {
+        pptInput.value = "";
+        pptPreview.classList.remove("show");
+        pptDropzone.style.display = "flex";
+      });
+
+      function handleFileSelection(file) {
+        const validExtensions = [".ppt", ".pptx"];
+        const ext = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
+
+        if (!validExtensions.includes(ext)) {
+          showAlert(`Invalid file format '${ext}'. Please upload a valid .ppt or .pptx presentation.`, "error");
+          pptInput.value = "";
+          return;
+        }
+
+        const maxBytes = CONFIG.max_file_size_mb * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showAlert(`File size (${(file.size / (1024 * 1024)).toFixed(2)} MB) exceeds maximum limit of ${CONFIG.max_file_size_mb} MB.`, "error");
+          pptInput.value = "";
+          return;
+        }
+
+        clearAlert();
+        pptFilename.textContent = file.name;
+        pptFilesize.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB • Ready for submission`;
+        pptPreview.classList.add("show");
+        pptDropzone.style.display = "none";
+      }
+
+      // ── Form Validation & Submission ────────────────────────
+      form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        clearAlert();
+
+        // 1. Gather all teammates
+        const teammateCards = teammatesList.querySelectorAll(".teammate-card");
+        const teammates = [];
+        let teammateError = null;
+
+        teammateCards.forEach((card, idx) => {
+          const name = card.querySelector(".mate-name").value.trim();
+          const email = card.querySelector(".mate-email").value.trim();
+          if (!name || !email) {
+            teammateError = `Please fill both full name and email for Teammate #${idx + 1}.`;
+          } else if (!validateEmail(email)) {
+            teammateError = `Invalid email address format for Teammate #${idx + 1}.`;
+          }
+          teammates.push({ name, email });
+        });
+
+        if (teammateError) {
+          showAlert(teammateError, "error");
+          return;
+        }
+
+        // 2. Validate PPT file
+        if (!pptInput.files || pptInput.files.length === 0) {
+          showAlert("Please upload your project presentation (.ppt or .pptx) file before submitting.", "error");
+          return;
+        }
+
+        // 3. Validate Agreement Checkbox
+        const agreementChecked = document.getElementById("agreement").checked;
+        if (!agreementChecked) {
+          showAlert("You must agree to the hackathon rules to complete registration.", "error");
+          return;
+        }
+
+        // 4. Validate Track Other field
+        const selectedTrack = document.querySelector('input[name="track"]:checked');
+        if (!selectedTrack) {
+          showAlert("Please select a hackathon track.", "error");
+          return;
+        }
+        if (selectedTrack.value === "Other" && !otherTrackInput.value.trim()) {
+          showAlert("Please specify your custom track since 'Other' was selected.", "error");
+          otherTrackInput.focus();
+          return;
+        }
+
+        // Construct FormData for multipart upload
+        const formData = new FormData();
+        formData.append("primary_email", document.getElementById("primary_email").value.trim());
+        formData.append("team_name", document.getElementById("team_name").value.trim());
+        formData.append("team_size", teamSizeSelect.value);
+        formData.append("leader_name", document.getElementById("leader_name").value.trim());
+        formData.append("leader_phone", document.getElementById("leader_phone").value.trim());
+        formData.append("college", document.getElementById("college").value.trim());
+        formData.append("teammates", JSON.stringify(teammates));
+        formData.append("track", selectedTrack.value);
+        if (selectedTrack.value === "Other") {
+          formData.append("other_track", otherTrackInput.value.trim());
+        }
+        formData.append("project_summary", projectSummary.value.trim());
+        formData.append("ppt_file", pptInput.files[0]);
+        formData.append("github_url", document.getElementById("github_url").value.trim());
+        formData.append("agreement", "true");
+
+        setSubmitting(true);
+
+        try {
+          // Send to Backend
+          const response = await fetch("/api/register", {
+            method: "POST",
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            const msg = result.errors ? result.errors.join("<br>") : (result.message || "Registration failed.");
+            showAlert(msg, "error");
+            setSubmitting(false);
+            return;
+          }
+
+          const regId = result.registration_id;
+
+          // If Razorpay payment is configured and ready:
+          if (result.razorpay_ready && result.fee > 0) {
+            initiateRazorpayPayment(regId);
+          } else {
+            // Fee is TBA or Free: proceed immediately to confirmation page
+            showAlert("Registration submitted successfully! Redirecting...", "success");
+            setTimeout(() => {
+              window.location.href = `confirmation.html?id=${encodeURIComponent(regId)}`;
+            }, 1000);
+          }
+
+        } catch (err) {
+          console.error("Network or submission error:", err);
+          showAlert("Unable to connect to the registration server. If running locally, please ensure 'python server.py' is running.", "error");
+          setSubmitting(false);
+        }
+      });
+
+      // ── Razorpay Payment Workflow ───────────────────────────
+      async function initiateRazorpayPayment(regId) {
+        try {
+          const orderRes = await fetch("/api/payment/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ registration_id: regId })
+          });
+
+          const orderData = await orderRes.json();
+
+          if (!orderRes.ok) {
+            showAlert(`Payment initialization notice: ${orderData.message}`, "error");
+            setSubmitting(false);
+            return;
+          }
+
+          const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            name: "MindHack 2.0 Hackathon",
+            description: `Registration for ${orderData.team_name} (${regId})`,
+            order_id: orderData.order_id,
+            prefill: {
+              name: orderData.team_name,
+              email: orderData.primary_email,
+              contact: orderData.leader_phone
+            },
+            theme: {
+              color: "#183D2B"
+            },
+            handler: async function (response) {
+              // Server-side cryptographic signature verification
+              btnText.textContent = "VERIFYING PAYMENT...";
+              try {
+                const verifyRes = await fetch("/api/payment/verify", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    registration_id: regId,
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+
+                const verifyData = await verifyRes.json();
+
+                if (verifyRes.ok && verifyData.status === "success") {
+                  window.location.href = `confirmation.html?id=${encodeURIComponent(regId)}`;
+                } else {
+                  showAlert(`Payment verification failed: ${verifyData.message}`, "error");
+                  setSubmitting(false);
+                }
+              } catch (e) {
+                showAlert("Server error during payment verification. Please contact organizers with your Payment ID.", "error");
+                setSubmitting(false);
+              }
+            },
+            modal: {
+              ondismiss: function () {
+                setSubmitting(false);
+                showAlert("Payment process was cancelled. Your registration details remain saved under status 'PENDING'. You can complete payment at any time.", "error");
+              }
+            }
+          };
+
+          const rzp = new Razorpay(options);
+          rzp.open();
+
+        } catch (e) {
+          showAlert("Could not open Razorpay checkout. Please check your internet connection.", "error");
+          setSubmitting(false);
+        }
+      }
+
+      // ── UI Helper Utilities ─────────────────────────────────
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function escapeHtml(str) {
+        return (str || "").replace(/[&<>"']/g, function(m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function showAlert(msg, type) {
+        alertBox.className = `form-alert-box show ${type}`;
+        const iconEl = document.getElementById("alert-icon");
+        if (type === "error") {
+          iconEl.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+        } else {
+          iconEl.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+        }
+        alertContent.innerHTML = msg;
+        alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function clearAlert() {
+        alertBox.className = "form-alert-box";
+        alertContent.innerHTML = "";
+      }
+
+      function setSubmitting(isSubmitting) {
+        submitBtn.disabled = isSubmitting;
+        btnSpinner.style.display = isSubmitting ? "inline-block" : "none";
+        if (isSubmitting) {
+          btnText.textContent = "PROCESSING REGISTRATION...";
+        } else {
+          btnText.textContent = CONFIG.gateway_ready && CONFIG.fee > 0 
+            ? `PAY ₹${CONFIG.fee} & REGISTER` 
+            : "COMPLETE REGISTRATION";
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>
+

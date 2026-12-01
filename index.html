@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MindHack 2.0 — The official college hackathon. Hack the Future. Build the Impossible." />
+  <meta name="theme-color" content="#05030B" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MindHack 2.0" />
+  <meta property="og:description" content="Hack the Future. Build the Impossible." />
+  <meta property="og:type" content="website" />
+
+  <title>MindHack 2.0 — Hack the Future</title>
+
+  <!-- Fonts: single request, two weights -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<!--  -->
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════════ -->
+  <header class="nav-wrapper" id="navbar" role="banner">
+    <nav class="nav-inner" aria-label="Main navigation">
+
+      <!-- Centred navigation links -->
+      <ul class="nav-links" role="list">
+        <li><a href="domains.html" class="nav-link">Hackathon Domains</a></li>
+        <li><a href="prizes.html" class="nav-link">Prizes</a></li>
+        <li><a href="sponsors.html" class="nav-link">Sponsors</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+     INTELLIGENT FLOATING VERTICAL NAVIGATION DOCK
+     - Zero black sidebar / Zero rectangular background
+     - Dynamic mouse proximity detection & automatic visibility
+     - 5-item visible carousel window with gradient mask
+     - Up & Down micro-controls (visible when more items exist)
+     - 10 actual website sections (01. INTRO to 10. REGISTER)
+     - Forest Green (#183D2B) • Sand Beige (#EBDCC4) • Electric Purple (#8B5CF6)
+══════════════════════════════════════════════════════════ -->
+  <nav class="vertical-dock idle" id="vertical-dock" aria-label="Section navigation dock">
+
+    <!-- Subtle UP control (visible only when scrolled down) -->
+    <button class="vnav-arrow vnav-arrow-up hidden" id="vnav-arrow-up" aria-label="Scroll navigation up"
+      title="Previous sections" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- 5-item visible carousel window with top/bottom gradient mask -->
+    <div class="vnav-viewport" id="vnav-viewport" data-lenis-prevent role="region" aria-label="Section shortcuts">
+      <div class="vnav-track" id="vnav-track" role="list">
+
+        <!-- 01. HOME -->
+        <div class="vnav-item" role="listitem">
+          <button class="vnav-btn active" id="vnav-hero" data-target="hero" aria-label="01. Home — Hero section"
+            aria-current="true">
+            <span class="vnav-label">01. Home</span>
+            <span class="vnav-circle">
+              <svg class="vnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#183D2B"></polygon>
+              </svg>
+              <span class="vnav-indicator" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 02. ABOUT -->
+        <div class="vnav-item" role="listitem">
+          <button class="vnav-btn" id="vnav-about" data-target="about" aria-label="02. About — About MindHack 2.0">
+            <span class="vnav-label">02. About</span>
+            <span class="vnav-circle">
+              <svg class="vnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span class="vnav-indicator" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 03. HIGHLIGHTS -->
+        <div class="vnav-item" role="listitem">
+          <button class="vnav-btn" id="vnav-highlights" data-target="highlights"
+            aria-label="03. Highlights — Event highlights">
+            <span class="vnav-label">03. Highlights</span>
+            <span class="vnav-circle">
+              <svg class="vnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z"></path>
+              </svg>
+              <span class="vnav-indicator" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 04. MENTORS -->
+        <div class="vnav-item" role="listitem">
+          <button class="vnav-btn" id="vnav-mentors" data-target="mentors"
+            aria-label="04. Mentors — Industry mentors & judges">
+            <span class="vnav-label">04. Mentors</span>
+            <span class="vnav-circle">
+              <svg class="vnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span class="vnav-indicator" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 05. CONTACT -->
+        <div class="vnav-item" role="listitem">
+          <button class="vnav-btn" id="vnav-contact" data-target="contact"
+            aria-label="05. Contact — Contact organizers">
+            <span class="vnav-label">05. Contact</span>
+            <span class="vnav-circle">
+              <svg class="vnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span class="vnav-indicator" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Subtle DOWN control (visible when more items exist below) -->
+    <button class="vnav-arrow vnav-arrow-down" id="vnav-arrow-down" aria-label="Scroll navigation down"
+      title="More sections" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <!-- Mobile floating trigger pill (touch devices) -->
+    <button class="vnav-mobile-toggle" id="vnav-mobile-toggle" aria-label="Toggle section navigation"
+      aria-expanded="false">
+      <svg class="vnav-toggle-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#183D2B"></polygon>
+      </svg>
+      <svg class="vnav-toggle-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Share toast feedback -->
+  <div class="vnav-toast" id="vnav-toast" role="status" aria-live="polite" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" style="color: var(--purple-400); flex-shrink: 0;"
+      aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="vnav-toast-msg">Link copied to clipboard!</span>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     HERO — METROVERSE: BEYOND THE GRID (Procedural Environment)
+  ══════════════════════════════════════════════════════════ -->
+  <section class="hero hero-metroverse" id="hero" aria-label="MindHack 2.0 — Metroverse Showcase">
+
+    <!-- Procedural Cyberpunk Metroverse Environment (Zero Video / Zero Static BG Images) -->
+    <div class="mv-scene" id="mv-scene" aria-hidden="true">
+
+      <!-- Layer 0: Deep Space, Violet Nebula & Atmospheric Gradients -->
+      <div class="mv-sky"></div>
+      <div class="mv-atmosphere"></div>
+      <div class="mv-stars"></div>
+
+      <!-- Layer 1: Glowing Purple Planetary Structure (Mouse Parallax: deep) -->
+      <div class="mv-parallax-layer mv-planet-layer" data-parallax="0.015">
+        <div class="mv-planet">
+          <div class="mv-planet-core"></div>
+          <div class="mv-planet-ring"></div>
+        </div>
+      </div>
+
+      <!-- Layer 2: Dimensional Circular Portal (Mouse Parallax: mid-deep) -->
+      <div class="mv-parallax-layer mv-portal-layer" data-parallax="0.025">
+        <div class="mv-portal">
+          <div class="mv-portal-aura"></div>
+          <svg class="mv-portal-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="mv-portal-core-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#873BFF" stop-opacity="0.34" />
+                <stop offset="45%" stop-color="#17082E" stop-opacity="0.55" />
+                <stop offset="80%" stop-color="#05030B" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#05030B" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="mv-ring-grad-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D946EF" stop-opacity="0.9" />
+                <stop offset="50%" stop-color="#873BFF" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.45" />
+              </linearGradient>
+              <linearGradient id="mv-ring-grad-b" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C9B6FF" stop-opacity="0.75" />
+                <stop offset="50%" stop-color="#A855F7" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#873BFF" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Dimensional core depth -->
+            <circle cx="300" cy="300" r="245" fill="url(#mv-portal-core-grad)" />
+            <circle cx="300" cy="300" r="145" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
+
+            <!-- Outer orbital ring (slow clockwise) -->
+            <g class="mv-portal-ring mv-ring-outer">
+              <circle cx="300" cy="300" r="268" stroke="url(#mv-ring-grad-a)" stroke-width="1.5" stroke-dasharray="90 22 18 22 130 28" />
+              <circle cx="300" cy="300" r="256" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 14" />
+              <circle cx="300" cy="32" r="3" fill="#D946EF" />
+              <circle cx="568" cy="300" r="2.5" fill="#22D3EE" fill-opacity="0.85" />
+            </g>
+
+            <!-- Middle telemetry ring (counter-clockwise) -->
+            <g class="mv-portal-ring mv-ring-mid">
+              <circle cx="300" cy="300" r="222" stroke="url(#mv-ring-grad-b)" stroke-width="2" stroke-dasharray="140 35 45 25" />
+              <circle cx="300" cy="300" r="206" stroke="#C9B6FF" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="2 10" />
+              <path d="M300 72 L300 84 M300 516 L300 528 M72 300 L84 300 M516 300 L528 300" stroke="#C9B6FF" stroke-opacity="0.55" stroke-width="1.5" />
+            </g>
+
+            <!-- Inner energy ring (steady clockwise) -->
+            <g class="mv-portal-ring mv-ring-inner">
+              <circle cx="300" cy="300" r="172" stroke="#D946EF" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="55 18 16 18" />
+              <circle cx="300" cy="300" r="158" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="22 48" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layer 3: Distant Metropolis Silhouette (Mouse Parallax: far) -->
+      <div class="mv-parallax-layer mv-city-far-layer" data-parallax="0.032">
+        <svg class="mv-city-svg mv-city-far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mv-tower-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E0C3D" stop-opacity="0.92" />
+              <stop offset="65%" stop-color="#0D061C" stop-opacity="0.97" />
+              <stop offset="100%" stop-color="#05030B" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+          <!-- Distant skyline massing -->
+          <path d="M0 420 V250 H52 V190 H98 V265 H138 V150 H176 V95 L186 65 L196 95 V165 H232 V225 H285 V125 H336 V210 H380 V172 H430 V245 H485 V140 L515 110 V235 H565 V275 H635 V188 H685 V255 H915 V250 H965 V178 H1018 V245 H1075 V122 L1102 88 L1128 122 V215 H1175 V160 H1230 V238 H1285 V112 H1342 V198 H1388 V142 L1404 78 L1420 142 V228 H1478 V178 H1535 V248 H1600 V420 Z" fill="url(#mv-tower-far)" />
+          <!-- Subtle distant spires & beacons -->
+          <line x1="186" y1="65" x2="186" y2="34" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="186" cy="32" r="2" fill="#D946EF" class="mv-beacon" />
+          <line x1="1102" y1="88" x2="1102" y2="54" stroke="#873BFF" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="1102" cy="52" r="2" fill="#22D3EE" class="mv-beacon mv-beacon-delay" />
+          <line x1="1404" y1="78" x2="1404" y2="42" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" />
+          <circle cx="1404" cy="40" r="2" fill="#D946EF" class="mv-beacon" />
+        </svg>
+      </div>
+
+      <!-- Layer 4: Midground Cyberpunk Architecture + Flickering Windows (Mouse Parallax: mid) -->
+      <div class="mv-parallax-layer mv-city-mid-layer" data-parallax="0.052">
+        <svg class="mv-city-svg mv-city-mid" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mv-tower-mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#17082E" />
+              <stop offset="50%" stop-color="#0A0617" />
+              <stop offset="100%" stop-color="#05030B" />
+            </linearGradient>
+            <linearGradient id="mv-strip-violet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D946EF" stop-opacity="0.85" />
+              <stop offset="60%" stop-color="#873BFF" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#873BFF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Left Architectural Towers -->
+          <path d="M0 440 V215 H68 V142 L95 118 H142 V240 H188 V168 H248 V282 H310 V192 L338 170 H384 V295 H455 V255 H510 V440 Z" fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
+          <!-- Right Architectural Towers -->
+          <path d="M1090 440 V268 H1155 V185 L1182 162 H1232 V260 H1288 V138 H1352 V225 H1405 V116 L1436 92 H1488 V208 H1540 V172 H1600 V440 Z" fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
+
+          <!-- Vertical neon architectural trims -->
+          <rect x="96" y="126" width="2" height="175" fill="url(#mv-strip-violet)" />
+          <rect x="244" y="172" width="2" height="160" fill="url(#mv-strip-violet)" />
+          <rect x="380" y="174" width="2" height="150" fill="url(#mv-strip-violet)" />
+          <rect x="1182" y="168" width="2" height="165" fill="url(#mv-strip-violet)" />
+          <rect x="1348" y="142" width="2" height="180" fill="url(#mv-strip-violet)" />
+          <rect x="1484" y="102" width="2" height="190" fill="url(#mv-strip-violet)" />
+
+          <!-- Subtle Cyan Data Beacons -->
+          <rect x="144" y="148" width="22" height="2" fill="#22D3EE" fill-opacity="0.55" />
+          <rect x="1294" y="144" width="26" height="2" fill="#22D3EE" fill-opacity="0.55" />
+
+          <!-- Selected Flickering Building Windows (Cluster A) -->
+          <g class="mv-win-cluster mv-flicker-a" fill="#C9B6FF" fill-opacity="0.55">
+            <rect x="106" y="152" width="12" height="3" />
+            <rect x="122" y="152" width="8" height="3" />
+            <rect x="106" y="164" width="18" height="3" />
+            <rect x="200" y="196" width="10" height="3" />
+            <rect x="216" y="196" width="14" height="3" />
+            <rect x="1196" y="192" width="14" height="3" />
+            <rect x="1216" y="192" width="8" height="3" />
+            <rect x="1302" y="170" width="16" height="3" />
+            <rect x="1302" y="184" width="10" height="3" />
+          </g>
+
+          <!-- Selected Flickering Building Windows (Cluster B) -->
+          <g class="mv-win-cluster mv-flicker-b" fill="#D946EF" fill-opacity="0.52">
+            <rect x="110" y="196" width="14" height="3" />
+            <rect x="344" y="206" width="12" height="3" />
+            <rect x="362" y="206" width="8" height="3" />
+            <rect x="344" y="220" width="20" height="3" />
+            <rect x="1440" y="138" width="14" height="3" />
+            <rect x="1460" y="138" width="10" height="3" />
+            <rect x="1440" y="152" width="22" height="3" />
+          </g>
+
+          <!-- Selected Flickering Building Windows (Cluster C - faint cyan) -->
+          <g class="mv-win-cluster mv-flicker-c" fill="#22D3EE" fill-opacity="0.42">
+            <rect x="204" y="222" width="16" height="2.5" />
+            <rect x="1198" y="218" width="12" height="2.5" />
+            <rect x="1444" y="176" width="18" height="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Layer 5: Lightweight Canvas Particle System -->
+      <canvas class="mv-particles-canvas" id="mv-particles-canvas"></canvas>
+
+      <!-- Layer 6: Perspective Horizon Grid & Atmospheric Fog -->
+      <div class="mv-horizon-grid"></div>
+      <div class="mv-fog-band"></div>
+
+      <!-- Layer 7: Foreground Elevated Futuristic Metro Railway & Sleek SVG Metro Train -->
+      <div class="mv-metro-corridor">
+        <!-- Elevated Viaduct & Neon Rail -->
+        <svg class="mv-railway-svg" viewBox="0 0 1600 180" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mv-viaduct-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E0E3D" />
+              <stop offset="35%" stop-color="#0D071D" />
+              <stop offset="100%" stop-color="#05030B" />
+            </linearGradient>
+            <linearGradient id="mv-rail-glow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#873BFF" stop-opacity="0.2" />
+              <stop offset="25%" stop-color="#A855F7" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#D946EF" stop-opacity="0.95" />
+              <stop offset="75%" stop-color="#22D3EE" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#873BFF" stop-opacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          <!-- Support Pylons -->
+          <g fill="#0A0617" stroke="#873BFF" stroke-opacity="0.18">
+            <path d="M160 88 H212 L202 180 H170 Z" />
+            <path d="M520 88 H572 L562 180 H530 Z" />
+            <path d="M1028 88 H1080 L1070 180 H1038 Z" />
+            <path d="M1388 88 H1440 L1430 180 H1398 Z" />
+          </g>
+
+          <!-- Elevated Viaduct Deck -->
+          <rect x="0" y="64" width="1600" height="26" fill="url(#mv-viaduct-grad)" />
+          <!-- Top Guide Rail & Energy Strip -->
+          <rect x="0" y="62" width="1600" height="3" fill="url(#mv-rail-glow)" />
+          <rect x="0" y="69" width="1600" height="1.5" fill="#C9B6FF" fill-opacity="0.35" />
+          <rect x="0" y="88" width="1600" height="2" fill="#873BFF" fill-opacity="0.4" />
+        </svg>
+
+        <!-- Moving Sleek Futuristic Maglev / Metro Train -->
+        <div class="mv-train-track">
+          <div class="mv-train-runner">
+            <div class="mv-train-wake"></div>
+            <svg class="mv-train-svg" viewBox="0 0 640 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mv-train-body" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#130926" />
+                  <stop offset="45%" stop-color="#1F103C" />
+                  <stop offset="85%" stop-color="#2B1554" />
+                  <stop offset="100%" stop-color="#C9B6FF" />
+                </linearGradient>
+                <linearGradient id="mv-train-trim" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#873BFF" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#D946EF" stop-opacity="0.95" />
+                  <stop offset="92%" stop-color="#22D3EE" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#F5F0FF" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+
+              <!-- Car 3 (Rear) -->
+              <path d="M12 18 L188 18 L188 42 L6 42 C2 34 4 24 12 18 Z" fill="url(#mv-train-body)" stroke="#873BFF" stroke-opacity="0.45" stroke-width="1" />
+              <!-- Car 2 (Center) -->
+              <rect x="196" y="17" width="196" height="25" rx="2" fill="url(#mv-train-body)" stroke="#873BFF" stroke-opacity="0.45" stroke-width="1" />
+              <!-- Car 1 (Aerodynamic Nose Lead Car) -->
+              <path d="M400 17 L552 17 C586 17 616 26 636 39 C638 41 636 42 630 42 L400 42 Z" fill="url(#mv-train-body)" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.1" />
+
+              <!-- Coupler Energy Links -->
+              <rect x="188" y="26" width="8" height="10" fill="#873BFF" fill-opacity="0.65" />
+              <rect x="392" y="26" width="8" height="10" fill="#873BFF" fill-opacity="0.65" />
+
+              <!-- Sleek Illuminated Passenger Window Bands -->
+              <g fill="#C9B6FF" fill-opacity="0.82">
+                <rect x="28" y="24" width="32" height="5" rx="1.5" />
+                <rect x="68" y="24" width="32" height="5" rx="1.5" />
+                <rect x="108" y="24" width="32" height="5" rx="1.5" />
+                <rect x="148" y="24" width="28" height="5" rx="1.5" />
+
+                <rect x="210" y="24" width="34" height="5" rx="1.5" />
+                <rect x="252" y="24" width="34" height="5" rx="1.5" />
+                <rect x="294" y="24" width="34" height="5" rx="1.5" />
+                <rect x="336" y="24" width="38" height="5" rx="1.5" />
+
+                <rect x="414" y="24" width="34" height="5" rx="1.5" />
+                <rect x="456" y="24" width="34" height="5" rx="1.5" />
+                <rect x="498" y="24" width="34" height="5" rx="1.5" />
+              </g>
+
+              <!-- Aerodynamic Cockpit Visor & Headlight Beam -->
+              <path d="M548 21 L574 22 C590 25 604 30 614 35 L548 35 Z" fill="#22D3EE" fill-opacity="0.88" />
+              <circle cx="630" cy="39" r="3" fill="#F5F0FF" />
+              <ellipse cx="634" cy="39" rx="6" ry="2.2" fill="#22D3EE" fill-opacity="0.7" />
+
+              <!-- Continuous Maglev Energy Trim & Underbody Levitation Glow -->
+              <rect x="8" y="37" width="620" height="2.2" fill="url(#mv-train-trim)" />
+              <rect x="20" y="43" width="590" height="2.5" rx="1.25" fill="#A855F7" fill-opacity="0.55" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atmospheric Framing Vignette -->
+      <div class="mv-vignette"></div>
+    </div>
+
+    <!-- Hero Focal Content: Typography + Actions -->
+    <div class="hero-mv-content">
+      <div class="hero-mv-eyebrow">
+        <span class="hero-mv-eyebrow-line" aria-hidden="true"></span>
+        <span class="hero-mv-org">ICEAS</span>
+        <span class="hero-mv-sep" aria-hidden="true">//</span>
+        <span class="hero-mv-concept">METROVERSE &mdash; BEYOND THE GRID</span>
+        <span class="hero-mv-eyebrow-line" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="hero-mv-title" aria-label="ICEAS MINDHACK 2.0">
+        <span class="hero-mv-word">MINDHACK</span>
+        <span class="hero-mv-version">2.0</span>
+      </h1>
+
+      <p class="hero-mv-subtitle">
+        <span id="hero-date">19 March 2027</span>
+        <span class="hero-mv-dot" aria-hidden="true">&bull;</span>
+        <span>Hack the Future. Build the Impossible.</span>
+      </p>
+
+      <div class="hero-mv-actions" role="region" aria-label="Hero Actions">
+        <!-- BUTTON 1: REGISTER NOW -->
+        <a href="register.html" class="futuristic-cta-btn cta-register" id="hero-btn-register"
+          aria-label="Register Now for MindHack 2.0">
+          <span class="cta-btn-glow" aria-hidden="true"></span>
+          <span class="cta-btn-text">REGISTER NOW</span>
+          <svg class="cta-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <!-- BUTTON 2: LEARN MORE -->
+        <a href="#about" class="futuristic-cta-btn cta-learn-more" id="hero-btn-learn"
+          aria-label="Learn more about MindHack 2.0">
+          <span class="cta-btn-text">LEARN MORE</span>
+          <svg class="cta-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Accessible hidden description for SEO and screen readers -->
+    <p class="sr-only">ICEAS MindHack 2.0 — Metroverse Intercollegiate Hackathon</p>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     COUNTDOWN — FUTURISTIC EVENT-CONTROL INTERFACE
+══════════════════════════════════════════════════════════ -->
+  <section class="countdown-section" id="countdown" aria-label="Event countdown">
+    <div class="container">
+      <div class="countdown-inner">
+        <p class="countdown-label">
+          <span class="countdown-label-dot" aria-hidden="true"></span>
+          <span>Event Control // Starts In</span>
+        </p>
+        <div class="countdown-display" id="countdown-display" role="timer" aria-live="polite">
+          <div class="countdown-grid">
+            <div class="countdown-card">
+              <span class="countdown-card-hud" aria-hidden="true"></span>
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-unit-label">Days</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-card-hud" aria-hidden="true"></span>
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit-label">Hours</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-card-hud" aria-hidden="true"></span>
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-unit-label">Minutes</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-card-hud" aria-hidden="true"></span>
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-unit-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+        <p class="countdown-note" id="countdown-note">19 March 2027 &bull; 12:00 AM IST</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     EVENT STATISTICS — DIGITAL HUD METRICS
+  ══════════════════════════════════════════════════════════ -->
+  <section class="event-stats-section" id="event-stats" aria-label="Event Key Metrics">
+    <!-- SVG Gradient Definition for Theme-Blended Neon Icons -->
+    <svg width="0" height="0" class="sr-only" aria-hidden="true" style="position: absolute; pointer-events: none;">
+      <defs>
+        <linearGradient id="theme-stat-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D946EF" />
+          <stop offset="55%" stop-color="#A855F7" />
+          <stop offset="100%" stop-color="#22D3EE" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="container">
+      <div class="event-stats-header">
+        <p class="event-stats-badge">
+          <span class="event-stats-dot" aria-hidden="true"></span>
+          Event By The Numbers
+        </p>
+      </div>
+
+      <div class="event-stats-grid">
+        <!-- 1. Registrations -->
+        <div class="event-stat-item">
+          <span class="hud-corner-accent" aria-hidden="true"></span>
+          <div class="event-stat-icon-wrap" aria-hidden="true">
+            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="6.5" r="3.2" />
+              <path d="M4.5 19.5c0-4 3.5-7 8-7h2.5c3 0 5 2 5 4.5v2.5H4.5z" />
+            </svg>
+          </div>
+          <span class="event-stat-number" data-target="24369">24,369</span>
+          <span class="event-stat-label">Registrations</span>
+        </div>
+
+        <!-- 2. Attendees -->
+        <div class="event-stat-item">
+          <span class="hud-corner-accent" aria-hidden="true"></span>
+          <div class="event-stat-icon-wrap" aria-hidden="true">
+            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3.5c.5-1.2 2-1.5 3-1.5 1.5 0 2.5.8 2.5 2 1-.2 2.2.5 2.5 1.5" />
+              <path d="M7.5 6.5C7.5 5 9 4.5 12 4.5s4.5.5 4.5 2v4c0 2.2-1.8 3.5-4.5 3.5s-4.5-1.3-4.5-3.5v-4z" />
+              <rect x="8" y="7.5" width="3.2" height="2.4" rx="0.6" />
+              <rect x="12.8" y="7.5" width="3.2" height="2.4" rx="0.6" />
+              <line x1="11.2" y1="8.7" x2="12.8" y2="8.7" />
+              <path d="M5 21v-1.5c0-2.8 2.5-4.5 5-4.5h4c2.5 0 5 1.7 5 4.5v1.5" />
+              <path d="M10 17.8l-1.2 1 1.2 1" />
+              <path d="M14 17.8l1.2 1-1.2 1" />
+              <line x1="12.4" y1="17.2" x2="11.6" y2="20.4" />
+            </svg>
+          </div>
+          <span class="event-stat-number" data-target="5628">5,628</span>
+          <span class="event-stat-label">Attendees</span>
+        </div>
+
+        <!-- 3. Colleges -->
+        <div class="event-stat-item">
+          <span class="hud-corner-accent" aria-hidden="true"></span>
+          <div class="event-stat-icon-wrap" aria-hidden="true">
+            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8L12 3l9 5" />
+              <line x1="2" y1="8.5" x2="22" y2="8.5" />
+              <line x1="5.5" y1="9.5" x2="5.5" y2="18" />
+              <line x1="8.5" y1="9.5" x2="8.5" y2="18" />
+              <line x1="12" y1="9.5" x2="12" y2="18" />
+              <line x1="15.5" y1="9.5" x2="15.5" y2="18" />
+              <line x1="18.5" y1="9.5" x2="18.5" y2="18" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+              <line x1="2" y1="21" x2="22" y2="21" />
+            </svg>
+          </div>
+          <span class="event-stat-number" data-target="792">792</span>
+          <span class="event-stat-label">Colleges</span>
+        </div>
+
+        <!-- 4. Cities -->
+        <div class="event-stat-item">
+          <span class="hud-corner-accent" aria-hidden="true"></span>
+          <div class="event-stat-icon-wrap" aria-hidden="true">
+            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5 6.5 12 6.5 12s6.5-7 6.5-12a6.5 6.5 0 0 0-6.5-6.5z" />
+              <circle cx="12" cy="9" r="2.2" />
+              <line x1="1.5" y1="15" x2="3.5" y2="15" />
+              <line x1="20.5" y1="15" x2="22.5" y2="15" />
+            </svg>
+          </div>
+          <span class="event-stat-number" data-target="490">490</span>
+          <span class="event-stat-label">Cities</span>
+        </div>
+
+        <!-- 5. Countries -->
+        <div class="event-stat-item">
+          <span class="hud-corner-accent" aria-hidden="true"></span>
+          <div class="event-stat-icon-wrap" aria-hidden="true">
+            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="12" y1="3" x2="12" y2="21" />
+              <ellipse cx="12" cy="12" rx="4.8" ry="9" />
+              <path d="M4.8 7.5h14.4" />
+              <path d="M4.8 16.5h14.4" />
+            </svg>
+          </div>
+          <span class="event-stat-number" data-target="28">28</span>
+          <span class="event-stat-label">Countries</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+  <section class="section about-section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="about-title">What is METROVEERSE ?</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">
+            MindHack 2.0 is the flagship intercollegiate hackathon designed to bring together the
+            brightest student innovators, developers, designers, and problem-solvers under one roof.
+          </p>
+          <p>
+            Building on the success of its first edition, MindHack 2.0 raises the bar with an
+            expanded set of challenge domains, an enriched mentorship programme, and an even bigger
+            stage for student ideas to come to life.
+          </p>
+          <p>
+            Over 24 hours of relentless innovation, teams will tackle real-world problems, build
+            working prototypes, and present their solutions to an expert jury — competing for
+            recognition, prizes, and invaluable industry connections.
+          </p>
+          <div class="about-cta-row">
+            <a href="guide.html#rules" class="about-action-btn" aria-label="Rules & Eligibility Guide">
+              <span class="about-action-btn-left">
+                <span class="about-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </span>
+                <span>Rules &amp; Eligibility</span>
+              </span>
+              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a href="guide.html#how-to" class="about-action-btn" aria-label="How to Participate Guide">
+              <span class="about-action-btn-left">
+                <span class="about-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </span>
+                <span>How to Participate</span>
+              </span>
+              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a href="guide.html#faq" class="about-action-btn" aria-label="Frequently Asked Questions">
+              <span class="about-action-btn-left">
+                <span class="about-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </span>
+                <span>FAQs</span>
+              </span>
+              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-hours">24</span>
+            <span class="stat-label">Hours of Hacking</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">6+</span>
+            <span class="stat-label">Challenge Domains</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">TBA</span>
+            <span class="stat-label">Prize Pool</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">2–5</span>
+            <span class="stat-label">Members per Team</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     HIGHLIGHTS
+══════════════════════════════════════════════════════════ -->
+  <section class="section highlights-section" id="highlights" aria-labelledby="highlights-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="highlights-title">Event Highlights</h2>
+        <p class="section-subtitle">Everything that makes MindHack 2.0 an unmissable experience.</p>
+      </div>
+
+      <div class="highlights-grid highlights-showcase-stack" id="highlights-grid">
+        <!-- 01. MINDHACK HACKATHON -->
+        <a href="hackathon.html" class="highlight-card highlight-showcase-card" data-event="hackathon"
+          aria-label="MindHack Hackathon — Open full event details" style="text-decoration: none; color: inherit;">
+          <div class="showcase-tilt-wrapper">
+            <div class="showcase-img-container">
+              <img src="assets/hackathon.jpg" alt="MindHack Hackathon Arena" class="showcase-img" loading="lazy" />
+              <div class="showcase-img-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="showcase-metadata-row">
+            <div class="showcase-col-title">
+              <h3 class="showcase-title">MINDHACK HACKATHON</h3>
+            </div>
+            <div class="showcase-col-desc">
+              <p class="showcase-desc">Non-stop innovation, intense problem-solving, and prototyping over an
+                exhilarating hackathon experience.</p>
+              <div class="showcase-mobile-action" aria-hidden="true">
+                <span>EXPLORE EVENT &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 02. TECHFEST -->
+        <a href="techfest.html" class="highlight-card highlight-showcase-card" data-event="techfest"
+          aria-label="Techfest — Open full event details" style="text-decoration: none; color: inherit;">
+          <div class="showcase-tilt-wrapper">
+            <div class="showcase-img-container">
+              <img src="assets/techfest.jpg" alt="MindHack Techfest Arena" class="showcase-img" loading="lazy" />
+              <div class="showcase-img-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="showcase-metadata-row">
+            <div class="showcase-col-title">
+              <h3 class="showcase-title">TECHFEST</h3>
+            </div>
+            <div class="showcase-col-desc">
+              <p class="showcase-desc">A premier celebration of technical excellence featuring interactive showcases,
+                exhibitions, and tech events.</p>
+              <div class="showcase-mobile-action" aria-hidden="true">
+                <span>EXPLORE EVENT &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Magnetic Cursor Badge (Dedicated to Event Highlights) -->
+    <div class="showcase-cursor-badge" id="showcase-cursor-badge" aria-hidden="true">
+      EXPLORE EVENT
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     04. MENTORS & ADVISORS — 3D INTERACTIVE FLIPBOOK (15 PAGES)
+  ══════════════════════════════════════════════════════════ -->
+  <section class="section mentors-section" id="mentors" aria-labelledby="mentors-title">
+    <div class="container mentors-container">
+      <div class="section-header mentors-header">
+        <h2 class="section-title" id="mentors-title">MEET OUR MENTORS</h2>
+        <p class="section-subtitle">
+          15 industry pioneers, AI researchers, and engineering leads steering your 24-hour journey.
+        </p>
+      </div>
+
+      <!-- 3D Flipbook Stage -->
+      <div class="flipbook-wrapper" id="mentors-flipbook" role="region" aria-label="15 Mentors Interactive Dossier">
+        <!-- Previous Button (Tan / Gold tactile button with chevron) -->
+        <button class="flipbook-nav-btn flipbook-btn-prev" id="flipbook-prev-btn" aria-label="Previous Mentor Page"
+          disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- The Book (3D Perspective Container) -->
+        <div class="flipbook-book" id="flipbook-book" tabindex="0" role="group" aria-roledescription="flipbook"
+          aria-label="15 Mentors Flipbook">
+          <!-- Curled Left Spine / Binder Roll -->
+          <div class="flipbook-spine" aria-hidden="true">
+            <div class="spine-cylindrical-highlight"></div>
+            <div class="spine-rings">
+              <span class="spine-ring"></span>
+              <span class="spine-ring"></span>
+              <span class="spine-ring"></span>
+              <span class="spine-ring"></span>
+              <span class="spine-ring"></span>
+              <span class="spine-ring"></span>
+            </div>
+          </div>
+
+          <!-- Stack of 15 Pages -->
+          <div class="flipbook-pages-stack" id="flipbook-pages-stack">
+            <!-- Page 01 / 15: DR. AARAV SHARMA -->
+            <article class="flipbook-page" data-page="0" id="mentor-page-0"
+              style="--page-index: 0; --rot-deg: -0.00deg; z-index: 15;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">AI & AUTONOMOUS SYSTEMS</span>
+                    <span class="page-number-stamp">PAGE 01 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      ZERO-TO-ONE ARCHITECTURE IS NOT ABOUT CODE PERFECTION. IT IS ABOUT SOLVING AN URGENT, REAL-WORLD
+                      HUMAN FRICTION.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">DR. AARAV SHARMA</h3>
+                      <p class="page-mentor-role">VP of AI Research &middot; Google DeepMind</p>
+                      <p class="page-mentor-topic">Advising on Foundation Models, RAG Pipelines & Agent Loops</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-01.svg" alt="Portrait of DR. AARAV SHARMA"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">LEAD JURY · AI</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;ZERO-TO-ONE ARCHITECTURE IS NOT ABOUT CODE PERFECTION. IT IS ABOUT
+                      SOLVING ...&rdquo;</p>
+                    <span class="bleed-name">DR. AARAV SHARMA &middot; Google DeepMind</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 01 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 02 / 15: SARAH JENKINS -->
+            <article class="flipbook-page" data-page="1" id="mentor-page-1"
+              style="--page-index: 1; --rot-deg: -0.28deg; z-index: 14;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">WEB3 & DECENTRALISED TECH</span>
+                    <span class="page-number-stamp">PAGE 02 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      DECENTRALIZATION ONLY SUCCEEDS WHEN THE END USER NEVER NOTICES THEY ARE INTERACTING WITH A
+                      BLOCKCHAIN.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">SARAH JENKINS</h3>
+                      <p class="page-mentor-role">Lead Protocol Architect &middot; Ethereum Foundation / Polygon</p>
+                      <p class="page-mentor-topic">Smart Contract Security, Account Abstraction & Zero-Knowledge</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-02.svg" alt="Portrait of SARAH JENKINS"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">CORE JURY · WEB3</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;DECENTRALIZATION ONLY SUCCEEDS WHEN THE END USER NEVER NOTICES THEY
+                      ARE INT...&rdquo;</p>
+                    <span class="bleed-name">SARAH JENKINS &middot; Ethereum Foundation / Polygon</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 02 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 03 / 15: VIKRAM MALHOTRA -->
+            <article class="flipbook-page" data-page="2" id="mentor-page-2"
+              style="--page-index: 2; --rot-deg: -0.56deg; z-index: 13;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">CYBER DEFENSE & ZERO-TRUST</span>
+                    <span class="page-number-stamp">PAGE 03 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      SECURITY IS NOT A POST-HACK EMERGENCY PATCH. BAKE DEFENSIVE ZERO-TRUST HYGIENE INTO YOUR FIRST GIT
+                      COMMIT.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">VIKRAM MALHOTRA</h3>
+                      <p class="page-mentor-role">Chief Information Security Officer &middot; SentinelOne</p>
+                      <p class="page-mentor-topic">Penetration Testing, Threat Modeling & Key Infrastructure</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-03.svg" alt="Portrait of VIKRAM MALHOTRA"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">SECURITY MENTOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;SECURITY IS NOT A POST-HACK EMERGENCY PATCH. BAKE DEFENSIVE ZERO-TRUST
+                      HYGI...&rdquo;</p>
+                    <span class="bleed-name">VIKRAM MALHOTRA &middot; SentinelOne</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 03 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 04 / 15: DR. ELENA ROSTOVA -->
+            <article class="flipbook-page" data-page="3" id="mentor-page-3"
+              style="--page-index: 3; --rot-deg: -0.84deg; z-index: 12;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">HEALTHTECH & MEDTECH</span>
+                    <span class="page-number-stamp">PAGE 04 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      THE NEXT FRONTIER IN HEALTHCARE WILL BE BUILT BY DEVELOPERS WHO TREAT HUMAN PHYSIOLOGY AS
+                      DISTRIBUTED SOFTWARE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">DR. ELENA ROSTOVA</h3>
+                      <p class="page-mentor-role">Head of Bio-Informatics &middot; NeuraLink Biosystems</p>
+                      <p class="page-mentor-topic">Neural Interfaces, Clinical Datasets & Biomedical ML</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-04.svg" alt="Portrait of DR. ELENA ROSTOVA"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">MEDTECH MENTOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;THE NEXT FRONTIER IN HEALTHCARE WILL BE BUILT BY DEVELOPERS WHO TREAT
+                      HUMAN...&rdquo;</p>
+                    <span class="bleed-name">DR. ELENA ROSTOVA &middot; NeuraLink Biosystems</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 04 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 05 / 15: ROHAN DESHMUKH -->
+            <article class="flipbook-page" data-page="4" id="mentor-page-4"
+              style="--page-index: 4; --rot-deg: -1.12deg; z-index: 11;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">FINTECH & DIGITAL ECONOMY</span>
+                    <span class="page-number-stamp">PAGE 05 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      FINTECH IS ONE PERCENT TRANSACTION LOGIC AND NINETY-NINE PERCENT IDEMPOTENCY, LATENCY AND AUDIT
+                      RESILIENCE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">ROHAN DESHMUKH</h3>
+                      <p class="page-mentor-role">Director of Core Infrastructure &middot; Stripe Global Payments</p>
+                      <p class="page-mentor-topic">Payment Gateways, Distributed Ledgers & Sub-millisecond APIs</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-05.svg" alt="Portrait of ROHAN DESHMUKH"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">FINTECH JURY</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;FINTECH IS ONE PERCENT TRANSACTION LOGIC AND NINETY-NINE PERCENT
+                      IDEMPOTENC...&rdquo;</p>
+                    <span class="bleed-name">ROHAN DESHMUKH &middot; Stripe Global Payments</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 05 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 06 / 15: PRIYA SUNDARAM -->
+            <article class="flipbook-page" data-page="5" id="mentor-page-5"
+              style="--page-index: 5; --rot-deg: -1.40deg; z-index: 10;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">SMART AUTOMATION & ROBOTICS</span>
+                    <span class="page-number-stamp">PAGE 06 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      IN ROBOTICS, SIMULATION IS A GIFT, BUT REAL PHYSICS WILL ALWAYS HUMBLE YOUR SENSORS. BUILD
+                      HARDWARE FAIL-SAFES FIRST.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">PRIYA SUNDARAM</h3>
+                      <p class="page-mentor-role">Autonomous Systems Lead &middot; Boston Dynamics</p>
+                      <p class="page-mentor-topic">ROS 2, Embedded Edge Inference & Real-time Telemetry</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-06.svg" alt="Portrait of PRIYA SUNDARAM"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">ROBOTICS MENTOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;IN ROBOTICS, SIMULATION IS A GIFT, BUT REAL PHYSICS WILL ALWAYS HUMBLE
+                      YOUR...&rdquo;</p>
+                    <span class="bleed-name">PRIYA SUNDARAM &middot; Boston Dynamics</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 06 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 07 / 15: MARCUS CHEN -->
+            <article class="flipbook-page" data-page="6" id="mentor-page-6"
+              style="--page-index: 6; --rot-deg: -1.68deg; z-index: 9;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">VENTURE CAPITAL & SCALE</span>
+                    <span class="page-number-stamp">PAGE 07 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      PITCH THE MARKET MOAT, PROVE YOUR UNIT ECONOMICS, AND SHOW ME YOUR TEAM CAN DELIVER UNDER 24 HOURS
+                      OF INTENSE PRESSURE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">MARCUS CHEN</h3>
+                      <p class="page-mentor-role">General Partner &middot; Andreessen Horowitz (a16z)</p>
+                      <p class="page-mentor-topic">Seed Pitch Decks, Go-To-Market & Product-Market Fit</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-07.svg" alt="Portrait of MARCUS CHEN" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">INVESTOR PANEL</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;PITCH THE MARKET MOAT, PROVE YOUR UNIT ECONOMICS, AND SHOW ME YOUR
+                      TEAM CAN...&rdquo;</p>
+                    <span class="bleed-name">MARCUS CHEN &middot; Andreessen Horowitz (a16z)</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 07 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 08 / 15: NEHA KAPOOR -->
+            <article class="flipbook-page" data-page="7" id="mentor-page-7"
+              style="--page-index: 7; --rot-deg: -1.96deg; z-index: 8;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">CLOUD & DISTRIBUTED EDGE</span>
+                    <span class="page-number-stamp">PAGE 08 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      SCALABILITY IS A TEST OF HUMILITY. IF YOUR PIPELINE CANNOT SURVIVE A 10X TRAFFIC BURST, SIMPLIFY
+                      BEFORE YOU SCALE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">NEHA KAPOOR</h3>
+                      <p class="page-mentor-role">Principal Cloud Architect &middot; AWS Distributed Systems</p>
+                      <p class="page-mentor-topic">Microservices, Kubernetes Clusters & Resilient Caching</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-08.svg" alt="Portrait of NEHA KAPOOR" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">CLOUD ADVISOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;SCALABILITY IS A TEST OF HUMILITY. IF YOUR PIPELINE CANNOT SURVIVE A
+                      10X TR...&rdquo;</p>
+                    <span class="bleed-name">NEHA KAPOOR &middot; AWS Distributed Systems</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 08 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 09 / 15: DAVID K. VANCE -->
+            <article class="flipbook-page" data-page="8" id="mentor-page-8"
+              style="--page-index: 8; --rot-deg: -2.24deg; z-index: 7;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">QUANTUM COMPUTING & HPC</span>
+                    <span class="page-number-stamp">PAGE 09 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      QUANTUM COMPUTING WON'T REPLACE CLASSICAL SILICON; IT TURBOCHARGES INFEASIBLE OPTIMIZATIONS INTO
+                      REAL TIME.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">DAVID K. VANCE</h3>
+                      <p class="page-mentor-role">Chief Quantum Scientist &middot; Hyperion Quantum Labs</p>
+                      <p class="page-mentor-topic">Qiskit, Quantum Annealing & Cryptographic Resiliency</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-09.svg" alt="Portrait of DAVID K. VANCE"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">QUANTUM JURY</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;QUANTUM COMPUTING WON'T REPLACE CLASSICAL SILICON; IT TURBOCHARGES
+                      INFEASIB...&rdquo;</p>
+                    <span class="bleed-name">DAVID K. VANCE &middot; Hyperion Quantum Labs</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 09 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 10 / 15: ANANYA ROY -->
+            <article class="flipbook-page" data-page="9" id="mentor-page-9"
+              style="--page-index: 9; --rot-deg: -2.52deg; z-index: 6;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">UI/UX & DESIGN SYSTEMS</span>
+                    <span class="page-number-stamp">PAGE 10 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      A CONFUSING USER INTERFACE DESTROYS BRILLIANT CODE. IF YOUR WORKING DEMO TAKES THREE CLICKS TOO
+                      MANY, JUDGES TIRE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">ANANYA ROY</h3>
+                      <p class="page-mentor-role">VP of Product Design &middot; Linear & Figma</p>
+                      <p class="page-mentor-topic">Interaction Design, Design Systems & High-Fidelity Demos</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-10.svg" alt="Portrait of ANANYA ROY" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">DESIGN JURY</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;A CONFUSING USER INTERFACE DESTROYS BRILLIANT CODE. IF YOUR WORKING
+                      DEMO TA...&rdquo;</p>
+                    <span class="bleed-name">ANANYA ROY &middot; Linear & Figma</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 10 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 11 / 15: ZAID AL-MANSOOR -->
+            <article class="flipbook-page" data-page="10" id="mentor-page-10"
+              style="--page-index: 10; --rot-deg: -2.80deg; z-index: 5;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">CRYPTOGRAPHY & ZK PROOFS</span>
+                    <span class="page-number-stamp">PAGE 11 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      PRIVACY IS A SACRED HUMAN RIGHT. ZERO-KNOWLEDGE PROOFS ARE APPLIED MATHEMATICS' ULTIMATE GIFT TO
+                      SOVEREIGNTY.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">ZAID AL-MANSOOR</h3>
+                      <p class="page-mentor-role">Senior Cryptographer &middot; StarkWare Labs</p>
+                      <p class="page-mentor-topic">zk-SNARKs, Rollup Scalability & Decentralized Identity</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-11.svg" alt="Portrait of ZAID AL-MANSOOR"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">ZK MENTOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;PRIVACY IS A SACRED HUMAN RIGHT. ZERO-KNOWLEDGE PROOFS ARE APPLIED
+                      MATHEMAT...&rdquo;</p>
+                    <span class="bleed-name">ZAID AL-MANSOOR &middot; StarkWare Labs</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 11 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 12 / 15: TARA SEN -->
+            <article class="flipbook-page" data-page="11" id="mentor-page-11"
+              style="--page-index: 11; --rot-deg: -3.08deg; z-index: 4;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">GENERATIVE AI & AGENTS</span>
+                    <span class="page-number-stamp">PAGE 12 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      PRE-TRAINED FOUNDATION MODELS ARE RAW MARBLE. YOUR RETRIEVAL PIPELINE AND AGENT ORCHESTRATION ARE
+                      THE SCULPTURE.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">TARA SEN</h3>
+                      <p class="page-mentor-role">Staff Research Scientist &middot; OpenAI Ecosystem</p>
+                      <p class="page-mentor-topic">Agent Tool-Use, Semantic Search & Fine-tuning Benchmarks</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-12.svg" alt="Portrait of TARA SEN" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">AI ADVISOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;PRE-TRAINED FOUNDATION MODELS ARE RAW MARBLE. YOUR RETRIEVAL PIPELINE
+                      AND A...&rdquo;</p>
+                    <span class="bleed-name">TARA SEN &middot; OpenAI Ecosystem</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 12 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 13 / 15: KABIR OBEROI -->
+            <article class="flipbook-page" data-page="12" id="mentor-page-12"
+              style="--page-index: 12; --rot-deg: -3.36deg; z-index: 3;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">OPEN SOURCE INFRASTRUCTURE</span>
+                    <span class="page-number-stamp">PAGE 13 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      OPEN SOURCE SOFTWARE IS THE NERVOUS SYSTEM OF HUMAN PROGRESS. WRITE CODE THAT A STRANGER CAN BUILD
+                      AND EXPAND UPON.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">KABIR OBEROI</h3>
+                      <p class="page-mentor-role">Global Head of Ecosystem &middot; Red Hat Linux</p>
+                      <p class="page-mentor-topic">OSS Governance, API Contracts & Developer Tooling</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-13.svg" alt="Portrait of KABIR OBEROI" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">OSS MENTOR</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;OPEN SOURCE SOFTWARE IS THE NERVOUS SYSTEM OF HUMAN PROGRESS. WRITE
+                      CODE TH...&rdquo;</p>
+                    <span class="bleed-name">KABIR OBEROI &middot; Red Hat Linux</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 13 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 14 / 15: DR. MEERA NAMBIAR -->
+            <article class="flipbook-page" data-page="13" id="mentor-page-13"
+              style="--page-index: 13; --rot-deg: -3.64deg; z-index: 2;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">WEARABLE IOT & DIAGNOSTICS</span>
+                    <span class="page-number-stamp">PAGE 14 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      A MEDICAL WEARABLE DEVICE MUST EARN DEEP CLINICAL TRUST BEFORE IT CAN TRULY SAFEGUARD PATIENT
+                      LIVES.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">DR. MEERA NAMBIAR</h3>
+                      <p class="page-mentor-role">Chief Medical Officer &middot; BioSync Health Technologies</p>
+                      <p class="page-mentor-topic">Biosensors, Edge Signal Processing & FDA Compliance</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-14.svg" alt="Portrait of DR. MEERA NAMBIAR"
+                          class="page-mentor-photo" loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">CLINICAL JURY</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;A MEDICAL WEARABLE DEVICE MUST EARN DEEP CLINICAL TRUST BEFORE IT CAN
+                      TRULY...&rdquo;</p>
+                    <span class="bleed-name">DR. MEERA NAMBIAR &middot; BioSync Health Technologies</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 14 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+            <!-- Page 15 / 15: ALEX RIVERA -->
+            <article class="flipbook-page" data-page="14" id="mentor-page-14"
+              style="--page-index: 14; --rot-deg: -3.92deg; z-index: 1;">
+              <!-- Front of Page -->
+              <div class="page-sheet page-front">
+                <div class="page-paper-texture" aria-hidden="true"></div>
+                <div class="page-inner-content">
+                  <div class="page-top-bar">
+                    <span class="page-badge-domain">SPATIAL COMPUTING & XR</span>
+                    <span class="page-number-stamp">PAGE 15 / 15</span>
+                  </div>
+
+                  <div class="page-quote-block">
+                    <span class="page-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <blockquote class="page-quote-text">
+                      REAL-TIME GRAPHICS AND SPATIAL SIMULATION ARE DISSOLVING THE BOUNDARY BETWEEN PHYSICAL SPACE AND
+                      DIGITAL REALITY.
+                    </blockquote>
+                  </div>
+
+                  <div class="page-footer-row">
+                    <div class="page-mentor-meta">
+                      <h3 class="page-mentor-name">ALEX RIVERA</h3>
+                      <p class="page-mentor-role">Technical Director &middot; Epic Games / Unreal Engine</p>
+                      <p class="page-mentor-topic">WebGPU, Shaders, 3D Web & Spatial Interaction</p>
+                    </div>
+
+                    <div class="page-mentor-portrait-wrap">
+                      <div class="page-mentor-portrait-frame">
+                        <img src="assets/mentors/mentor-15.svg" alt="Portrait of ALEX RIVERA" class="page-mentor-photo"
+                          loading="lazy" />
+                      </div>
+                      <span class="page-portrait-caption">SPATIAL JURY</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="page-fold-glare" aria-hidden="true"></div>
+              </div>
+
+              <!-- Back of Page (Revealed upon 3D turn) -->
+              <div class="page-sheet page-back" aria-hidden="true">
+                <div class="page-back-texture">
+                  <div class="page-back-bleedthrough">
+                    <p class="bleed-quote">&ldquo;REAL-TIME GRAPHICS AND SPATIAL SIMULATION ARE DISSOLVING THE BOUNDARY
+                      BETWE...&rdquo;</p>
+                    <span class="bleed-name">ALEX RIVERA &middot; Epic Games / Unreal Engine</span>
+                  </div>
+                  <div class="page-back-watermark">
+                    <svg viewBox="0 0 100 100" class="back-watermark-seal">
+                      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" />
+                      <text x="50" y="44" text-anchor="middle" font-size="8" font-family="'Orbitron', sans-serif"
+                        font-weight="700" letter-spacing="2">MINDHACK</text>
+                      <text x="50" y="55" text-anchor="middle" font-size="6.5" font-family="'Orbitron', sans-serif"
+                        letter-spacing="1">MENTOR DOSSIER</text>
+                      <text x="50" y="65" text-anchor="middle" font-size="5.5" font-family="sans-serif">PAGE 15 &middot;
+                        2026</text>
+                    </svg>
+                  </div>
+                </div>
+                <div class="page-fold-glare page-fold-glare-back" aria-hidden="true"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Next Button (Tan / Gold tactile button with chevron) -->
+        <button class="flipbook-nav-btn flipbook-btn-next" id="flipbook-next-btn" aria-label="Next Mentor Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Flipbook Bottom Pagination & Hint Bar -->
+      <div class="flipbook-controls-bar">
+        <div class="flipbook-counter" id="flipbook-counter" aria-live="polite">
+          <span class="counter-curr" id="flip-current-page">01</span>
+          <span class="counter-sep">/</span>
+          <span class="counter-total">15</span>
+        </div>
+        <div class="flipbook-progress-track" aria-hidden="true">
+          <div class="flipbook-progress-fill" id="flip-progress-fill" style="width: 6.66%;"></div>
+        </div>
+        <div class="flipbook-hint">
+          <span class="hint-text">CLICK PAGES OR USE ARROWS &larr; &rarr; TO FLIP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════════════ -->
+  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="contact-title">Contact Information</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="contact-block-title">Reach Us</h3>
+
+          <div class="contact-item" id="contact-email-block">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-item-label">Email</span>
+              <a href="mailto:contact@mindhack.dev" class="contact-item-value" id="contact-email">
+                contact@mindhack.dev
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-phone-block">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-item-label">Phone / WhatsApp</span>
+              <span class="contact-item-value tba" id="contact-phone">To Be Announced</span>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-venue-block">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-item-label">Venue</span>
+              <span class="contact-item-value tba" id="contact-venue">To Be Announced</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="contact-map" id="contact-map-block" aria-label="Official venue location">
+          <a href="https://maps.app.goo.gl/5XGqnnsn381Cb6FV7" target="_blank" rel="noopener noreferrer"
+            class="venue-map-card" aria-label="Open confirmed venue location on Google Maps">
+            <div class="venue-map-content">
+              <div class="venue-map-icon-box" aria-hidden="true">
+                <svg class="venue-pin-svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="venue-map-title">Event Venue &amp; Directions</h3>
+              <p class="venue-map-desc">Access official route directions, live navigation, and campus location via
+                Google Maps.</p>
+              <div class="venue-map-action">
+                <span class="venue-map-btn">
+                  View Location on Maps &rarr;
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="nav-brand footer-nav-brand" aria-label="MindHack 2.0 home">
+            <span class="brand-icon" aria-hidden="true">⟨/⟩</span>
+            <span class="brand-text">MindHack <span class="brand-version">2.0</span></span>
+          </a>
+          <p class="footer-tagline">Hack the Future. Build the Impossible.</p>
+          <div class="footer-social" id="footer-social">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Links -->
+        <nav class="footer-links-group" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Event</h4>
+            <ul role="list">
+              <li><a href="#about">About</a></li>
+              <li><a href="#highlights">Highlights</a></li>
+              <li><a href="domains.html">Hackathon Domains</a></li>
+              <li><a href="hackathon.html#timeline">Event Timeline</a></li>
+              <li><a href="#mentors">Mentors</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Participate</h4>
+            <ul role="list">
+              <li><a href="prizes.html">Prizes</a></li>
+              <li><a href="guide.html#how-to">How to Join</a></li>
+              <li><a href="guide.html#rules">Rules</a></li>
+              <li><a href="register.html">Register</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">More</h4>
+            <ul role="list">
+              <li><a href="sponsors.html">Sponsors</a></li>
+              <li><a href="guide.html#faq">FAQ</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy" id="footer-copy">
+          &copy; <span id="footer-year">2026</span> MindHack 2.0. All rights reserved.
+        </p>
+        <a href="admin-login.html" class="footer-admin-link" title="Admin Portal" aria-label="Admin Portal">
+          <svg class="admin-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Admin</span>
+        </a>
+        <p class="footer-disclaimer">
+          Website under development. All details are subject to change.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    ↑
+  </button>
+
+  <!-- ══════════════════════════════════════════════════════════
+     EVENT HIGHLIGHTS POPUP MODAL
+     - Smooth popup entrance & exit animations
+     - Backdrop overlay blur & dimming
+     - Focus-trapped & ESC / backdrop click closing
+  ══════════════════════════════════════════════════════════ -->
+  <div id="highlight-modal" class="highlight-modal-overlay" data-lenis-prevent role="dialog" aria-modal="true"
+    aria-hidden="true" tabindex="-1">
+    <div class="highlight-modal-backdrop" data-close-modal></div>
+    <div class="highlight-modal-container" role="document">
+      <button type="button" class="highlight-modal-close" id="highlight-modal-close" aria-label="Close details popup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="highlight-modal-content" id="highlight-modal-content">
+        <!-- Injected dynamically by JS based on clicked card -->
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

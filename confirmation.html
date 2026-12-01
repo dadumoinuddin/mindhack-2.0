@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindHack 2.0 — Registration Confirmation" />
+  <meta name="theme-color" content="#000000" />
+
+  <title>Registration Successful — MindHack 2.0</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Website Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="reg-page-body">
+
+  <!-- Top Navigation Bar -->
+  <header class="reg-nav">
+    <a href="index.html" class="reg-nav-brand">
+      MINDHACK <span>2.0</span>
+    </a>
+    <a href="index.html" class="reg-nav-back">
+      <span>&larr;</span> Back to Home
+    </a>
+  </header>
+
+  <main class="reg-page-container" style="max-width: 680px;">
+
+    <!-- Confirmation Card -->
+    <div class="confirmation-card">
+      <div class="conf-check-halo">✓</div>
+      <h1 class="conf-title">REGISTRATION SUCCESSFUL!</h1>
+      <p class="conf-subtitle">
+        Congratulations! Your team entry and project presentation have been registered for MindHack 2.0.
+      </p>
+
+      <!-- Details Summary Table -->
+      <div class="conf-details-table">
+        <div class="conf-row">
+          <span class="conf-row-label">Registration ID</span>
+          <span class="conf-row-value conf-id-highlight">
+            <span id="conf-id">MH26-LOADING</span>
+            <button type="button" id="copy-btn" class="copy-id-btn" title="Copy Registration ID">Copy</button>
+          </span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Team Name</span>
+          <span id="conf-team" class="conf-row-value">—</span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Team Leader</span>
+          <span id="conf-leader" class="conf-row-value">—</span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Selected Track</span>
+          <span id="conf-track" class="conf-row-value">—</span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Payment Status</span>
+          <span id="conf-payment" class="conf-row-value">
+            <span class="payment-status-badge" style="background: rgba(45, 122, 79, 0.2); border-color: rgba(45, 122, 79, 0.4); color: #86efac;">
+              PAID
+            </span>
+          </span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Transaction Reference</span>
+          <span id="conf-ref" class="conf-row-value" style="font-family: var(--font-mono); font-size: 0.85rem;">—</span>
+        </div>
+
+        <div class="conf-row">
+          <span class="conf-row-label">Registration Status</span>
+          <span id="conf-status" class="conf-row-value" style="color: var(--purple-400); font-weight: bold;">CONFIRMED</span>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <a href="index.html" class="pay-now-btn" style="text-decoration: none;">
+        BACK TO MINDHACK 2.0
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    (async function() {
+      const getApiBase = () => {
+        if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000")) {
+          return "http://localhost:5000";
+        }
+        return "";
+      };
+      const API_BASE = getApiBase();
+
+      const nativeFetch = window.fetch;
+      window.fetch = function(url, options = {}) {
+        if (typeof url === "string" && url.startsWith("/api/")) {
+          url = API_BASE + url;
+          options.credentials = options.credentials || "include";
+        }
+        return nativeFetch(url, options);
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const regId = urlParams.get("id");
+
+      const idEl = document.getElementById("conf-id");
+      const teamEl = document.getElementById("conf-team");
+      const leaderEl = document.getElementById("conf-leader");
+      const trackEl = document.getElementById("conf-track");
+      const paymentEl = document.getElementById("conf-payment");
+      const refEl = document.getElementById("conf-ref");
+      const statusEl = document.getElementById("conf-status");
+      const copyBtn = document.getElementById("copy-btn");
+
+      if (!regId) {
+        idEl.textContent = "ID Not Specified";
+        teamEl.textContent = "Please register via the portal";
+        return;
+      }
+
+      idEl.textContent = regId;
+
+      // Copy Button
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(regId).then(() => {
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => copyBtn.textContent = "Copy", 2000);
+        });
+      });
+
+      // Fetch Verified Registration Details from Backend
+      try {
+        const res = await fetch(`/api/registration/${encodeURIComponent(regId)}`);
+        if (res.ok) {
+          const json = await res.json();
+          const d = json.data;
+          teamEl.textContent = d.team_name || "—";
+          leaderEl.textContent = d.leader_name || "—";
+          trackEl.textContent = d.track || "—";
+          
+          if (d.payment_status === "PAID") {
+            paymentEl.innerHTML = `<span class="payment-status-badge" style="background: rgba(45, 122, 79, 0.2); border-color: rgba(45, 122, 79, 0.4); color: #86efac;">PAID</span>`;
+          } else if (d.payment_status === "FREE") {
+            paymentEl.innerHTML = `<span class="payment-status-badge" style="background: rgba(45, 122, 79, 0.2); border-color: rgba(45, 122, 79, 0.4); color: #86efac;">FREE</span>`;
+          } else {
+            paymentEl.innerHTML = `<span class="payment-status-badge" style="background: rgba(194, 152, 59, 0.2); border-color: rgba(194, 152, 59, 0.4); color: #fde68a;">PENDING (TBA)</span>`;
+          }
+
+          refEl.textContent = d.payment_id || `REF-${regId}`;
+          statusEl.textContent = d.registration_status;
+        } else {
+          teamEl.textContent = "Record Verified";
+          refEl.textContent = `REF-${regId}`;
+        }
+      } catch (e) {
+        console.warn("Could not query backend verification endpoint.", e);
+        refEl.textContent = `REF-${regId}`;
+      }
+    })();
+  </script>
+</body>
+</html>
+

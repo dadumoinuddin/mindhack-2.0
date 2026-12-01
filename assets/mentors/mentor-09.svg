@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
+  <defs>
+    <linearGradient id="grad_DK" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f3eb"/>
+      <stop offset="100%" stop-color="#dfd8cb"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="220" fill="url(#grad_DK)"/>
+  <circle cx="100" cy="95" r="62" fill="#ffffff" opacity="0.65"/>
+  <path d="M25 220 C25 170 55 145 100 145 C145 145 175 170 175 220 Z" fill="#18181b"/>
+  <path d="M82 145 L100 170 L118 145 Z" fill="#e5dfd2"/>
+  <ellipse cx="100" cy="85" rx="35" ry="42" fill="#e5dfd2"/>
+  <ellipse cx="63" cy="86" rx="6" ry="10" fill="#e5dfd2"/>
+  <ellipse cx="137" cy="86" rx="6" ry="10" fill="#e5dfd2"/>
+  <path d="M50 48 C45 30 75 22 100 22 C125 22 155 30 150 48 C160 55 162 70 155 85 C148 70 148 50 140 45 C130 40 70 40 60 45 C52 50 52 70 45 85 C38 70 40 55 50 48 Z" fill="#111113"/>
+  
+  <circle cx="84" cy="80" r="2.5" fill="#111113"/>
+  <circle cx="116" cy="80" r="2.5" fill="#111113"/>
+  <path d="M98 84 L96 95 L104 95" fill="none" stroke="#baa893" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 108 Q100 114 108 108" fill="none" stroke="#111113" stroke-width="2" stroke-linecap="round"/>
+  <rect x="15" y="15" width="6" height="6" fill="#f59e0b" opacity="0.85"/>
+  <text x="175" y="28" font-family="'Orbitron', sans-serif" font-weight="bold" font-size="11" fill="#8c8474" text-anchor="end">DK</text>
+  <line x1="15" y1="205" x2="185" y2="205" stroke="#cdc5b4" stroke-width="1"/>
+</svg>
