@@ -50,6 +50,16 @@ PHONE_RE = re.compile(r"^\+?[0-9\s\-()]{7,20}$")
 
 techfest_bp = Blueprint("techfest", __name__)
 
+
+@techfest_bp.record_once
+def _cross_site_sessions(state):
+    """If the pages are hosted on a different domain than this API (e.g. GitHub Pages
+    + Render), browsers only send the login cookie when it is SameSite=None; Secure.
+    Opt-in via SITEADMIN_CROSS_SITE=1 so the default local setup is unchanged."""
+    if os.getenv("SITEADMIN_CROSS_SITE", "").strip().lower() in ("1", "true", "yes"):
+        state.app.config["SESSION_COOKIE_SAMESITE"] = "None"
+        state.app.config["SESSION_COOKIE_SECURE"] = True
+
 # ── In-memory login throttle ──────────────────────────────────
 _LOGIN_FAILS = {}  # ip -> [timestamps]
 _MAX_FAILS = 5

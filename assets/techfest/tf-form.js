@@ -19,8 +19,10 @@
   const MAX = parseInt(mount.dataset.max, 10) || 5;
 
   // Same API base rule as the rest of the site (file:// or non-5000 port → local Flask)
-  const API_BASE = (location.protocol === "file:" || (location.port && location.port !== "5000"))
-    ? "http://localhost:5000" : "";
+  // Backend location: assets/techfest/api-config.js (TF_API_BASE) wins; otherwise same
+  // server as the page, or local Flask when opened from disk / another dev port.
+  const API_BASE = (window.TF_API_BASE || "").replace(/\/+$/, "") ||
+    ((location.protocol === "file:" || (location.port && location.port !== "5000")) ? "http://localhost:5000" : "");
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -230,7 +232,14 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = await res.json().catch(() => null);
+      if (data === null || ((res.status === 404 || res.status === 405) && !data.status)) {
+        showAlert(location.hostname.endsWith("github.io")
+          ? "Registrations can’t be submitted on this GitHub Pages preview — it has no registration server. Please use the official event website."
+          : "The registration server isn’t connected to this site yet. Please try again later or contact the organisers.", "error");
+        setBusy(false);
+        return;
+      }
       if (!res.ok) {
         const msgs = data.errors || [data.message || "Registration failed. Please try again."];
         showAlert(msgs.map(esc).join("<br>"), "error");

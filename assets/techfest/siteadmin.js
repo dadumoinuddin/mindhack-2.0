@@ -8,8 +8,10 @@
 (function () {
   "use strict";
 
-  const API = (location.protocol === "file:" || (location.port && location.port !== "5000"))
-    ? "http://localhost:5000" : "";
+  // Backend location: assets/techfest/api-config.js (TF_API_BASE) wins; otherwise same
+  // server as the page, or local Flask when opened from disk / another dev port.
+  const API = (window.TF_API_BASE || "").replace(/\/+$/, "") ||
+    ((location.protocol === "file:" || (location.port && location.port !== "5000")) ? "http://localhost:5000" : "");
 
   const COLORS = { ink: "#222222", red: "#d62828", blue: "#457b9d", paper: "#fffdf7" };
   const SHORT = {
@@ -50,9 +52,11 @@
       headers: { "Content-Type": "application/json" },
       ...opts,
     });
-    let data = {};
-    try { data = await res.json(); } catch (_) { /* non-JSON */ }
-    return { ok: res.ok, status: res.status, data };
+    let data = null;
+    try { data = await res.json(); } catch (_) { /* non-JSON → not our API */ }
+    // Static hosts (GitHub Pages etc.) answer API paths with 404/405 HTML: no backend there
+    const noBackend = data === null || ((res.status === 404 || res.status === 405) && !data.status);
+    return { ok: res.ok, status: res.status, data: data || {}, noBackend };
   }
 
   function toast(msg) {
@@ -76,7 +80,10 @@
     $("app-view").classList.add("is-on");
   }
 
-  const SERVER_HINT = "Can't reach the server. Run “python server.py” and open http://localhost:5000/siteadmin.html";
+  const SERVER_HINT = "Can't reach the registration server. Run “python server.py” and open http://localhost:5000/siteadmin.html";
+  const STATIC_HINT = location.hostname.endsWith("github.io")
+    ? "This copy is on GitHub Pages, which can't run the Python registration server, so the key can't be checked here. Run “python server.py” and open http://localhost:5000/siteadmin.html, or set the server URL in assets/techfest/api-config.js."
+    : "No registration server is connected to this site. Run “python server.py” or set the server URL in assets/techfest/api-config.js.";
 
   $("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -84,10 +91,11 @@
     btn.disabled = true;
     $("login-error").textContent = "";
     try {
-      const { ok, data } = await api("/api/siteadmin/login", {
+      const { ok, data, noBackend } = await api("/api/siteadmin/login", {
         method: "POST",
         body: JSON.stringify({ password: $("pw").value }),
       });
+      if (noBackend) { $("login-error").textContent = STATIC_HINT; return; }
       if (!ok) { $("login-error").textContent = data.message || "Incorrect key."; return; }
       $("pw").value = "";
       await load();
@@ -631,8 +639,9 @@
   /* ── Boot ────────────────────────────────────────────────── */
   (async function boot() {
     try {
-      const { data } = await api("/api/siteadmin/session");
-      if (data.authenticated) await load();
+      const { data, noBackend } = await api("/api/siteadmin/session");
+      if (noBackend) showLogin(STATIC_HINT);
+      else if (data.authenticated) await load();
       else showLogin();
     } catch (_) {
       showLogin(SERVER_HINT);
