@@ -205,7 +205,7 @@ const BUILDERS = {
 const LAYOUTS = {
   techfest: {
     // Big objects sit BEHIND the title; at most 25% of each may tuck under it (fitBand)
-    wide: [["chevron", -3.05, -0.4, -0.6, 1.5, 0.9], ["ball", 0.15, -1.2, 0.6, 1.2, 1.1], ["gear", 3.5, -0.4, -0.8, 1.6, 1.1],
+    wide: [["chevron", -2.75, -0.4, -0.6, 1.45, 0.9], ["ball", 0.0, -1.2, 0.6, 1.2, 1.1], ["gear", 3.2, -0.4, -0.8, 1.5, 1.1],
            // two depth accents floating ABOVE and BEHIND the title ("float": exempt from the 75% rule)
            ["rings", -1.75, 1.6, -3.2, 0.85, 0.4, "float"], ["pixels", 2.2, 1.85, -3.4, 0.58, 0.4, "float"]],
     tall: [["chevron", -0.72, -0.15, 0, 0.72, 0.6], ["gear", 0.78, 1.0, -0.4, 0.66, 0.7], ["ball", 0.72, -0.95, 0.6, 0.6, 0.8]],

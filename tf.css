@@ -5,8 +5,9 @@
    Brand kit rules applied:
    - Colours: ONLY the official palette (#4C5DD7, #260B68, #C231C9,
      #FF0090, #2475AC, #733E85, #FFEDF7, #000000) + tints of them.
-   - Fonts: Kanit Black (dense display titles, as in v2) + Michroma (sub-headings, from the kit),
-     Exo 2 for running text (same as the live MindHack site).
+   - Fonts (brand kit + hackathon site): Orbitron Black display (web stand-in for HK Modular/Mokoto),
+     Michroma sub-headings/labels, Rajdhani body text,
+     
    - Visuals: cyberpunk metro city — grids, transit lines, neon.
    Layout ideas kept from v2: giant title, floating glossy 3D objects,
    scroll marquee, sticky stacking cards, big numbered rows.
@@ -36,9 +37,9 @@
   --tf-pill-grad-hover: linear-gradient(120deg, var(--brand-pink) 0%, var(--brand-orchid) 55%, var(--brand-blue) 100%);
   --tf-route: linear-gradient(90deg, var(--brand-pink), var(--brand-orchid) 35%, var(--brand-blue) 70%, var(--brand-sea));
 
-  --tf-font-display: 'Kanit', 'Orbitron', system-ui, sans-serif;
+  --tf-font-display: 'Orbitron', 'Michroma', system-ui, sans-serif;
   --tf-font-head: 'Michroma', 'Orbitron', system-ui, sans-serif;
-  --tf-font-body: 'Exo 2', 'Inter', system-ui, sans-serif;
+  --tf-font-body: 'Rajdhani', 'Montserrat', system-ui, sans-serif;
   --tf-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --tf-pad-x: clamp(1.25rem, 3.5vw, 2.5rem);
 }
@@ -60,6 +61,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
 .tf-body {
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.55;
@@ -86,7 +88,7 @@ html.lenis, html.lenis body { height: auto; }
   color: transparent;
 }
 
-.tf-heading--xl { font-size: clamp(3rem, 12vw, 160px); white-space: nowrap; }
+.tf-heading--xl { font-size: clamp(2.4rem, 8.6vw, 124px); white-space: nowrap; }
 .tf-heading--dark {
   background: none;
   -webkit-text-fill-color: var(--tf-dark-text);
@@ -376,7 +378,7 @@ html.lenis, html.lenis body { height: auto; }
   letter-spacing: 0.05em;
   line-height: 1.6;
   font-size: clamp(0.68rem, 1.05vw, 1rem);
-  max-width: 30ch;
+  max-width: min(34rem, 100%);
   color: var(--tf-ink);
 }
 
@@ -446,7 +448,7 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--tf-font-body);
   font-weight: 500;
   line-height: 1.6;
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
   max-width: 34em;
   color: var(--tf-ink);
 }
@@ -454,14 +456,14 @@ html.lenis, html.lenis body { height: auto; }
 .tf-reveal-text .tf-ch { opacity: 0.18; transition: opacity 0.12s linear; }
 .tf-reveal-text .tf-ch.is-lit { opacity: 1; }
 
-.tf-orb { position: absolute; width: clamp(90px, 13vw, 200px); aspect-ratio: 1; pointer-events: none; }
+.tf-orb { position: absolute; width: clamp(80px, 11vw, 180px); aspect-ratio: 1; pointer-events: none; }
 .tf-orb img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.6s ease; will-change: transform; }
 .tf-orb img.is-ready { opacity: 1; animation: tfBob 5.5s ease-in-out infinite; }
 .tf-orb--tr img.is-ready { animation: tfSpin 14s linear infinite; }
 .tf-orb--bl img.is-ready { animation-duration: 4.6s; animation-delay: -1.5s; }
 .tf-orb--br img.is-ready { animation-duration: 6.2s; animation-delay: -3s; }
-.tf-orb--tl { top: 6%; left: 4%; }
-.tf-orb--tr { top: 8%; right: 4%; }
+.tf-orb--tl { top: 3%; left: 2.5%; }
+.tf-orb--tr { top: 4%; right: 2.5%; }
 .tf-orb--bl { bottom: 8%; left: 8%; }
 .tf-orb--br { bottom: 6%; right: 7%; }
 
@@ -625,7 +627,7 @@ html.lenis, html.lenis body { height: auto; }
   margin: 1.5rem auto 0;
   max-width: 40rem;
   color: var(--tf-ink-dim);
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-size: clamp(1.05rem, 1.75vw, 1.25rem);
 }
 
 .tf-stack { max-width: 1240px; margin: 0 auto; }
@@ -725,7 +727,7 @@ html.lenis, html.lenis body { height: auto; }
   gap: 1rem;
 }
 
-.tf-card-desc { font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.65; color: var(--tf-ink); }
+.tf-card-desc { font-size: clamp(1.05rem, 1.45vw, 1.22rem); line-height: 1.65; color: var(--tf-ink); }
 
 .tf-card-list { display: grid; gap: 0.6rem; }
 
@@ -733,7 +735,7 @@ html.lenis, html.lenis body { height: auto; }
   display: flex;
   gap: 0.7rem;
   align-items: baseline;
-  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   color: var(--tf-ink-dim);
   line-height: 1.45;
 }
@@ -810,7 +812,7 @@ html.lenis, html.lenis body { height: auto; }
     var(--tf-bg);
 }
 
-.tf-cta p { max-width: 36rem; margin: 1.75rem auto 2.5rem; color: var(--tf-ink-dim); font-size: clamp(1rem, 1.6vw, 1.18rem); }
+.tf-cta p { max-width: 36rem; margin: 1.75rem auto 2.5rem; color: var(--tf-ink-dim); font-size: clamp(1.1rem, 1.75vw, 1.3rem); }
 .tf-cta-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
 
 /* ── Fact strip (arena pages) ─────────────────────────────── */
@@ -889,7 +891,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .tf-register-head { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.tf-register-head p { color: var(--tf-ink-dim); margin-top: 1.25rem; font-size: clamp(0.95rem, 1.6vw, 1.12rem); }
+.tf-register-head p { color: var(--tf-ink-dim); margin-top: 1.25rem; font-size: clamp(1.05rem, 1.75vw, 1.22rem); }
 .tf-register .reg-form-shell, .tf-register .form-alert-box { max-width: 900px; margin-inline: auto; }
 
 .tf-submit { white-space: normal; text-align: center; width: 100%; margin-top: 0.6rem; padding-block: 1.15rem; font-size: 0.74rem; }
@@ -917,7 +919,7 @@ html.lenis, html.lenis body { height: auto; }
 .tf-footer .tf-footer-brand { font-family: var(--tf-font-display);
   font-weight: 900; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: var(--tf-ink); display: inline-block; }
 .tf-footer .tf-footer-brand span { color: var(--brand-orchid); }
-.tf-footer-tag { color: var(--tf-ink-dim); margin-top: 0.75rem; font-size: 0.95rem; }
+.tf-footer-tag { color: var(--tf-ink-dim); margin-top: 0.75rem; font-size: 1.05rem; }
 
 .tf-footer-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.5rem; }
 .tf-footer-logos img { height: 42px; width: auto; opacity: 0.9; transition: opacity 0.2s ease; }
@@ -934,7 +936,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .tf-footer ul { display: grid; gap: 0.6rem; }
-.tf-footer a { color: var(--tf-ink-dim); font-size: 0.95rem; transition: color 0.2s ease; }
+.tf-footer a { color: var(--tf-ink-dim); font-size: 1.05rem; transition: color 0.2s ease; }
 .tf-footer a:hover { color: #fff; }
 
 .tf-footer-bottom {
@@ -1022,7 +1024,7 @@ html.lenis, html.lenis body { height: auto; }
   margin-bottom: 0.35rem;
 }
 
-.tf-step-desc { font-size: clamp(0.9rem, 1.2vw, 1rem); line-height: 1.55; color: var(--tf-ink-dim); }
+.tf-step-desc { font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.55; color: var(--tf-ink-dim); }
 
 /* Boarding pass (entrance fade on the wrapper, tilt on the ticket: separate transforms) */
 .tf-ticket-wrap { justify-self: center; width: 100%; max-width: 430px; }
@@ -1181,7 +1183,7 @@ html.lenis, html.lenis body { height: auto; }
 .tf-ticket-grid dd {
   font-family: var(--tf-font-body);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.3;
   margin-top: 0.2rem;
 }
@@ -1259,13 +1261,13 @@ html.lenis, html.lenis body { height: auto; }
   .tf-ticket-main::after, .tf-ticket-train { animation: none; }
 }
 
-/* Giant hero words: yesterday's dense look (Kanit Black, tight tracking), brand gradient */
+/* Giant hero words: Orbitron Black, the brand-kit / hackathon-site display face, at max weight */
 .tf-hero-title {
-  font-family: 'Kanit', 'Orbitron', system-ui, sans-serif;
+  font-family: 'Orbitron', 'Michroma', system-ui, sans-serif;
   font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 0.88;
-  margin-left: -0.04em;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  margin-left: -0.03em;
 }
 
 /* ── Fade-in primitive (driven by tf.js) ──────────────────── */
@@ -1320,7 +1322,7 @@ html.lenis, html.lenis body { height: auto; }
   .tf-facts { grid-template-columns: 1fr; }
   .tf-fact { border-right: 0; border-bottom: 1px solid var(--tf-ink-faint); }
   .tf-fact:last-child { border-bottom: 0; }
-  .tf-card-actions .tf-pill, .tf-card-actions .tf-ghost { flex: 1; padding-inline: 1rem; }
+  .tf-card-actions .tf-pill, .tf-card-actions .tf-ghost { flex: 1; padding-inline: 0.8rem; letter-spacing: 0.08em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
