@@ -17,7 +17,6 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="/styles.css" />
 
   <style>
     /* ══════════════════════════════════════════════════════════════
@@ -1161,7 +1160,7 @@
     <aside class="admin-sidebar" id="sidebar">
 
       <div class="sidebar-brand-box">
-        <a href="/" class="brand-link" title="Open Homepage">
+        <a href="index.html" class="brand-link" title="Open Homepage">
           <span class="brand-inst">ICEAS</span>
           <span class="brand-text">MINDHACK <span>2.0</span></span>
         </a>
@@ -1256,7 +1255,7 @@
         </div>
         <div class="topbar-right">
           <span class="status-badge confirmed" style="font-size: 0.68rem;">● Live Database</span>
-          <a href="/" target="_blank" rel="noopener" class="site-link-btn">
+          <a href="index.html" target="_blank" rel="noopener" class="site-link-btn">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Public Site &nearr;
           </a>
         </div>
@@ -1900,6 +1899,10 @@
               <input type="text" id="edit-college" class="form-input" required />
             </div>
           </div>
+          <div class="form-group">
+            <label class="form-label">City *</label>
+            <input type="text" id="edit-city" class="form-input" required />
+          </div>
           <div class="form-grid-2">
             <div class="form-group">
               <label class="form-label">Track Selection *</label>
@@ -1984,9 +1987,12 @@
   <!-- ══════════════════════════════════════════════════════════
        DASHBOARD CONTROLLER & CLIENT LOGIC
   ══════════════════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
   <script>
     (function() {
       const getApiBase = () => {
+        if (window.MindHackSupabase) return "";
         if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000")) {
           return "http://localhost:5000";
         }
@@ -2004,12 +2010,17 @@
         return nativeFetch(url, options);
       };
 
-      function redirectToLogin() {
-        if (window.location.protocol === "file:") {
-          window.location.href = "admin-login.html";
-        } else {
-          window.location.href = "/admin/login";
+      // Route export & PPT download links through Supabase client on GitHub Pages
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("a[href^='/api/admin/']");
+        if (link && window.MindHackSupabase) {
+          e.preventDefault();
+          window.MindHackSupabase.handleApiDownload(link.getAttribute("href"));
         }
+      });
+
+      function redirectToLogin() {
+        window.location.href = "admin-login.html";
       }
 
       // App State
@@ -2301,6 +2312,7 @@
             <div><span class="form-label">Leader Phone</span><div>${escapeHtml(r.leader_phone)}</div></div>
             <div><span class="form-label">Email Address</span><div style="font-family: var(--font-mono); color: #C4B5FD;">${escapeHtml(r.primary_email)}</div></div>
             <div><span class="form-label">College / Organization</span><div>${escapeHtml(r.college)}</div></div>
+            <div><span class="form-label">City</span><div>${escapeHtml(r.city || "—")}</div></div>
             <div><span class="form-label">Hackathon Track</span><div><span class="status-badge" style="background: rgba(76,93,215,0.12); color: #C4B5FD;">${escapeHtml(r.track)}</span> ${r.other_track ? `(${escapeHtml(r.other_track)})` : ''}</div></div>
             <div><span class="form-label">Team Size</span><div style="font-family: var(--font-mono); font-weight: 700;">${r.team_size} Members</div></div>
             <div><span class="form-label">Payment Status</span><div><span class="status-badge ${r.payment_status.toLowerCase()}">${r.payment_status}</span></div></div>
@@ -2347,6 +2359,7 @@
         document.getElementById("edit-primary-email").value = r.primary_email || "";
         document.getElementById("edit-leader-phone").value = r.leader_phone || "";
         document.getElementById("edit-college").value = r.college || "";
+        document.getElementById("edit-city").value = r.city || "";
         document.getElementById("edit-track").value = r.track || "AI / Machine Learning";
         document.getElementById("edit-github-url").value = r.github_url || "";
         document.getElementById("edit-project-summary").value = r.project_summary || "";
@@ -2374,6 +2387,7 @@
           primary_email: document.getElementById("edit-primary-email").value.trim(),
           leader_phone: document.getElementById("edit-leader-phone").value.trim(),
           college: document.getElementById("edit-college").value.trim(),
+          city: document.getElementById("edit-city").value.trim(),
           track: document.getElementById("edit-track").value.trim(),
           github_url: document.getElementById("edit-github-url").value.trim(),
           project_summary: document.getElementById("edit-project-summary").value.trim(),

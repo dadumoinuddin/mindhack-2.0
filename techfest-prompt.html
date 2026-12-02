@@ -4,22 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="MindHack 2.0 Techfest — Prompt Engineering arena. Format, focus areas and team registration." />
-  <meta name="theme-color" content="#08060d" />
-  <title>Prompt Engineering — MindHack 2.0 Techfest</title>
+  <meta name="description" content="MindHack 2.0 Techfest — Prompt2Pixel, the AI poster design competition. Format, focus areas and team registration." />
+  <meta name="theme-color" content="#05030B" />
+  <title>Prompt2Pixel — MindHack 2.0 Techfest</title>
 
-  <link rel="icon" href="assets/techfest/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/techfest/icon-180.png" />
+  <link rel="icon" href="tf-favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="tf-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="assets/techfest/tf.css?v=20261201c" />
-  <link rel="stylesheet" href="assets/techfest/tf-form.css?v=20261201c" />
+  <link rel="stylesheet" href="tf.css?v=3" />
+  <link rel="stylesheet" href="tf-form.css?v=3" />
 
   <script type="importmap">
     { "imports": {
@@ -30,12 +30,15 @@
 
 <body class="tf-body">
 
-  <header class="tf-nav" data-fade data-y="-20">
+  <header class="tf-nav">
+    <div class="tf-nav-left">
+      <a href="index.html" class="tf-nav-back" aria-label="MindHack 2.0 home"><svg class="tf-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span class="tf-back-text">Home</span></a>
+      <a href="techfest.html" class="tf-nav-back" aria-label="Back to Techfest"><span aria-hidden="true">&larr;</span><span class="tf-back-text">Techfest</span></a>
+    </div>
     <ul class="tf-nav-links" role="list">
-      <li><a href="techfest.html" class="tf-nav-link tf-nav-home">&larr; Techfest</a></li>
-      <li class="tf-hide-sm"><a href="#overview" class="tf-nav-link">Overview</a></li>
-      <li class="tf-hide-sm"><a href="#challenge" class="tf-nav-link">Challenge</a></li>
-      <li class="tf-hide-xs"><a href="techfest.html#arenas" class="tf-nav-link">All arenas</a></li>
+      <li><a href="#overview" class="tf-nav-link">Overview</a></li>
+      <li class="tf-hide-xs"><a href="#challenge" class="tf-nav-link">Challenge</a></li>
+      <li class="tf-hide-sm"><a href="techfest.html#arenas" class="tf-nav-link">All arenas</a></li>
     </ul>
     <a href="#register" class="tf-pill">Register</a>
   </header>
@@ -43,10 +46,10 @@
   <main>
     <section class="tf-hero" aria-labelledby="arena-title">
       <div class="tf-hero-top">
-        <span class="tf-eyebrow" data-fade data-delay="0.05">Techfest &nbsp;//&nbsp; Arena 01 &nbsp;//&nbsp; AI Challenge</span>
+        <span class="tf-eyebrow" data-fade data-delay="0.05">Techfest &nbsp;&bull;&nbsp; Arena 01 &nbsp;&bull;&nbsp; AI Poster Design</span>
         <h1 id="arena-title" data-fade data-delay="0.15" data-y="40">
-          <span class="tf-heading tf-hero-title" style="display:block">Prompt</span>
-          <span class="tf-hero-sub">Engineering</span>
+          <span class="tf-heading tf-hero-title tf-hero-title--fit" style="display:block">Prompt2Pixel</span>
+          <span class="tf-hero-sub">Imagine · Create · Design</span>
         </h1>
       </div>
 
@@ -54,7 +57,7 @@
       <div class="tf-hero-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
 
       <div class="tf-hero-bottom">
-        <p class="tf-hero-lede" data-fade data-delay="0.35" data-y="20">Talk to machines better than anyone else in the room.</p>
+        <p class="tf-hero-lede" data-fade data-delay="0.35" data-y="20">Turn a theme into a poster worth putting on a wall.</p>
         <div class="tf-hero-actions" data-fade data-delay="0.5" data-y="20">
           <a href="#register" class="tf-pill" data-magnet="60" data-strength="5">Register now</a>
           <a href="#overview" class="tf-ghost">Learn more</a>
@@ -62,16 +65,19 @@
       </div>
     </section>
 
-    <section class="tf-statement" id="overview" aria-labelledby="ov-title" style="min-height: auto;">
+    <section class="tf-statement tf-statement--auto" id="overview" aria-labelledby="ov-title">
+      <div class="tf-logo-badge" data-fade>
+        <img src="tf-logo-prompt2pixel.webp" width="800" height="800" decoding="async" alt="Prompt2Pixel official logo" />
+      </div>
       <h2 class="tf-heading tf-heading--xl" id="ov-title" data-fade data-y="40">Overview</h2>
       <p class="tf-reveal-text" data-reveal-text>
-        Challenge your ability to communicate with foundation AI models. Teams design creative, precise and
-        adversarial prompts to solve complex tasks and generate benchmarked outputs — the sharpest instructions,
-        not the longest ones, win the round.
+        Prompt2Pixel is the AI poster design competition of MindHack 2.0 Techfest. Teams turn a theme into a striking
+        poster by pairing sharp prompt engineering with real design sense: composition, typography and story.
+        Imagine it, prompt it, design it.
       </p>
       <div class="tf-facts" data-fade data-delay="0.1">
-        <div class="tf-fact"><div class="tf-fact-label">Team size</div><div class="tf-fact-value">2 – 5 members</div></div>
-        <div class="tf-fact"><div class="tf-fact-label">Category</div><div class="tf-fact-value">AI Challenge</div></div>
+        <div class="tf-fact"><div class="tf-fact-label">Team size</div><div class="tf-fact-value">2–5 members</div></div>
+        <div class="tf-fact"><div class="tf-fact-label">Category</div><div class="tf-fact-value">AI poster design</div></div>
         <div class="tf-fact"><div class="tf-fact-label">Schedule</div><div class="tf-fact-value">To be announced</div></div>
         <div class="tf-fact"><div class="tf-fact-label">Registration</div><div class="tf-fact-value">Open</div></div>
       </div>
@@ -83,29 +89,29 @@
         <li class="tf-row" data-fade>
           <span class="tf-row-num">01</span>
           <div>
-            <h3 class="tf-row-title">Zero-shot &amp; few-shot optimization</h3>
-            <p class="tf-row-desc">Get the right answer with the fewest, clearest instructions — and know when a couple of good examples beat a paragraph of rules.</p>
+            <h3 class="tf-row-title">Imagine</h3>
+            <p class="tf-row-desc">Interpret the theme and find a concept worth putting on a wall: one clear idea, told visually.</p>
           </div>
         </li>
         <li class="tf-row" data-fade data-delay="0.1">
           <span class="tf-row-num">02</span>
           <div>
-            <h3 class="tf-row-title">Adversarial evaluation &amp; jailbreak prevention</h3>
-            <p class="tf-row-desc">Probe how models fail, then write prompts that stay robust and on-task when the input tries to pull them off course.</p>
+            <h3 class="tf-row-title">Prompt</h3>
+            <p class="tf-row-desc">Craft and refine prompts that steer AI image tools toward your vision, instead of settling for the first result.</p>
           </div>
         </li>
         <li class="tf-row" data-fade data-delay="0.2">
           <span class="tf-row-num">03</span>
           <div>
-            <h3 class="tf-row-title">Structured output &amp; schema fidelity</h3>
-            <p class="tf-row-desc">Produce outputs that a program can trust — exact JSON shapes, consistent fields and zero stray text.</p>
+            <h3 class="tf-row-title">Design</h3>
+            <p class="tf-row-desc">Compose the final poster: layout, typography, hierarchy and colour that make the message land at a glance.</p>
           </div>
         </li>
         <li class="tf-row" data-fade data-delay="0.3">
           <span class="tf-row-num">04</span>
           <div>
-            <h3 class="tf-row-title">Creative solving under the clock</h3>
-            <p class="tf-row-desc">Fresh problems, tight time limits. Iterate fast as a team and ship the prompt that holds up. Detailed rules will be shared by the organisers.</p>
+            <h3 class="tf-row-title">Present</h3>
+            <p class="tf-row-desc">Show your poster and explain your process to the judges. The theme, tools and detailed rules will be shared by the organisers.</p>
           </div>
         </li>
       </ol>
@@ -114,40 +120,47 @@
     <section class="tf-register" id="register" aria-labelledby="reg-title">
       <div class="tf-register-head">
         <h2 class="tf-heading tf-heading--xl" id="reg-title" data-fade data-y="40">Register</h2>
-        <p data-fade data-delay="0.1">Prompt Engineering · team registration</p>
+        <p data-fade data-delay="0.1">Prompt2Pixel · team registration</p>
       </div>
-      <div data-arena-form="prompt-engineering" data-arena-name="Prompt Engineering" data-min="2" data-max="5"></div>
+      <div data-arena-form="prompt2pixel" data-arena-name="Prompt2Pixel" data-min="2" data-max="5"></div>
     </section>
   </main>
 
   <footer class="tf-footer" role="contentinfo">
     <div class="tf-footer-grid">
       <div>
-        <a href="index.html" class="tf-footer-brand" style="color: var(--tf-ink);">MindHack <span>2.0</span></a>
+        <a href="index.html" class="tf-footer-brand">MindHack <span>2.0</span></a>
         <p class="tf-footer-tag">Hack the Future. Build the Impossible.</p>
+        <div class="tf-footer-logos">
+          <img src="tf-foot-impact.webp" width="101" height="120" loading="lazy" decoding="async" alt="IMPACT Group of Institutions" />
+          <img src="tf-foot-iceas.webp" width="134" height="120" loading="lazy" decoding="async" alt="ICEAS" />
+          <a href="https://teamascent.in/" target="_blank" rel="noopener noreferrer"><img src="tf-foot-ascent.webp" width="126" height="120" loading="lazy" decoding="async" alt="Ascent Club" /></a>
+          <img src="tf-foot-metroverse.webp" width="149" height="120" loading="lazy" decoding="async" alt="Metroverse Techfest" />
+          <img src="tf-foot-mindhack.webp" width="135" height="120" loading="lazy" decoding="async" alt="MindHack 2.0" />
+        </div>
       </div>
       <nav aria-label="Techfest arenas">
         <h4>Techfest</h4>
         <ul role="list">
-          <li><a href="techfest.html">All Arenas</a></li>
-          <li><a href="techfest-roborace.html">Robo Race Grand Prix</a></li>
+          <li><a href="techfest.html">All arenas</a></li>
+          <li><a href="techfest-roborace.html">Formula X</a></li>
           <li><a href="techfest-crickverse.html">Crickverse</a></li>
         </ul>
       </nav>
-      <nav aria-label="Participate">
-        <h4>Participate</h4>
+      <nav aria-label="Navigation">
+        <h4>Navigation</h4>
         <ul role="list">
+          <li><a href="index.html">Home</a></li>
           <li><a href="hackathon.html">Hackathon</a></li>
-          <li><a href="prizes.html">Prizes &amp; Rewards</a></li>
-          <li><a href="guide.html#rules">Rules &amp; Eligibility</a></li>
+          <li><a href="prizes.html">Prizes</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
         </ul>
       </nav>
       <nav aria-label="Connect">
         <h4>Connect</h4>
         <ul role="list">
-          <li><a href="sponsors.html">Sponsors</a></li>
-          <li><a href="guide.html#faq">FAQs</a></li>
           <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="register.html">Hackathon registration</a></li>
         </ul>
       </nav>
     </div>
@@ -157,12 +170,13 @@
     </div>
   </footer>
 
-  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="lenis.min.js" defer></script>
   <script src="config.js" defer></script>
-  <script src="assets/techfest/tf.js?v=20261201c" defer></script>
-  <script src="assets/techfest/api-config.js?v=20261201c" defer></script>
-  <script src="assets/techfest/tf-form.js?v=20261201c" defer></script>
-  <script src="assets/techfest/tf-3d.js?v=20261201c" defer></script>
+  <script src="tf.js?v=3" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="tf-form.js?v=3" defer></script>
+  <script src="tf-3d.js?v=3" defer></script>
 </body>
 
 </html>

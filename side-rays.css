@@ -1,0 +1,24 @@
+/* SideRays background effect (React Bits port) — standalone for easy removal */
+.side-rays {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.side-rays__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mv-side-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0.62;
+  mix-blend-mode: screen;
+}

@@ -1951,10 +1951,6 @@ def admin_audit_logs():
         rows = [dict(r) for r in conn.execute("SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT ?", (limit,))]
         return jsonify({"status": "success", "logs": rows})
 
-# ── Techfest arenas + Site Admin (self-contained module) ──────
-from techfest_api import techfest_bp
-app.register_blueprint(techfest_bp)
-
 # ══════════════════════════════════════════════════════════════
 # RUN SERVER
 # ══════════════════════════════════════════════════════════════

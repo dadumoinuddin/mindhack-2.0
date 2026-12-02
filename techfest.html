@@ -5,21 +5,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="MindHack 2.0 Techfest — three competition arenas: Prompt Engineering, Robo Race Grand Prix and Crickverse." />
-  <meta name="theme-color" content="#08060d" />
+    content="MindHack 2.0 Techfest — three competition arenas at Metroverse: Prompt2Pixel, Formula X and Crickverse." />
+  <meta name="theme-color" content="#05030B" />
   <title>MindHack 2.0 — Techfest</title>
 
-  <link rel="icon" href="assets/techfest/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/techfest/icon-180.png" />
+  <link rel="icon" href="tf-favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="tf-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;900&family=Exo+2:wght@400;500;600&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;900&family=Michroma&family=Exo+2:wght@400;500;600;700&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="assets/techfest/tf.css" />
+  <link rel="stylesheet" href="tf.css?v=3" />
 
   <script type="importmap">
     {
@@ -33,13 +33,16 @@
 
 <body class="tf-body">
 
-  <!-- ═════════════ NAV ═════════════ -->
-  <header class="tf-nav" data-fade data-y="-20">
+  <!-- ═════════════ NAV (MindHack sub-page pattern) ═════════════ -->
+  <header class="tf-nav">
+    <div class="tf-nav-left">
+      <a href="index.html" class="tf-nav-back" aria-label="MindHack 2.0 home"><svg class="tf-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span class="tf-back-text">Home</span></a>
+    </div>
     <ul class="tf-nav-links" role="list">
-      <li><a href="index.html" class="tf-nav-link tf-nav-home">&larr; Home</a></li>
       <li><a href="#arenas" class="tf-nav-link">Arenas</a></li>
-      <li class="tf-hide-sm"><a href="#how" class="tf-nav-link">How it works</a></li>
-      <li class="tf-hide-sm"><a href="hackathon.html" class="tf-nav-link">Hackathon</a></li>
+      <li class="tf-hide-xs"><a href="#how" class="tf-nav-link">How it works</a></li>
+      <li class="tf-hide-sm"><a href="prizes.html" class="tf-nav-link">Prizes</a></li>
+      <li class="tf-hide-sm"><a href="sponsors.html" class="tf-nav-link">Sponsors</a></li>
     </ul>
     <a href="#arenas" class="tf-pill">Register</a>
   </header>
@@ -48,7 +51,7 @@
     <!-- ═════════════ HERO ═════════════ -->
     <section class="tf-hero" aria-labelledby="tf-hero-title">
       <div class="tf-hero-top">
-        <span class="tf-eyebrow" data-fade data-delay="0.05">ICEAS &nbsp;//&nbsp; MindHack 2.0 &nbsp;//&nbsp; <span data-cfg="date">19 March 2027</span></span>
+        <span class="tf-eyebrow" data-fade data-delay="0.05">ICEAS</span>
         <h1 class="tf-heading tf-hero-title" id="tf-hero-title" data-fade data-delay="0.15" data-y="40">Techfest</h1>
       </div>
 
@@ -57,7 +60,7 @@
 
       <div class="tf-hero-bottom">
         <p class="tf-hero-lede" data-fade data-delay="0.35" data-y="20">
-          Three arenas. One stage. Prompt battles, robot races and a three-round mystery.
+          Three arenas. One stage. AI posters, robot races and a three-round cricket challenge.
         </p>
         <div class="tf-hero-actions" data-fade data-delay="0.5" data-y="20">
           <a href="#arenas" class="tf-pill" data-magnet="60" data-strength="5">
@@ -71,20 +74,20 @@
     <!-- ═════════════ SCROLL-LINKED MARQUEE ═════════════ -->
     <section class="tf-marquee" aria-label="Techfest arenas">
       <div class="tf-marquee-row" data-marquee="right" aria-hidden="true">
-        <span class="tf-marquee-word tf-marquee-word--solid">Prompt Engineering <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--outline">Robo Race <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--solid">Prompt2Pixel <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--outline">Formula X <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <span class="tf-marquee-word tf-marquee-word--solid">Crickverse <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--outline">Prompt Engineering <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--solid">Robo Race <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--outline">Prompt2Pixel <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--solid">Formula X <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <span class="tf-marquee-word tf-marquee-word--outline">Crickverse <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
       </div>
       <div class="tf-marquee-row" data-marquee="left" aria-hidden="true">
-        <span class="tf-marquee-word tf-marquee-word--outline">MindHack 2.0 <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--solid">Techfest <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--outline">Three Arenas <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--outline">Metroverse <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <span class="tf-marquee-word tf-marquee-word--solid">MindHack 2.0 <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <span class="tf-marquee-word tf-marquee-word--outline">Techfest <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-        <span class="tf-marquee-word tf-marquee-word--solid">Three Arenas <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--solid">Metroverse <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--outline">MindHack 2.0 <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
+        <span class="tf-marquee-word tf-marquee-word--solid">Techfest <svg class="tf-marquee-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
       </div>
     </section>
 
@@ -97,31 +100,40 @@
 
       <h2 class="tf-heading tf-heading--xl" id="tf-about-title" data-fade data-y="40">The Arena</h2>
       <p class="tf-reveal-text" data-reveal-text>
-        Techfest is the competitive side of MindHack 2.0. While the hackathon builds, the arenas battle — engineers
-        who can talk to machines, builders whose robots race, and squads ready for a three-round challenge we are
-        keeping under wraps. Pick your arena, bring your team and step on stage.
+        Techfest is the competitive heart of Metroverse at MindHack 2.0. While the hackathon builds, the arenas
+        battle: designers who turn prompts into posters, builders whose robots race, and squads ready for a
+        three-round cricket challenge. Pick your arena, bring your team and step on stage.
       </p>
       <a href="#arenas" class="tf-pill" data-fade data-delay="0.1" data-magnet="80">Pick your arena</a>
     </section>
 
-    <!-- ═════════════ ARENAS (sticky stack) ═════════════ -->
+    <!-- ═════════════ ARENAS (metro route + sticky stack) ═════════════ -->
     <section class="tf-arenas" id="arenas" aria-labelledby="tf-arenas-title">
       <div class="tf-arenas-head">
         <h2 class="tf-heading tf-heading--xl" id="tf-arenas-title" data-fade data-y="40">Arenas</h2>
-        <p data-fade data-delay="0.1">Tap any card to open the arena — or jump straight to registration.</p>
+        <p data-fade data-delay="0.1">Three stops on the Metroverse line. Tap a card to open the arena, or jump straight to registration.</p>
       </div>
+
+      <nav class="tf-route" aria-label="Arena stops" data-fade data-delay="0.15">
+        <div class="tf-route-line" aria-hidden="true"></div>
+        <ol class="tf-route-stops">
+          <li><a class="tf-route-stop" href="#arena-prompt2pixel"><span class="tf-route-dot" aria-hidden="true"></span><span class="tf-route-name"><span class="tf-route-num">01</span><span class="tf-route-label">Prompt2Pixel</span></span></a></li>
+          <li><a class="tf-route-stop" href="#arena-formulax"><span class="tf-route-dot" aria-hidden="true"></span><span class="tf-route-name"><span class="tf-route-num">02</span><span class="tf-route-label">Formula X</span></span></a></li>
+          <li><a class="tf-route-stop" href="#arena-crickverse"><span class="tf-route-dot" aria-hidden="true"></span><span class="tf-route-name"><span class="tf-route-num">03</span><span class="tf-route-label">Crickverse</span></span></a></li>
+        </ol>
+      </nav>
 
       <div class="tf-stack" data-stack>
 
-        <!-- 01 · PROMPT ENGINEERING -->
+        <!-- 01 · PROMPT2PIXEL -->
         <div class="tf-stack-item">
-          <article class="tf-card" style="--i: 0" data-href="techfest-prompt.html" tabindex="0" role="link"
-            aria-label="Prompt Engineering arena — open details">
+          <article class="tf-card" id="arena-prompt2pixel" style="--i: 0" data-href="techfest-prompt.html" tabindex="0" role="link"
+            aria-label="Prompt2Pixel arena: open details">
             <div class="tf-card-top">
               <span class="tf-card-num" aria-hidden="true">01</span>
               <div>
-                <span class="tf-card-cat">Arena 01 · AI Challenge</span>
-                <h3 class="tf-card-title">Prompt Engineering</h3>
+                <span class="tf-card-cat">Arena 01 · AI Poster Design</span>
+                <h3 class="tf-card-title">Prompt2Pixel</h3>
               </div>
               <div class="tf-card-actions">
                 <a href="techfest-prompt.html#register" class="tf-pill">Register now</a>
@@ -131,36 +143,35 @@
             <div class="tf-card-body">
               <div class="tf-card-col">
                 <div class="tf-card-panel">
-                  <p class="tf-card-desc">Challenge your ability to communicate with foundation AI models. Design creative, precise and adversarial prompts to solve complex tasks and generate benchmarked outputs.</p>
-                  <div class="tf-card-chip-row"><span class="tf-chip">Team 2–5</span><span class="tf-chip">AI</span></div>
+                  <p class="tf-card-desc">An AI poster design competition. Turn a theme into a striking poster by pairing sharp prompts with real design sense: composition, typography and story.</p>
+                  <div class="tf-card-chip-row"><span class="tf-chip">Team 2–5</span><span class="tf-chip">Imagine · Create · Design</span></div>
                 </div>
                 <div class="tf-card-panel">
                   <ul class="tf-card-list" role="list">
-                    <li>Zero-shot &amp; few-shot prompt optimization</li>
-                    <li>Adversarial LLM evaluation &amp; jailbreak prevention</li>
-                    <li>Structured output generation &amp; JSON schema fidelity</li>
-                    <li>Creative problem-solving under tight time limits</li>
+                    <li>Theme interpretation and concept</li>
+                    <li>Prompt crafting for AI imagery</li>
+                    <li>Composition, typography and colour</li>
+                    <li>Final poster showcase</li>
                   </ul>
                 </div>
               </div>
-              <div class="tf-card-media">
-                <img src="assets/techfest/tf-prompt.webp" width="484" height="300" loading="lazy" decoding="async"
-                  alt="Participants working on laptops in the prompt engineering zone" />
-                <span class="tf-card-media-label">Arena 01</span>
+              <div class="tf-card-logo">
+                <img src="tf-logo-prompt2pixel.webp" width="800" height="800" loading="lazy" decoding="async" alt="Prompt2Pixel official logo" />
+                <span class="tf-card-logo-label">Arena 01</span>
               </div>
             </div>
           </article>
         </div>
 
-        <!-- 02 · ROBO RACE -->
+        <!-- 02 · FORMULA X -->
         <div class="tf-stack-item">
-          <article class="tf-card" style="--i: 1" data-href="techfest-roborace.html" tabindex="0" role="link"
-            aria-label="Robo Race Grand Prix arena — open details">
+          <article class="tf-card" id="arena-formulax" style="--i: 1" data-href="techfest-roborace.html" tabindex="0" role="link"
+            aria-label="Formula X arena: open details">
             <div class="tf-card-top">
               <span class="tf-card-num" aria-hidden="true">02</span>
               <div>
-                <span class="tf-card-cat">Arena 02 · Hardware &amp; Robotics</span>
-                <h3 class="tf-card-title">Robo Race Grand Prix</h3>
+                <span class="tf-card-cat">Arena 02 · Robotics Race</span>
+                <h3 class="tf-card-title">Formula X</h3>
               </div>
               <div class="tf-card-actions">
                 <a href="techfest-roborace.html#register" class="tf-pill">Register now</a>
@@ -171,21 +182,20 @@
               <div class="tf-card-col">
                 <div class="tf-card-panel">
                   <p class="tf-card-desc">High-octane robotics as autonomous and manual bots race across custom obstacle courses. Test motor torque, steering precision and sensor telemetry.</p>
-                  <div class="tf-card-chip-row"><span class="tf-chip">Team 2–5</span><span class="tf-chip">Hardware</span></div>
+                  <div class="tf-card-chip-row"><span class="tf-chip">Team 2–5</span><span class="tf-chip">Robotics</span></div>
                 </div>
                 <div class="tf-card-panel">
                   <ul class="tf-card-list" role="list">
-                    <li>Multi-terrain track with ramps &amp; chicanes</li>
-                    <li>Line-following &amp; obstacle avoidance trials</li>
-                    <li>Telemetry diagnostics &amp; wireless latency control</li>
+                    <li>Multi-terrain track with ramps and chicanes</li>
+                    <li>Line-following and obstacle avoidance trials</li>
+                    <li>Telemetry diagnostics and wireless latency control</li>
                     <li>Time-trial qualifiers and head-to-head finals</li>
                   </ul>
                 </div>
               </div>
-              <div class="tf-card-media">
-                <img src="assets/techfest/tf-roborace.webp" width="540" height="281" loading="lazy" decoding="async"
-                  alt="Robots on the Robo Race track" />
-                <span class="tf-card-media-label">Arena 02</span>
+              <div class="tf-card-logo">
+                <img src="tf-logo-formulax.webp" width="476" height="488" loading="lazy" decoding="async" alt="Formula X official logo" />
+                <span class="tf-card-logo-label">Arena 02</span>
               </div>
             </div>
           </article>
@@ -193,8 +203,8 @@
 
         <!-- 03 · CRICKVERSE -->
         <div class="tf-stack-item">
-          <article class="tf-card" style="--i: 2" data-href="techfest-crickverse.html" tabindex="0" role="link"
-            aria-label="Crickverse arena — open details">
+          <article class="tf-card" id="arena-crickverse" style="--i: 2" data-href="techfest-crickverse.html" tabindex="0" role="link"
+            aria-label="Crickverse arena: open details">
             <div class="tf-card-top">
               <span class="tf-card-num" aria-hidden="true">03</span>
               <div>
@@ -209,20 +219,20 @@
             <div class="tf-card-body">
               <div class="tf-card-col">
                 <div class="tf-card-panel">
-                  <p class="tf-card-desc">A brand-new, three-round game arriving at MindHack 2.0. Format, rules and round details are being finalised and will be revealed soon.</p>
+                  <p class="tf-card-desc">A brand-new, three-round cricket challenge arriving at MindHack 2.0. The format, rules and round details are being finalised and will be revealed soon.</p>
                   <div class="tf-card-chip-row"><span class="tf-chip">Team 2–5</span><span class="tf-chip tf-chip--hot">Coming soon</span></div>
                 </div>
                 <div class="tf-card-panel">
                   <ul class="tf-card-list" role="list">
-                    <li>Round 01 — to be announced</li>
-                    <li>Round 02 — to be announced</li>
-                    <li>Round 03 — to be announced</li>
+                    <li>Round 01: to be announced</li>
+                    <li>Round 02: to be announced</li>
+                    <li>Round 03: to be announced</li>
                   </ul>
                 </div>
               </div>
-              <div class="tf-soon-media" aria-label="Crickverse rounds — coming soon">
-                <div class="tf-soon-rounds" aria-hidden="true"><span>R1</span><span>R2</span><span>R3</span></div>
-                <div class="tf-soon-badge"><strong>Coming soon</strong><small>To be announced</small></div>
+              <div class="tf-card-logo">
+                <img src="tf-logo-crickverse.webp" width="637" height="640" loading="lazy" decoding="async" alt="Crickverse official logo" />
+                <span class="tf-card-logo-label">Arena 03 · Coming soon</span>
               </div>
             </div>
           </article>
@@ -231,45 +241,92 @@
       </div>
     </section>
 
-    <!-- ═════════════ HOW IT WORKS (light) ═════════════ -->
-    <section class="tf-light" id="how" aria-labelledby="tf-how-title">
-      <h2 class="tf-heading tf-heading--xl tf-heading--dark" id="tf-how-title" data-fade data-y="40">How it works</h2>
-      <ol class="tf-rows">
-        <li class="tf-row" data-fade data-delay="0">
-          <span class="tf-row-num">01</span>
-          <div>
-            <h3 class="tf-row-title">Choose your arena</h3>
-            <p class="tf-row-desc">Three competitions, three very different skill sets. Open any arena to read its format before you commit.</p>
+    <!-- ═════════════ HOW IT WORKS + BOARDING PASS ═════════════ -->
+    <section class="tf-how" id="how" aria-labelledby="tf-how-title">
+      <div class="tf-how-panel">
+        <div class="tf-how-steps">
+          <span class="tf-eyebrow" data-fade>Four stops to the stage</span>
+          <h2 class="tf-heading tf-heading--md" id="tf-how-title" data-fade data-delay="0.05" data-y="30">How it works</h2>
+          <ol class="tf-steps">
+            <li class="tf-step" data-fade data-delay="0.1">
+              <span class="tf-step-num">01</span>
+              <div>
+                <h3 class="tf-step-title">Choose your arena</h3>
+                <p class="tf-step-desc">Three competitions, three skill sets. Open an arena to read its format first.</p>
+              </div>
+            </li>
+            <li class="tf-step" data-fade data-delay="0.16">
+              <span class="tf-step-num">02</span>
+              <div>
+                <h3 class="tf-step-title">Register your team</h3>
+                <p class="tf-step-desc">Leader, college, city and teammates. Each arena has its own form and list.</p>
+              </div>
+            </li>
+            <li class="tf-step" data-fade data-delay="0.22">
+              <span class="tf-step-num">03</span>
+              <div>
+                <h3 class="tf-step-title">Get your registration ID</h3>
+                <p class="tf-step-desc">Issued the moment you submit. Every update goes to your primary email.</p>
+              </div>
+            </li>
+            <li class="tf-step" data-fade data-delay="0.28">
+              <span class="tf-step-num">04</span>
+              <div>
+                <h3 class="tf-step-title">Compete on stage</h3>
+                <p class="tf-step-desc">Schedules and round formats are announced by the organisers before the event.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tf-ticket-wrap" data-fade data-delay="0.15" data-y="40">
+        <aside class="tf-ticket" data-tilt aria-label="Metroverse boarding pass for MindHack 2.0 Techfest">
+          <div class="tf-ticket-main">
+            <div class="tf-ticket-head">
+              <img src="tf-foot-metroverse.webp" width="149" height="120" decoding="async" alt="" />
+              <div>
+                <span class="tf-ticket-kicker">Metroverse Line</span>
+                <span class="tf-ticket-type">Boarding pass</span>
+              </div>
+            </div>
+
+            <div class="tf-ticket-route" aria-hidden="true">
+              <div><small>From</small><strong>Idea</strong></div>
+              <div class="tf-ticket-track"><span class="tf-ticket-train"></span></div>
+              <div class="tf-ticket-to"><small>To</small><strong>Stage</strong></div>
+            </div>
+
+            <dl class="tf-ticket-grid">
+              <div><dt>Event</dt><dd>MindHack 2.0 Techfest</dd></div>
+              <div><dt>Date</dt><dd data-cfg="date">19 March 2027</dd></div>
+              <div><dt>Arenas</dt><dd>3 stops</dd></div>
+              <div><dt>Team</dt><dd>2–5 riders</dd></div>
+            </dl>
+
+            <div class="tf-ticket-count" data-countdown aria-live="off">
+              <span class="tf-ticket-count-label">Departs in</span>
+              <div class="tf-count">
+                <span><b data-cd="d">000</b><i>Days</i></span>
+                <span><b data-cd="h">00</b><i>Hrs</i></span>
+                <span><b data-cd="m">00</b><i>Min</i></span>
+                <span><b data-cd="s">00</b><i>Sec</i></span>
+              </div>
+            </div>
           </div>
-        </li>
-        <li class="tf-row" data-fade data-delay="0.1">
-          <span class="tf-row-num">02</span>
-          <div>
-            <h3 class="tf-row-title">Register your team</h3>
-            <p class="tf-row-desc">Fill the arena's registration form with your team leader, college and teammates. Every arena has its own form and its own list.</p>
+
+          <div class="tf-ticket-stub">
+            <span class="tf-barcode" aria-hidden="true"></span>
+            <a href="#arenas" class="tf-pill tf-ticket-cta">Board now</a>
           </div>
-        </li>
-        <li class="tf-row" data-fade data-delay="0.2">
-          <span class="tf-row-num">03</span>
-          <div>
-            <h3 class="tf-row-title">Get your registration ID</h3>
-            <p class="tf-row-desc">You receive a unique ID the moment you submit. Organisers use your primary email for every update that follows.</p>
-          </div>
-        </li>
-        <li class="tf-row" data-fade data-delay="0.3">
-          <span class="tf-row-num">04</span>
-          <div>
-            <h3 class="tf-row-title">Compete on stage</h3>
-            <p class="tf-row-desc">Schedules, venues and round formats for each arena will be announced by the organisers ahead of the event.</p>
-          </div>
-        </li>
-      </ol>
+        </aside>
+        </div>
+      </div>
     </section>
 
     <!-- ═════════════ CLOSING CTA ═════════════ -->
-    <section class="tf-cta tf-cta--lift" aria-labelledby="tf-cta-title">
+    <section class="tf-cta" aria-labelledby="tf-cta-title">
       <h2 class="tf-heading tf-heading--xl" id="tf-cta-title" data-fade data-y="40">Step on stage</h2>
-      <p data-fade data-delay="0.1">Building something bigger? The 24-hour MindHack hackathon runs alongside Techfest.</p>
+      <p data-fade data-delay="0.1">Building something bigger? The 24-hour MindHack 2.0 hackathon runs alongside Techfest.</p>
       <div class="tf-cta-actions" data-fade data-delay="0.2">
         <a href="#arenas" class="tf-pill" data-magnet="70">Register for an arena</a>
         <a href="hackathon.html" class="tf-ghost">Explore the hackathon</a>
@@ -281,32 +338,38 @@
   <footer class="tf-footer" role="contentinfo">
     <div class="tf-footer-grid">
       <div>
-        <a href="index.html" class="tf-footer-brand" style="color: var(--tf-ink);">MindHack <span>2.0</span></a>
+        <a href="index.html" class="tf-footer-brand">MindHack <span>2.0</span></a>
         <p class="tf-footer-tag">Hack the Future. Build the Impossible.</p>
+        <div class="tf-footer-logos">
+          <img src="tf-foot-impact.webp" width="101" height="120" loading="lazy" decoding="async" alt="IMPACT Group of Institutions" />
+          <img src="tf-foot-iceas.webp" width="134" height="120" loading="lazy" decoding="async" alt="ICEAS" />
+          <a href="https://teamascent.in/" target="_blank" rel="noopener noreferrer"><img src="tf-foot-ascent.webp" width="126" height="120" loading="lazy" decoding="async" alt="Ascent Club" /></a>
+          <img src="tf-foot-metroverse.webp" width="149" height="120" loading="lazy" decoding="async" alt="Metroverse Techfest" />
+          <img src="tf-foot-mindhack.webp" width="135" height="120" loading="lazy" decoding="async" alt="MindHack 2.0" />
+        </div>
       </div>
       <nav aria-label="Techfest arenas">
         <h4>Techfest</h4>
         <ul role="list">
-          <li><a href="techfest-prompt.html">Prompt Engineering</a></li>
-          <li><a href="techfest-roborace.html">Robo Race Grand Prix</a></li>
+          <li><a href="techfest-prompt.html">Prompt2Pixel</a></li>
+          <li><a href="techfest-roborace.html">Formula X</a></li>
           <li><a href="techfest-crickverse.html">Crickverse</a></li>
         </ul>
       </nav>
-      <nav aria-label="Participate">
-        <h4>Participate</h4>
+      <nav aria-label="Navigation">
+        <h4>Navigation</h4>
         <ul role="list">
+          <li><a href="index.html">Home</a></li>
           <li><a href="hackathon.html">Hackathon</a></li>
-          <li><a href="prizes.html">Prizes &amp; Rewards</a></li>
-          <li><a href="guide.html#rules">Rules &amp; Eligibility</a></li>
-          <li><a href="register.html">Hackathon Registration</a></li>
+          <li><a href="prizes.html">Prizes</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
         </ul>
       </nav>
       <nav aria-label="Connect">
         <h4>Connect</h4>
         <ul role="list">
-          <li><a href="sponsors.html">Sponsors</a></li>
-          <li><a href="guide.html#faq">FAQs</a></li>
           <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="register.html">Hackathon registration</a></li>
         </ul>
       </nav>
     </div>
@@ -316,10 +379,10 @@
     </div>
   </footer>
 
-  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="lenis.min.js" defer></script>
   <script src="config.js" defer></script>
-  <script src="assets/techfest/tf.js" defer></script>
-  <script src="assets/techfest/tf-3d.js" defer></script>
+  <script src="tf.js?v=3" defer></script>
+  <script src="tf-3d.js?v=3" defer></script>
 </body>
 
 </html>

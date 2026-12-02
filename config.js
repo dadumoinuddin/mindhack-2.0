@@ -123,22 +123,22 @@ const MINDHACK_CONFIG = {
     {
       key: "first",
       position: "FIRST PRIZE",
-      tag: "Winner",
-      amount: "TO BE ANNOUNCED",
+      tag: "1st Place",
+      amount: "₹75,000",
       description: "Awarded to the overall champion team of MindHack 2.0.",
     },
     {
       key: "second",
       position: "SECOND PRIZE",
-      tag: "Runner Up",
-      amount: "TO BE ANNOUNCED",
+      tag: "2nd Place",
+      amount: "₹45,000",
       description: "Awarded to the first runner-up team for outstanding innovation.",
     },
     {
       key: "third",
       position: "THIRD PRIZE",
-      tag: "Second Runner Up",
-      amount: "TO BE ANNOUNCED",
+      tag: "3rd Place",
+      amount: "₹30,000",
       description: "Awarded to the second runner-up team for exceptional execution.",
     },
   ],
@@ -152,13 +152,33 @@ const MINDHACK_CONFIG = {
   },
 
   // ── Sponsors ───────────────────────────────────────────────
-  // Add sponsors here when confirmed. Do NOT add placeholder/fake sponsors.
+  // Add confirmed sponsors below. Do NOT add placeholder/fake sponsors.
+  // Supported categories: titleSponsor, goldSponsors, silverSponsors, communityPartners.
+  // Each entry object supports:
+  //   {
+  //     name: "Sponsor Name",                 // Required: sponsor brand name
+  //     logo: "logo.svg",                   // Required: logo image path or URL
+  //     url: "https://example.com",           // Optional: official website URL
+  //     category: "Title Sponsors",           // Optional: sponsor category label
+  //     invert: false,                        // Optional: set true for dark-ink transparent logos
+  //   }
   sponsors: {
     titleSponsor: [],
     goldSponsors: [],
     silverSponsors: [],
     communityPartners: [],
   },
+
+  // ── Metro Train Towed Banner Sponsors ──────────────────────
+  // Displayed inside the futuristic advertising banner towed behind the hero metro train.
+  // Place logo files in the root folder alongside index.html and add/reorder entries here.
+  metroSponsors: [
+    { name: "Red Bull", logo: "red-bull.png" },
+    { name: "Monster Energy", logo: "monster-energy.png" },
+    { name: "Marvel", logo: "marvel.png" },
+    { name: "Google", logo: "google.png" },
+    { name: "Rockstar Games", logo: "rockstar-games.png" },
+  ],
 
   // ── Organising Committee ───────────────────────────────────
   committee: [

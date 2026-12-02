@@ -1,10 +1,26 @@
-# Private data — never publish
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Dependencies
+node_modules/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local database, uploaded presentations & admin browser session data
 data/
 storage/
-.env
-*.db
-
-# Local / generated
-__pycache__/
-*.pyc
 .temp_chrome_admin/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

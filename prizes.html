@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="lenis.css" />
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -650,10 +650,8 @@
 
         <!-- Center navigation links -->
           <ul class="nav-links" role="list">
-            <li><a href="domains.html" class="nav-link">Hackathon Domains</a></li>
             <li><a href="prizes.html" class="nav-link active">Prizes</a></li>
             <li><a href="sponsors.html" class="nav-link">Sponsors</a></li>
-            <li><a href="guide.html" class="nav-link">Guidelines</a></li>
           </ul>
 
           <!-- Right: Register CTA -->
@@ -668,354 +666,17 @@
   <!-- ══════════════════════════════════════════════════════════
      PAGE HERO
   ══════════════════════════════════════════════════════════ -->
-  <section class="page-hero">
+  <section class="page-hero" style="min-height: 60vh; display: flex; align-items: center;">
     <div class="container">
-      <h1 class="page-hero-title">Prize Pool &amp; Perks</h1>
-      <p class="page-hero-subtitle">
-        Compete for generous cash rewards, domain track bounties, cloud credits, direct interview fast-tracks, and
-        verified distinction credentials.
-      </p>
+      <h1 class="page-hero-title">Prize Pool</h1>
 
-      <!-- Prize Pool Metrics Strip -->
-      <div class="prize-metrics-bar" aria-label="MindHack 2.0 Rewards Metrics">
-        <div class="prize-metric-item">
-          <div class="prize-metric-val">&#8377;5,00,000+</div>
-          <div class="prize-metric-lbl">Total Rewards &amp; Perks</div>
-        </div>
-        <div class="prize-metric-item">
-          <div class="prize-metric-val">6 Tracks</div>
-          <div class="prize-metric-lbl">Domain Bounties</div>
-        </div>
+      <!-- Total Prize Pool Highlight -->
+      <div class="prize-metrics-bar" style="grid-template-columns: 1fr; max-width: 380px;" aria-label="MindHack 2.0 Total Prize Pool">
         <div class="prize-metric-item">
           <div class="prize-metric-val">&#8377;1,50,000</div>
-          <div class="prize-metric-lbl">Grand Champion Award</div>
-        </div>
-        <div class="prize-metric-item">
-          <div class="prize-metric-val">100%</div>
-          <div class="prize-metric-lbl">Guaranteed Swag &amp; Meals</div>
+          <div class="prize-metric-lbl">Total Prize Pool</div>
         </div>
       </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════════════════════════════════
-     PODIUM CHAMPIONS SECTION
-  ══════════════════════════════════════════════════════════ -->
-  <section class="section podium-section" style="padding-block: clamp(48px, 6vw, 80px);">
-    <div class="container">
-
-      <div class="podium-section-header">
-        <h2 class="section-title">The Grand Champions</h2>
-        <p class="section-subtitle" style="max-width: 620px; margin-inline: auto;">
-          Top three teams across all domains receive prestige honors, cash pool, and hiring fast-tracks.
-        </p>
-      </div>
-
-      <div class="podium-grid">
-
-        <!-- SECOND PRIZE (Left - Medium height: 265px) -->
-        <article class="podium-card second-prize">
-          <h3 class="podium-title">SECOND PRIZE</h3>
-          <div class="podium-amount-box">
-            <span class="podium-amount-label">Award Value</span>
-            <p class="podium-amount">TO BE ANNOUNCED</p>
-          </div>
-        </article>
-
-        <!-- FIRST PRIZE (Middle - Tallest height: 335px) -->
-        <article class="podium-card first-prize">
-          <h3 class="podium-title">FIRST PRIZE</h3>
-          <div class="podium-amount-box" style="border-color: rgba(245, 158, 11, 0.45);">
-            <span class="podium-amount-label">Grand Prize Pool</span>
-            <p class="podium-amount">TO BE ANNOUNCED</p>
-          </div>
-        </article>
-
-        <!-- THIRD PRIZE (Right - Shortest height: 215px) -->
-        <article class="podium-card third-prize">
-          <h3 class="podium-title">THIRD PRIZE</h3>
-          <div class="podium-amount-box">
-            <span class="podium-amount-label">Award Value</span>
-            <p class="podium-amount">TO BE ANNOUNCED</p>
-          </div>
-        </article>
-
-      </div>
-
-
-      <!-- ══════════════════════════════════════════════════════════
-         TRACK INNOVATION BOUNTIES
-      ══════════════════════════════════════════════════════════ -->
-      <div style="margin-top: 5rem;">
-        <div class="podium-section-header">
-          <h2 class="section-title">Domain Track Awards</h2>
-          <p class="section-subtitle" style="max-width: 620px; margin-inline: auto;">
-            Awarded to the most innovative, technically sound projects across each challenge frontier.
-          </p>
-        </div>
-
-        <div class="bounties-grid">
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 01</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">AI &amp; Machine Learning Bounty</h3>
-              <p class="bounty-desc">
-                Awarded for groundbreaking generative AI, autonomous agent workflows, or predictive intelligence
-                implementations.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Domain Trophy + GPU Compute Credits
-            </div>
-          </div>
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 02</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">Web3 &amp; Decentralised Award</h3>
-              <p class="bounty-desc">
-                Awarded for secure smart contract architecture, zk-proof validation, and practical decentralized
-                utility.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Protocol Grants + Ecosystem Fast-Track
-            </div>
-          </div>
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 03</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">HealthTech &amp; MedTech Prize</h3>
-              <p class="bounty-desc">
-                Awarded for life-advancing medical analytics, remote patient diagnostics, or clinical record systems.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Clinical Validation Mentorship
-            </div>
-          </div>
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 04</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">CleanTech &amp; Sustainability Award</h3>
-              <p class="bounty-desc">
-                Awarded for carbon reduction platforms, renewable energy grid balancers, and circular economy systems.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Green Tech Accelerator Review
-            </div>
-          </div>
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 05</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">EdTech &amp; Social Impact Award</h3>
-              <p class="bounty-desc">
-                Awarded for democratized learning, accessibility tooling for disabled individuals, or civic solutions.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Non-Profit Partner Support
-            </div>
-          </div>
-
-          <div class="bounty-card">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag">Track 06</span>
-                <span class="bounty-reward">&#9733; Track Winner</span>
-              </div>
-              <h3 class="bounty-title">Cybersecurity &amp; Defense Bounty</h3>
-              <p class="bounty-desc">
-                Awarded for zero-trust authorization, offensive mitigation tools, cryptographic privacy, or packet
-                analysis.
-              </p>
-            </div>
-            <div class="bounty-reward">
-              Cash Bounty + Security Audit Lab Credits
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-
-      <!-- ══════════════════════════════════════════════════════════
-         SPECIAL RECOGNITION HONORS
-      ══════════════════════════════════════════════════════════ -->
-      <div style="margin-top: 5rem;">
-        <div class="podium-section-header">
-          <h2 class="section-title">Spotlight Honors</h2>
-          <p class="section-subtitle" style="max-width: 620px; margin-inline: auto;">
-            Celebrating exceptional diversity, technical polish, craftsmanship, and freshmen ingenuity.
-          </p>
-        </div>
-
-        <div class="bounties-grid">
-          <div class="bounty-card" style="border-color: rgba(244, 114, 182, 0.35);">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag"
-                  style="color: #f472b6; border-color: rgba(244, 114, 182, 0.4);">&#128105;&#8205;&#128187;
-                  Diversity</span>
-              </div>
-              <h3 class="bounty-title">All-Women Hackers Excellence Award</h3>
-              <p class="bounty-desc">
-                Cash prize, special trophies, and direct mentorship awarded to the top all-women or women-led
-                engineering team.
-              </p>
-            </div>
-            <div class="bounty-reward" style="color: #f472b6;">
-              Cash Prize + Women-in-Tech Fellowship
-            </div>
-          </div>
-
-          <div class="bounty-card" style="border-color: rgba(147, 197, 253, 0.35);">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag" style="color: #93c5fd; border-color: rgba(147, 197, 253, 0.4);">&#127912; UI /
-                  UX</span>
-              </div>
-              <h3 class="bounty-title">Best UI/UX Design &amp; Craftsmanship</h3>
-              <p class="bounty-desc">
-                Awarded to the project demonstrating flawless interaction design, typography, accessibility, and
-                intuitive user delight.
-              </p>
-            </div>
-            <div class="bounty-reward" style="color: #93c5fd;">
-              Design Gear + UI/UX Pro Mentorship
-            </div>
-          </div>
-
-          <div class="bounty-card" style="border-color: rgba(167, 243, 208, 0.35);">
-            <div>
-              <div class="bounty-card-header">
-                <span class="bounty-tag" style="color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4);">&#128640;
-                  Rising Star</span>
-              </div>
-              <h3 class="bounty-title">Best Freshman / Debutant Team</h3>
-              <p class="bounty-desc">
-                Recognizing first-time hackathon attendees from 1st &amp; 2nd year who show extraordinary technical
-                curiosity and grit.
-              </p>
-            </div>
-            <div class="bounty-reward" style="color: #6ee7b7;">
-              Cash Perk + Starter Tech Kits
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ══════════════════════════════════════════════════════════
-         UNIVERSAL PARTICIPANT PERKS (FOR EVERY ATTENDEE)
-      ══════════════════════════════════════════════════════════ -->
-      <div class="universal-perks-card">
-        <div style="text-align: center; max-width: 680px; margin: 0 auto;">
-          <span class="page-hero-badge" style="margin-bottom: 0.85rem;">
-            Guaranteed Benefits
-          </span>
-          <h2 class="podium-title" style="margin-bottom: 0.75rem;">What Every Participant Receives</h2>
-          <p style="font-family: var(--font-body); font-size: 0.95rem; color: var(--gray-soft); line-height: 1.6;">
-            At MindHack 2.0, nobody goes home empty-handed. Every accepted participant receives full hospitality,
-            developer perks, and credentials.
-          </p>
-        </div>
-
-        <div class="perks-grid">
-          <div class="perk-box">
-            <div class="perk-box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
-                </path>
-              </svg>
-            </div>
-            <h3 class="perk-box-title">Official Certificate</h3>
-            <p class="perk-box-desc">Digitally verifiable participation credential shareable on LinkedIn and portfolios.
-            </p>
-          </div>
-
-          <div class="perk-box">
-            <div class="perk-box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-            </div>
-            <h3 class="perk-box-title">Swag Kit</h3>
-            <p class="perk-box-desc">Limited edition MindHack 2.0 t-shirt, holographic vinyl stickers, custom badge
-              &amp; lanyard.</p>
-          </div>
-
-          <div class="perk-box">
-            <div class="perk-box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-              </svg>
-            </div>
-            <h3 class="perk-box-title">Cloud &amp; API Credits</h3>
-            <p class="perk-box-desc">Free developer access to sponsor LLM models, vector databases, and GPU compute
-              sandboxes.</p>
-          </div>
-
-          <div class="perk-box">
-            <div class="perk-box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-              </svg>
-            </div>
-            <h3 class="perk-box-title">Free Hospitality</h3>
-            <p class="perk-box-desc">All meals, midnight snacks, Red Bull/energy drinks, and comfortable rest spaces
-              provided.</p>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ══════════════════════════════════════════════════════════
-         CALL TO ACTION
-      ══════════════════════════════════════════════════════════ -->
-      <div class="prizes-cta-card">
-        <h2 class="podium-title" style="margin-bottom: 1rem;">Ready to Claim Your Victory?</h2>
-        <p
-          style="font-family: var(--font-body); font-size: 0.98rem; color: var(--gray-soft); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.6;">
-          Join over 24,000 students competing across 6 engineering frontiers. Assemble your team and build the
-          impossible.
-        </p>
-        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;">
-          <a href="register.html" class="btn btn-primary" style="padding: 0.75rem 2rem; border-radius: 9999px;">
-            Register Your Team Now &rarr;
-          </a>
-          <a href="domains.html" class="btn btn-outline" style="padding: 0.75rem 1.75rem; border-radius: 9999px;">
-            Explore Problem Tracks
-          </a>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -1041,16 +702,13 @@
               <li><a href="index.html#hero">Home</a></li>
               <li><a href="index.html#about">About</a></li>
               <li><a href="index.html#highlights">Highlights</a></li>
-              <li><a href="domains.html">Hackathon Domains</a></li>
               <li><a href="prizes.html">Prizes</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h4 class="footer-col-title">Guidelines</h4>
+            <h4 class="footer-col-title">Event</h4>
             <ul role="list">
-              <li><a href="guide.html#rules">Rules &amp; Eligibility</a></li>
-              <li><a href="guide.html#how-to">How to Participate</a></li>
-              <li><a href="guide.html#faq">FAQs</a></li>
+              <li><a href="hackathon.html">Hackathon</a></li>
               <li><a href="sponsors.html">Sponsors</a></li>
             </ul>
           </div>
@@ -1073,8 +731,9 @@
     </div>
   </footer>
 
-  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="lenis.min.js"></script>
   <script src="config.js"></script>
+  <script src="metroverse-bg.js"></script>
 </body>
 
 </html>

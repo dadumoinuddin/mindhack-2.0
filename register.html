@@ -160,19 +160,36 @@
           </div>
         </div>
 
-        <!-- 6. College / Organization -->
-        <div class="form-group" style="margin-top: 1rem;">
-          <label for="college" class="form-label">
-            College / University / Organization <span class="req-star">*</span>
-          </label>
-          <input
-            type="text"
-            id="college"
-            name="college"
-            class="form-input"
-            placeholder="e.g. National Institute of Technology"
-            required
-          />
+        <!-- 6. College / Organization & 7. City -->
+        <div class="form-grid-2" style="margin-top: 1rem;">
+          <div class="form-group">
+            <label for="college" class="form-label">
+              College / University / Organization <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="college"
+              name="college"
+              class="form-input"
+              placeholder="e.g. National Institute of Technology"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="city" class="form-label">
+              City <span class="req-star">*</span>
+            </label>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              class="form-input"
+              placeholder="e.g. Bangalore"
+              required
+              autocomplete="address-level2"
+            />
+          </div>
         </div>
       </section>
 
@@ -463,12 +480,15 @@
     </form>
   </main>
 
-  <!-- Registration Logic & Razorpay Client Handler -->
+  <!-- Supabase SDK & Registration Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
   <script>
     (function() {
       // ── Central Configuration ───────────────────────────────
       // Organizers can configure fees or retrieve from backend /api/config
       const getApiBase = () => {
+        if (window.MindHackSupabase) return "";
         if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000")) {
           return "http://localhost:5000";
         }
@@ -745,6 +765,7 @@
         formData.append("leader_name", document.getElementById("leader_name").value.trim());
         formData.append("leader_phone", document.getElementById("leader_phone").value.trim());
         formData.append("college", document.getElementById("college").value.trim());
+        formData.append("city", document.getElementById("city").value.trim());
         formData.append("teammates", JSON.stringify(teammates));
         formData.append("track", selectedTrack.value);
         if (selectedTrack.value === "Other") {
@@ -788,7 +809,7 @@
 
         } catch (err) {
           console.error("Network or submission error:", err);
-          showAlert("Unable to connect to the registration server. If running locally, please ensure 'python server.py' is running.", "error");
+          showAlert("Unable to connect to the registration database. Please check your internet connection and try again.", "error");
           setSubmitting(false);
         }
       });

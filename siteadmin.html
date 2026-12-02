@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fffdf7" />
   <title>Registration Ledger — MindHack 2.0</title>
 
-  <link rel="icon" href="assets/techfest/icon-admin.svg" type="image/svg+xml" />
+  <link rel="icon" href="mindhack-logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -496,15 +496,20 @@
     <div class="login-card">
       <span class="kicker">MindHack 2.0 &middot; Site Admin</span>
       <h1>The registration <em>ledger.</em></h1>
-      <p class="lede">Every hackathon and Techfest arena sign-up, in one place. Enter the site admin key to continue.</p>
+      <p class="lede">Every hackathon and Techfest arena sign-up, in one place. Sign in with your MindHack admin account to continue.</p>
       <form id="login-form" autocomplete="off">
-        <label for="pw">Site admin key</label>
+        <label for="email">Admin email</label>
+        <div class="login-row" style="margin-bottom: 1.25rem;">
+          <input type="email" id="email" name="email" required autocomplete="username" />
+        </div>
+        <label for="pw">Password</label>
         <div class="login-row">
           <input type="password" id="pw" name="password" required autocomplete="current-password" />
           <button type="submit" class="btn btn-red" id="login-btn">Open ledger</button>
         </div>
         <p class="login-error" id="login-error" role="alert"></p>
       </form>
+      <p style="margin-top: 1.5rem; color: var(--ink-soft);">Just looking? <button type="button" class="btn btn-text" id="demo-btn" style="padding-inline: 0.2rem;">View demo ledger</button></p>
     </div>
   </main>
 
@@ -586,8 +591,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <script src="assets/techfest/api-config.js?v=20261201c"></script>
-  <script src="assets/techfest/siteadmin.js?v=20261201c"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="tf-siteadmin.js?v=3"></script>
 </body>
 
 </html>

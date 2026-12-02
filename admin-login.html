@@ -17,7 +17,6 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="/styles.css" />
 
   <style>
     :root {
@@ -565,7 +564,7 @@
 
     <!-- Return Navigation -->
     <div class="return-nav">
-      <a href="/" class="return-link">
+      <a href="index.html" class="return-link">
         <span>&larr;</span> Return to MindHack 2.0 Website
       </a>
     </div>
@@ -573,9 +572,12 @@
   </main>
 
   <!-- Client-side Authentication Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
   <script>
     (function() {
       const getApiBase = () => {
+        if (window.MindHackSupabase) return "";
         if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000")) {
           return "http://localhost:5000";
         }
@@ -656,11 +658,7 @@
           if (res.ok && data.status === "success") {
             showAlert("Authentication verified. Loading dashboard...", "success");
             setTimeout(() => {
-              if (window.location.protocol === "file:") {
-                window.location.href = "http://localhost:5000/admin/dashboard";
-              } else {
-                window.location.href = "/admin/dashboard";
-              }
+              window.location.href = "admin-dashboard.html";
             }, 500);
           } else {
             showAlert(data.message || "Invalid email or password. Please verify your credentials.", "error");
@@ -669,9 +667,8 @@
         } catch (err) {
           console.warn("API request failed:", err);
           showAlert(
-            "<strong>Backend server is not reachable at http://localhost:5000.</strong><br>" +
-            "Please make sure the Python server is running:<br>" +
-            "<code style='font-family: var(--font-mono); color: #C231C9; font-size: 0.82rem;'>python server.py</code>",
+            "<strong>Unable to connect to Supabase Authentication.</strong><br>" +
+            "Please check your internet connection and verify the admin user exists in Supabase.",
             "error"
           );
           setLoading(false);

@@ -483,6 +483,7 @@
   /* ── Wait for DOM ─────────────────────────────────────────── */
   document.addEventListener("DOMContentLoaded", () => {
     initMetroverseScene();
+    initMetroTrailerSponsors();
     initLenisScroll();
     initNav();
     initHeroMeta();
@@ -511,9 +512,11 @@
   /* ── Dynamic Live Hydration from Admin CMS ─────────────────── */
   async function hydrateFromBackend() {
     try {
-      const apiBase = (window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000"))
-        ? "http://localhost:5000"
-        : "";
+      const apiBase = window.MindHackSupabase
+        ? ""
+        : ((window.location.protocol === "file:" || (window.location.port && window.location.port !== "5000"))
+          ? "http://localhost:5000"
+          : "");
       const res = await fetch(`${apiBase}/api/public/content`, { credentials: "include" });
       if (!res.ok) return;
       const data = await res.json();
@@ -796,6 +799,33 @@
      - Gentle GPU-composited mouse parallax on background depth layers
      - Respects prefers-reduced-motion & simplifies on smaller screens
   ══════════════════════════════════════════════════════════ */
+  function initMetroTrailerSponsors() {
+    const trailer = document.getElementById("mv-sponsor-trailer");
+    const logosWrap = document.getElementById("mv-trailer-logos");
+    if (!trailer || !logosWrap) return;
+
+    const list = CFG && Array.isArray(CFG.metroSponsors) ? CFG.metroSponsors : null;
+    if (!list) return;
+
+    const valid = list.filter(
+      (item) => item && typeof item.name === "string" && item.name.trim() && typeof item.logo === "string" && item.logo.trim()
+    );
+
+    if (valid.length === 0) {
+      trailer.hidden = true;
+      logosWrap.innerHTML = "";
+      return;
+    }
+
+    trailer.hidden = false;
+    logosWrap.innerHTML = valid
+      .map(
+        (s) =>
+          `<img src="${esc(s.logo.trim())}" alt="${esc(s.name.trim())}" class="mv-trailer-logo" loading="eager" decoding="async" draggable="false" />`
+      )
+      .join("");
+  }
+
   function initMetroverseScene() {
     const hero = document.getElementById("hero");
     if (!hero) return;
@@ -1125,81 +1155,95 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     EVENT STATISTICS COUNTER ANIMATION
-     Smooth viewport reveal + easeOut counting from 0 to target
+     EVENT STATISTICS LIVE TRACKING & COUNTER ANIMATION
+     Fetches live counts from Supabase and animates smoothly
   ══════════════════════════════════════════════════════════ */
   function initEventStats() {
     const statsSection = document.getElementById("event-stats");
     if (!statsSection) return;
 
-    const statNumbers = statsSection.querySelectorAll(".event-stat-number[data-target]");
+    const statMap = {
+      registrations: document.getElementById("stat-live-registrations"),
+      attendees: document.getElementById("stat-live-attendees"),
+      colleges: document.getElementById("stat-live-colleges"),
+      cities: document.getElementById("stat-live-cities")
+    };
+    const statNumbers = Array.from(statsSection.querySelectorAll(".event-stat-number[data-target]"));
     if (!statNumbers.length) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isVisible = false;
+    let animFrameId = null;
 
-    if (prefersReducedMotion) {
-      statNumbers.forEach((el) => {
-        const target = parseInt(el.getAttribute("data-target"), 10);
-        if (!isNaN(target)) {
+    function animateNumbersToTargets() {
+      if (prefersReducedMotion) {
+        statNumbers.forEach((el) => {
+          const target = parseInt(el.getAttribute("data-target"), 10) || 0;
           el.textContent = target.toLocaleString("en-US");
-        }
-      });
-      statsSection.classList.add("visible");
-      return;
-    }
+        });
+        statsSection.classList.add("visible");
+        return;
+      }
 
-    // Set initial text to 0
-    statNumbers.forEach((el) => {
-      el.textContent = "0";
-    });
-
-    let animated = false;
-
-    const animateCount = () => {
-      if (animated) return;
-      animated = true;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
       statsSection.classList.add("visible");
 
-      const duration = 2000; // ms
+      const startVals = statNumbers.map((el) => parseInt(String(el.textContent || "0").replace(/,/g, ""), 10) || 0);
+      const targetVals = statNumbers.map((el) => parseInt(el.getAttribute("data-target"), 10) || 0);
+      const duration = 900;
       const startTime = performance.now();
-
-      // easeOutExpo
       const easeOut = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
-      const updateNumbers = (currentTime) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const easedProgress = easeOut(progress);
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = easeOut(progress);
 
-        statNumbers.forEach((el) => {
-          const target = parseInt(el.getAttribute("data-target"), 10);
-          if (isNaN(target)) return;
-          const currentVal = Math.round(easedProgress * target);
-          el.textContent = currentVal.toLocaleString("en-US");
+        statNumbers.forEach((el, idx) => {
+          const current = Math.round(startVals[idx] + (targetVals[idx] - startVals[idx]) * eased);
+          el.textContent = current.toLocaleString("en-US");
         });
 
         if (progress < 1) {
-          requestAnimationFrame(updateNumbers);
+          animFrameId = requestAnimationFrame(step);
         } else {
-          // Guarantee exact final formatted numbers
-          statNumbers.forEach((el) => {
-            const target = parseInt(el.getAttribute("data-target"), 10);
-            if (!isNaN(target)) {
-              el.textContent = target.toLocaleString("en-US");
-            }
+          statNumbers.forEach((el, idx) => {
+            el.textContent = targetVals[idx].toLocaleString("en-US");
           });
+          animFrameId = null;
         }
       };
 
-      requestAnimationFrame(updateNumbers);
-    };
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    async function refreshLiveStats() {
+      try {
+        const res = await fetch("/api/public/stats");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.status !== "success" || !data.stats) return;
+
+        Object.entries(statMap).forEach(([key, el]) => {
+          if (!el) return;
+          const val = Math.max(0, Number(data.stats[key]) || 0);
+          el.setAttribute("data-target", String(val));
+        });
+
+        if (isVisible) {
+          animateNumbersToTargets();
+        }
+      } catch (e) {
+        // Keep current numbers if offline
+      }
+    }
 
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              animateCount();
+              isVisible = true;
+              animateNumbersToTargets();
               observer.disconnect();
             }
           });
@@ -1208,8 +1252,17 @@
       );
       observer.observe(statsSection);
     } else {
-      animateCount();
+      isVisible = true;
+      animateNumbersToTargets();
     }
+
+    refreshLiveStats();
+    setInterval(() => {
+      if (!document.hidden) refreshLiveStats();
+    }, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshLiveStats();
+    });
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1221,19 +1274,21 @@
   const HIGHLIGHTS_DATA = [
     {
       id: "hackathon",
-      image: "assets/hackathon.jpg",
+      image: "hackathon.jpg",
       badge: "24-HOUR CHALLENGE",
       title: "MINDHACK HACKATHON",
       desc: "Non-stop innovation, intense problem-solving, and prototyping over an exhilarating hackathon experience.",
       actionText: "Flagship Event",
+      url: "hackathon.html",
     },
     {
       id: "techfest",
-      image: "assets/techfest.jpg",
+      image: "techfest.jpg",
       badge: "TECHNICAL ARENA",
       title: "TECHFEST",
       desc: "A premier celebration of technical excellence featuring interactive showcases, exhibitions, and tech events.",
       actionText: "Showcases & Expos",
+      url: "techfest.html",
     },
   ];
 
@@ -1244,8 +1299,8 @@
     grid.className = "highlights-grid highlights-showcase-stack";
 
     grid.innerHTML = HIGHLIGHTS_DATA.map(
-      ({ id, image, badge, title, desc }) => `
-        <article class="highlight-card highlight-showcase-card" data-event="${id}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(title)} — Click to view details">
+      ({ id, image, badge, title, desc, url }) => `
+        <article class="highlight-card highlight-showcase-card" data-event="${id}" data-url="${esc(url)}" role="link" tabindex="0" aria-label="${esc(title)} — Open full event details">
           <div class="showcase-tilt-wrapper">
             <div class="showcase-img-container">
               <img src="${image}" alt="${esc(title)}" class="showcase-img" loading="lazy" />
@@ -1539,25 +1594,24 @@
       return `
         <div class="hl-modal-inner">
           <div class="hl-modal-header">
-            <span class="hl-modal-badge">24-HOUR INNOVATION CHALLENGE</span>
-            <h2 class="hl-modal-title">MINDHACK HACKATHON</h2>
-            <p class="hl-modal-lead">An intensive innovation experience where creative minds come together to identify real-world problems, develop meaningful solutions and transform ideas into working prototypes.</p>
+            <span class="hl-modal-badge">ICEAS INTRA-COLLEGE HACKATHON // 24 HOURS</span>
+            <h2 class="hl-modal-title">MINDHACK 2.0 HACKATHON</h2>
+            <p class="hl-modal-lead">Flagship 24-hour intra-college hackathon at Impact College of Engineering &amp; Applied Sciences (ICEAS), Bangalore—50+ squads turning raw ideas into working, deployable products.</p>
           </div>
 
           <div class="hl-modal-section">
-            <h3 class="hl-section-heading">About the Hackathon</h3>
-            <p class="hl-modal-text">MindHack 2.0 brings together student innovators, developers, designers and problem-solvers to build practical technology solutions.</p>
-            <p class="hl-modal-text">Participants work in teams, explore challenges and turn innovative ideas into functional prototypes.</p>
+            <h3 class="hl-section-heading">About MindHack 2.0</h3>
+            <p class="hl-modal-text">For twenty-four nonstop hours, student developers, designers, and problem-solvers team up in squads of 2–4 builders to ship real-world MVPs through rapid prototyping, 1-on-1 mentor clinics, and midnight debugging before Demo Day.</p>
           </div>
 
           <div class="hl-modal-section">
-            <h3 class="hl-section-heading">What to Expect</h3>
+            <h3 class="hl-section-heading">5 Innovation Tracks</h3>
             <ul class="hl-feature-list" role="list">
-              <li class="hl-feature-item">Real-world problem-solving challenges.</li>
-              <li class="hl-feature-item">Collaborative team development.</li>
-              <li class="hl-feature-item">Technology-driven innovation.</li>
-              <li class="hl-feature-item">Creative product development.</li>
-              <li class="hl-feature-item">Project presentations and evaluation.</li>
+              <li class="hl-feature-item"><strong>TRK // 01 FullStack Development:</strong> End-to-end scalable web &amp; mobile systems.</li>
+              <li class="hl-feature-item"><strong>TRK // 02 Cybersecurity and Fintech:</strong> Trustworthy digital &amp; financial rails.</li>
+              <li class="hl-feature-item"><strong>TRK // 03 Agriculture:</strong> Smart farming, IoT sensors &amp; sustainable food chains.</li>
+              <li class="hl-feature-item"><strong>TRK // 04 Artificial Intelligence:</strong> Applied LLMs, computer vision &amp; edge-AI copilots.</li>
+              <li class="hl-feature-item"><strong>TRK // 05 Business Technology:</strong> Smarter operations, SaaS &amp; enterprise automation.</li>
             </ul>
           </div>
 
@@ -1566,45 +1620,42 @@
             <div class="hl-journey-grid">
               <div class="hl-journey-card">
                 <span class="hl-journey-num">01</span>
-                <h4 class="hl-journey-title">Ideation</h4>
-                <p class="hl-journey-desc">Understand the challenge and develop an innovative solution.</p>
+                <h4 class="hl-journey-title">Check-In &amp; Kickoff</h4>
+                <p class="hl-journey-desc">08:30 AM Check-in at ICEAS Main Auditorium; 10:00 AM 24-hour sprint begins.</p>
               </div>
               <div class="hl-journey-card">
                 <span class="hl-journey-num">02</span>
-                <h4 class="hl-journey-title">Planning</h4>
-                <p class="hl-journey-desc">Define the approach, technology and implementation strategy.</p>
+                <h4 class="hl-journey-title">Mentor Alpha</h4>
+                <p class="hl-journey-desc">04:00 PM 1-on-1 architecture reviews &amp; scope calibration at Mentor Pods A–D.</p>
               </div>
               <div class="hl-journey-card">
                 <span class="hl-journey-num">03</span>
-                <h4 class="hl-journey-title">Development</h4>
-                <p class="hl-journey-desc">Build, test and refine the proposed solution.</p>
+                <h4 class="hl-journey-title">Midnight Sprint</h4>
+                <p class="hl-journey-desc">11:30 PM Cyber Lounge fuel &amp; debugging; 03:00 AM pre-dawn stability audit.</p>
               </div>
               <div class="hl-journey-card">
                 <span class="hl-journey-num">04</span>
-                <h4 class="hl-journey-title">Presentation</h4>
-                <p class="hl-journey-desc">Demonstrate the project and explain its impact.</p>
+                <h4 class="hl-journey-title">Code Freeze &amp; Demo Day</h4>
+                <p class="hl-journey-desc">08:00 AM GitHub lock; 10:30 AM live 3-min jury demos &amp; ₹90,000+ awards.</p>
               </div>
             </div>
           </div>
 
           <div class="hl-modal-section hl-info-section">
-            <h3 class="hl-section-heading">Additional Information</h3>
+            <h3 class="hl-section-heading">Event &amp; Prize Overview</h3>
             <div class="hl-info-grid">
               <div class="hl-info-box">
-                <span class="hl-info-label">Event Duration</span>
-                <span class="hl-info-value">24 Hours</span>
+                <span class="hl-info-label">Duration &amp; Team Size</span>
+                <span class="hl-info-value">24 Hours &bull; 2–4 Builders</span>
               </div>
               <div class="hl-info-box">
-                <span class="hl-info-label">Team Size</span>
-                <span class="hl-info-value">To Be Announced</span>
+                <span class="hl-info-label">Prize Pool</span>
+                <span class="hl-info-value">₹90,000+ (₹50K / ₹25K / ₹15K)</span>
               </div>
             </div>
             <div class="hl-modal-actions">
-              <button type="button" class="hl-btn hl-btn-secondary" id="hl-explore-domains-btn">
-                Explore Hackathon Domains →
-              </button>
-              <a href="register.html" class="hl-btn hl-btn-primary">
-                Register Now
+              <a href="hackathon.html" class="hl-btn hl-btn-primary">
+                Open Full Hackathon Page
               </a>
             </div>
           </div>
@@ -1702,19 +1753,6 @@
 
     content.innerHTML = html;
 
-    // Hook up Explore Hackathon Domains button inside Hackathon popup
-    if (eventId === "hackathon") {
-      const exploreBtn = $("#hl-explore-domains-btn");
-      if (exploreBtn) {
-        exploreBtn.addEventListener("click", () => {
-          closeHighlightModal();
-          setTimeout(() => {
-            window.location.href = "domains.html";
-          }, 120);
-        });
-      }
-    }
-
     lenisInstance?.stop();
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -1747,7 +1785,7 @@
 
     function getCardUrl(card) {
       if (!card) return null;
-      return card.getAttribute("href") || (
+      return card.getAttribute("href") || card.dataset.url || (
         card.dataset.event === "hackathon" ? "hackathon.html" :
         card.dataset.event === "techfest" ? "techfest.html" : null
       );

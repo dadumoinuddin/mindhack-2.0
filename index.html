@@ -22,7 +22,8 @@
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="lenis.css" />
+  <link rel="stylesheet" href="side-rays.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <!--  -->
@@ -35,9 +36,15 @@
   <header class="nav-wrapper" id="navbar" role="banner">
     <nav class="nav-inner" aria-label="Main navigation">
 
+      <!-- Top-left Ascent Club logo -->
+      <a href="https://teamascent.in/" class="nav-ascent-brand" target="_blank" rel="noopener noreferrer"
+        aria-label="Ascent Club — Visit teamascent.in">
+        <img src="ascent-logo.png" alt="Ascent Club" class="nav-ascent-logo" loading="eager" decoding="async"
+          draggable="false" />
+      </a>
+
       <!-- Centred navigation links -->
       <ul class="nav-links" role="list">
-        <li><a href="domains.html" class="nav-link">Hackathon Domains</a></li>
         <li><a href="prizes.html" class="nav-link">Prizes</a></li>
         <li><a href="sponsors.html" class="nav-link">Sponsors</a></li>
       </ul>
@@ -202,6 +209,14 @@
       <div class="mv-atmosphere"></div>
       <div class="mv-stars"></div>
 
+      <!-- Optional SideRays WebGL2 atmospheric overlays (easy to remove) -->
+      <div class="side-rays mv-side-rays" id="hero-side-rays-left">
+        <canvas class="side-rays__canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="side-rays mv-side-rays" id="hero-side-rays">
+        <canvas class="side-rays__canvas" aria-hidden="true"></canvas>
+      </div>
+
       <!-- Layer 1: Glowing Purple Planetary Structure (Mouse Parallax: deep) -->
       <div class="mv-parallax-layer mv-planet-layer" data-parallax="0.015">
         <div class="mv-planet">
@@ -240,23 +255,30 @@
 
             <!-- Outer orbital ring (slow clockwise) -->
             <g class="mv-portal-ring mv-ring-outer">
-              <circle cx="300" cy="300" r="268" stroke="url(#mv-ring-grad-a)" stroke-width="1.5" stroke-dasharray="90 22 18 22 130 28" />
-              <circle cx="300" cy="300" r="256" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 14" />
+              <circle cx="300" cy="300" r="268" stroke="url(#mv-ring-grad-a)" stroke-width="1.5"
+                stroke-dasharray="90 22 18 22 130 28" />
+              <circle cx="300" cy="300" r="256" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1"
+                stroke-dasharray="4 14" />
               <circle cx="300" cy="32" r="3" fill="#D946EF" />
               <circle cx="568" cy="300" r="2.5" fill="#22D3EE" fill-opacity="0.85" />
             </g>
 
             <!-- Middle telemetry ring (counter-clockwise) -->
             <g class="mv-portal-ring mv-ring-mid">
-              <circle cx="300" cy="300" r="222" stroke="url(#mv-ring-grad-b)" stroke-width="2" stroke-dasharray="140 35 45 25" />
-              <circle cx="300" cy="300" r="206" stroke="#C9B6FF" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="2 10" />
-              <path d="M300 72 L300 84 M300 516 L300 528 M72 300 L84 300 M516 300 L528 300" stroke="#C9B6FF" stroke-opacity="0.55" stroke-width="1.5" />
+              <circle cx="300" cy="300" r="222" stroke="url(#mv-ring-grad-b)" stroke-width="2"
+                stroke-dasharray="140 35 45 25" />
+              <circle cx="300" cy="300" r="206" stroke="#C9B6FF" stroke-opacity="0.24" stroke-width="1"
+                stroke-dasharray="2 10" />
+              <path d="M300 72 L300 84 M300 516 L300 528 M72 300 L84 300 M516 300 L528 300" stroke="#C9B6FF"
+                stroke-opacity="0.55" stroke-width="1.5" />
             </g>
 
             <!-- Inner energy ring (steady clockwise) -->
             <g class="mv-portal-ring mv-ring-inner">
-              <circle cx="300" cy="300" r="172" stroke="#D946EF" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="55 18 16 18" />
-              <circle cx="300" cy="300" r="158" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="22 48" />
+              <circle cx="300" cy="300" r="172" stroke="#D946EF" stroke-opacity="0.55" stroke-width="1.4"
+                stroke-dasharray="55 18 16 18" />
+              <circle cx="300" cy="300" r="158" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1"
+                stroke-dasharray="22 48" />
             </g>
           </svg>
         </div>
@@ -264,7 +286,8 @@
 
       <!-- Layer 3: Distant Metropolis Silhouette (Mouse Parallax: far) -->
       <div class="mv-parallax-layer mv-city-far-layer" data-parallax="0.032">
-        <svg class="mv-city-svg mv-city-far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="mv-city-svg mv-city-far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="mv-tower-far" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#1E0C3D" stop-opacity="0.92" />
@@ -273,7 +296,9 @@
             </linearGradient>
           </defs>
           <!-- Distant skyline massing -->
-          <path d="M0 420 V250 H52 V190 H98 V265 H138 V150 H176 V95 L186 65 L196 95 V165 H232 V225 H285 V125 H336 V210 H380 V172 H430 V245 H485 V140 L515 110 V235 H565 V275 H635 V188 H685 V255 H915 V250 H965 V178 H1018 V245 H1075 V122 L1102 88 L1128 122 V215 H1175 V160 H1230 V238 H1285 V112 H1342 V198 H1388 V142 L1404 78 L1420 142 V228 H1478 V178 H1535 V248 H1600 V420 Z" fill="url(#mv-tower-far)" />
+          <path
+            d="M0 420 V250 H52 V190 H98 V265 H138 V150 H176 V95 L186 65 L196 95 V165 H232 V225 H285 V125 H336 V210 H380 V172 H430 V245 H485 V140 L515 110 V235 H565 V275 H635 V188 H685 V255 H915 V250 H965 V178 H1018 V245 H1075 V122 L1102 88 L1128 122 V215 H1175 V160 H1230 V238 H1285 V112 H1342 V198 H1388 V142 L1404 78 L1420 142 V228 H1478 V178 H1535 V248 H1600 V420 Z"
+            fill="url(#mv-tower-far)" />
           <!-- Subtle distant spires & beacons -->
           <line x1="186" y1="65" x2="186" y2="34" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" />
           <circle cx="186" cy="32" r="2" fill="#D946EF" class="mv-beacon" />
@@ -286,7 +311,8 @@
 
       <!-- Layer 4: Midground Cyberpunk Architecture + Flickering Windows (Mouse Parallax: mid) -->
       <div class="mv-parallax-layer mv-city-mid-layer" data-parallax="0.052">
-        <svg class="mv-city-svg mv-city-mid" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="mv-city-svg mv-city-mid" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="mv-tower-mid" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#17082E" />
@@ -301,9 +327,13 @@
           </defs>
 
           <!-- Left Architectural Towers -->
-          <path d="M0 440 V215 H68 V142 L95 118 H142 V240 H188 V168 H248 V282 H310 V192 L338 170 H384 V295 H455 V255 H510 V440 Z" fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
+          <path
+            d="M0 440 V215 H68 V142 L95 118 H142 V240 H188 V168 H248 V282 H310 V192 L338 170 H384 V295 H455 V255 H510 V440 Z"
+            fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
           <!-- Right Architectural Towers -->
-          <path d="M1090 440 V268 H1155 V185 L1182 162 H1232 V260 H1288 V138 H1352 V225 H1405 V116 L1436 92 H1488 V208 H1540 V172 H1600 V440 Z" fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
+          <path
+            d="M1090 440 V268 H1155 V185 L1182 162 H1232 V260 H1288 V138 H1352 V225 H1405 V116 L1436 92 H1488 V208 H1540 V172 H1600 V440 Z"
+            fill="url(#mv-tower-mid)" stroke="#873BFF" stroke-opacity="0.22" stroke-width="1" />
 
           <!-- Vertical neon architectural trims -->
           <rect x="96" y="126" width="2" height="175" fill="url(#mv-strip-violet)" />
@@ -360,7 +390,8 @@
       <!-- Layer 7: Foreground Elevated Futuristic Metro Railway & Sleek SVG Metro Train -->
       <div class="mv-metro-corridor">
         <!-- Elevated Viaduct & Neon Rail -->
-        <svg class="mv-railway-svg" viewBox="0 0 1600 180" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="mv-railway-svg" viewBox="0 0 1600 180" preserveAspectRatio="none" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="mv-viaduct-grad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#1E0E3D" />
@@ -394,8 +425,62 @@
 
         <!-- Moving Sleek Futuristic Maglev / Metro Train -->
         <div class="mv-train-track">
-          <div class="mv-train-runner">
+          <div class="mv-train-runner" id="mv-train-runner">
             <div class="mv-train-wake"></div>
+
+            <!-- Towed Futuristic Sponsor Advertisement Banner (physically coupled to Car 3 rear) -->
+            <div class="mv-sponsor-trailer" id="mv-sponsor-trailer" aria-label="MindHack 2.0 Official Metro Sponsors">
+              <div class="mv-trailer-banner">
+                <div class="mv-trailer-sheen" aria-hidden="true"></div>
+                <span class="mv-trailer-rail mv-trailer-rail-top" aria-hidden="true"></span>
+                <span class="mv-trailer-rail mv-trailer-rail-bottom" aria-hidden="true"></span>
+                <span class="mv-trailer-node mv-trailer-node-tail" aria-hidden="true"></span>
+                <span class="mv-trailer-node mv-trailer-node-lead" aria-hidden="true"></span>
+                <div class="mv-trailer-logos" id="mv-trailer-logos">
+                  <img src="red-bull.png" alt="Red Bull" class="mv-trailer-logo" loading="eager" decoding="async"
+                    draggable="false" />
+                  <img src="monster-energy.png" alt="Monster Energy" class="mv-trailer-logo" loading="eager"
+                    decoding="async" draggable="false" />
+                  <img src="marvel.png" alt="Marvel" class="mv-trailer-logo" loading="eager" decoding="async"
+                    draggable="false" />
+                  <img src="google.png" alt="Google" class="mv-trailer-logo" loading="eager" decoding="async"
+                    draggable="false" />
+                  <img src="rockstar-games.png" alt="Rockstar Games" class="mv-trailer-logo" loading="eager"
+                    decoding="async" draggable="false" />
+                </div>
+              </div>
+
+              <!-- Futuristic Metallic Coupling & Dual Tow Cables connecting to rear carriage -->
+              <svg class="mv-trailer-hitch" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <defs>
+                  <linearGradient id="mv-cable-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#A855F7" stop-opacity="0.9" />
+                    <stop offset="55%" stop-color="#C9B6FF" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.95" />
+                  </linearGradient>
+                </defs>
+                <!-- Leading metallic nose bracket on banner right edge -->
+                <path d="M0 10 H5 L8 15 V29 L5 34 H0 Z" fill="#180C32" stroke="#A855F7" stroke-opacity="0.75"
+                  stroke-width="1" />
+                <circle cx="4.5" cy="14.5" r="1.4" fill="#22D3EE" />
+                <circle cx="4.5" cy="29.5" r="1.4" fill="#22D3EE" />
+                <!-- Upper & lower taut aerodynamic tow cables converging to train rear coupler -->
+                <path d="M6 14.5 Q22 18.5 38 20.5" stroke="url(#mv-cable-grad)" stroke-width="1.35"
+                  stroke-linecap="round" />
+                <path d="M6 29.5 Q22 25.5 38 23.5" stroke="url(#mv-cable-grad)" stroke-width="1.35"
+                  stroke-linecap="round" />
+                <!-- Center energy stabilizer line -->
+                <line x1="7" y1="22" x2="38" y2="22" stroke="#D946EF" stroke-opacity="0.45" stroke-width="0.9"
+                  stroke-dasharray="3 2" />
+                <!-- Rear carriage metallic docking clamp & illuminated socket -->
+                <rect x="36" y="17.5" width="9" height="9" rx="2" fill="#1F103C" stroke="#C9B6FF" stroke-opacity="0.7"
+                  stroke-width="1" />
+                <circle cx="38.5" cy="22" r="2.2" fill="#22D3EE" />
+                <circle cx="38.5" cy="22" r="4.2" fill="#22D3EE" fill-opacity="0.22" />
+              </svg>
+            </div>
+
             <svg class="mv-train-svg" viewBox="0 0 640 54" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="mv-train-body" x1="0" y1="0" x2="1" y2="0">
@@ -413,11 +498,14 @@
               </defs>
 
               <!-- Car 3 (Rear) -->
-              <path d="M12 18 L188 18 L188 42 L6 42 C2 34 4 24 12 18 Z" fill="url(#mv-train-body)" stroke="#873BFF" stroke-opacity="0.45" stroke-width="1" />
+              <path d="M12 18 L188 18 L188 42 L6 42 C2 34 4 24 12 18 Z" fill="url(#mv-train-body)" stroke="#873BFF"
+                stroke-opacity="0.45" stroke-width="1" />
               <!-- Car 2 (Center) -->
-              <rect x="196" y="17" width="196" height="25" rx="2" fill="url(#mv-train-body)" stroke="#873BFF" stroke-opacity="0.45" stroke-width="1" />
+              <rect x="196" y="17" width="196" height="25" rx="2" fill="url(#mv-train-body)" stroke="#873BFF"
+                stroke-opacity="0.45" stroke-width="1" />
               <!-- Car 1 (Aerodynamic Nose Lead Car) -->
-              <path d="M400 17 L552 17 C586 17 616 26 636 39 C638 41 636 42 630 42 L400 42 Z" fill="url(#mv-train-body)" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.1" />
+              <path d="M400 17 L552 17 C586 17 616 26 636 39 C638 41 636 42 630 42 L400 42 Z" fill="url(#mv-train-body)"
+                stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.1" />
 
               <!-- Coupler Energy Links -->
               <rect x="188" y="26" width="8" height="10" fill="#873BFF" fill-opacity="0.65" />
@@ -458,40 +546,30 @@
     </div>
 
     <!-- Hero Focal Content: Typography + Actions -->
+    <div class="hero-mv-institution-header">
+      <a href="https://iceas.ac.in/" class="hero-mv-collab-item hero-mv-institution-logo-wrap hero-mv-collab-link"
+        target="_blank" rel="noopener noreferrer" aria-label="Impact College — Visit iceas.ac.in">
+        <img src="impact-logo.png" alt="Impact College" class="hero-mv-collab-logo hero-mv-collab-logo-impact"
+          loading="eager" decoding="async" draggable="false" />
+      </a>
+      <p class="hero-mv-institution">IMPACT GROUP OF INSTITUTIONS</p>
+      <p class="hero-mv-location">Sahakar Nagar South, Bangalore - 560092</p>
+    </div>
+
     <div class="hero-mv-content">
-      <div class="hero-mv-eyebrow">
-        <span class="hero-mv-eyebrow-line" aria-hidden="true"></span>
-        <span class="hero-mv-org">ICEAS</span>
-        <span class="hero-mv-sep" aria-hidden="true">//</span>
-        <span class="hero-mv-concept">METROVERSE &mdash; BEYOND THE GRID</span>
-        <span class="hero-mv-eyebrow-line" aria-hidden="true"></span>
+      <div class="hero-mv-center-logo-wrap" role="region" aria-label="Metroverse">
+        <div class="hero-mv-collab-item">
+          <img src="metroverse-logo.png" alt="Metroverse" class="hero-mv-collab-logo hero-mv-collab-logo-center"
+            loading="eager" decoding="async" draggable="false" />
+        </div>
       </div>
 
-      <h1 class="hero-mv-title" aria-label="ICEAS MINDHACK 2.0">
-        <span class="hero-mv-word">MINDHACK</span>
-        <span class="hero-mv-version">2.0</span>
+      <h1 class="hero-mv-title" aria-label="METROVERSE">
+        <span class="hero-mv-word">METROVERSE</span>
       </h1>
 
-      <p class="hero-mv-subtitle">
-        <span id="hero-date">19 March 2027</span>
-        <span class="hero-mv-dot" aria-hidden="true">&bull;</span>
-        <span>Hack the Future. Build the Impossible.</span>
-      </p>
-
       <div class="hero-mv-actions" role="region" aria-label="Hero Actions">
-        <!-- BUTTON 1: REGISTER NOW -->
-        <a href="register.html" class="futuristic-cta-btn cta-register" id="hero-btn-register"
-          aria-label="Register Now for MindHack 2.0">
-          <span class="cta-btn-glow" aria-hidden="true"></span>
-          <span class="cta-btn-text">REGISTER NOW</span>
-          <svg class="cta-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-
-        <!-- BUTTON 2: LEARN MORE -->
+        <!-- LEARN MORE -->
         <a href="#about" class="futuristic-cta-btn cta-learn-more" id="hero-btn-learn"
           aria-label="Learn more about MindHack 2.0">
           <span class="cta-btn-text">LEARN MORE</span>
@@ -517,7 +595,7 @@
       <div class="countdown-inner">
         <p class="countdown-label">
           <span class="countdown-label-dot" aria-hidden="true"></span>
-          <span>Event Control // Starts In</span>
+          <span>Event Starts In</span>
         </p>
         <div class="countdown-display" id="countdown-display" role="timer" aria-live="polite">
           <div class="countdown-grid">
@@ -583,7 +661,7 @@
               <path d="M4.5 19.5c0-4 3.5-7 8-7h2.5c3 0 5 2 5 4.5v2.5H4.5z" />
             </svg>
           </div>
-          <span class="event-stat-number" data-target="24369">24,369</span>
+          <span class="event-stat-number" id="stat-live-registrations" data-target="0">0</span>
           <span class="event-stat-label">Registrations</span>
         </div>
 
@@ -604,7 +682,7 @@
               <line x1="12.4" y1="17.2" x2="11.6" y2="20.4" />
             </svg>
           </div>
-          <span class="event-stat-number" data-target="5628">5,628</span>
+          <span class="event-stat-number" id="stat-live-attendees" data-target="0">0</span>
           <span class="event-stat-label">Attendees</span>
         </div>
 
@@ -625,7 +703,7 @@
               <line x1="2" y1="21" x2="22" y2="21" />
             </svg>
           </div>
-          <span class="event-stat-number" data-target="792">792</span>
+          <span class="event-stat-number" id="stat-live-colleges" data-target="0">0</span>
           <span class="event-stat-label">Colleges</span>
         </div>
 
@@ -641,26 +719,8 @@
               <line x1="20.5" y1="15" x2="22.5" y2="15" />
             </svg>
           </div>
-          <span class="event-stat-number" data-target="490">490</span>
+          <span class="event-stat-number" id="stat-live-cities" data-target="0">0</span>
           <span class="event-stat-label">Cities</span>
-        </div>
-
-        <!-- 5. Countries -->
-        <div class="event-stat-item">
-          <span class="hud-corner-accent" aria-hidden="true"></span>
-          <div class="event-stat-icon-wrap" aria-hidden="true">
-            <svg class="event-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="12" y1="3" x2="12" y2="21" />
-              <ellipse cx="12" cy="12" rx="4.8" ry="9" />
-              <path d="M4.8 7.5h14.4" />
-              <path d="M4.8 16.5h14.4" />
-            </svg>
-          </div>
-          <span class="event-stat-number" data-target="28">28</span>
-          <span class="event-stat-label">Countries</span>
         </div>
       </div>
     </div>
@@ -673,7 +733,7 @@
   <section class="section about-section" id="about" aria-labelledby="about-title">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" id="about-title">What is METROVEERSE ?</h2>
+        <h2 class="section-title" id="about-title">What is METROVERSE?</h2>
       </div>
 
       <div class="about-grid">
@@ -692,52 +752,6 @@
             working prototypes, and present their solutions to an expert jury — competing for
             recognition, prizes, and invaluable industry connections.
           </p>
-          <div class="about-cta-row">
-            <a href="guide.html#rules" class="about-action-btn" aria-label="Rules & Eligibility Guide">
-              <span class="about-action-btn-left">
-                <span class="about-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </span>
-                <span>Rules &amp; Eligibility</span>
-              </span>
-              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-
-            <a href="guide.html#how-to" class="about-action-btn" aria-label="How to Participate Guide">
-              <span class="about-action-btn-left">
-                <span class="about-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
-                </span>
-                <span>How to Participate</span>
-              </span>
-              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-
-            <a href="guide.html#faq" class="about-action-btn" aria-label="Frequently Asked Questions">
-              <span class="about-action-btn-left">
-                <span class="about-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                  </svg>
-                </span>
-                <span>FAQs</span>
-              </span>
-              <span class="about-btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
         </div>
 
         <div class="about-stats">
@@ -750,7 +764,7 @@
             <span class="stat-label">Challenge Domains</span>
           </div>
           <div class="stat-card">
-            <span class="stat-number">TBA</span>
+            <span class="stat-number">&#8377;1.5L</span>
             <span class="stat-label">Prize Pool</span>
           </div>
           <div class="stat-card">
@@ -779,7 +793,7 @@
           aria-label="MindHack Hackathon — Open full event details" style="text-decoration: none; color: inherit;">
           <div class="showcase-tilt-wrapper">
             <div class="showcase-img-container">
-              <img src="assets/hackathon.jpg" alt="MindHack Hackathon Arena" class="showcase-img" loading="lazy" />
+              <img src="hackathon.jpg" alt="MindHack Hackathon Arena" class="showcase-img" loading="lazy" />
               <div class="showcase-img-overlay" aria-hidden="true"></div>
             </div>
           </div>
@@ -798,11 +812,12 @@
         </a>
 
         <!-- 02. TECHFEST -->
-        <a href="techfest.html" class="highlight-card highlight-showcase-card" data-event="techfest"
+        <a href="techfest.html"
+          class="highlight-card highlight-showcase-card" data-event="techfest"
           aria-label="Techfest — Open full event details" style="text-decoration: none; color: inherit;">
           <div class="showcase-tilt-wrapper">
             <div class="showcase-img-container">
-              <img src="assets/techfest.jpg" alt="MindHack Techfest Arena" class="showcase-img" loading="lazy" />
+              <img src="techfest.jpg" alt="MindHack Techfest Arena" class="showcase-img" loading="lazy" />
               <div class="showcase-img-overlay" aria-hidden="true"></div>
             </div>
           </div>
@@ -898,8 +913,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-01.svg" alt="Portrait of DR. AARAV SHARMA"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-01.svg" alt="Portrait of DR. AARAV SHARMA" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">LEAD JURY · AI</span>
                     </div>
@@ -962,8 +977,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-02.svg" alt="Portrait of SARAH JENKINS"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-02.svg" alt="Portrait of SARAH JENKINS" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">CORE JURY · WEB3</span>
                     </div>
@@ -1026,8 +1041,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-03.svg" alt="Portrait of VIKRAM MALHOTRA"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-03.svg" alt="Portrait of VIKRAM MALHOTRA" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">SECURITY MENTOR</span>
                     </div>
@@ -1090,8 +1105,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-04.svg" alt="Portrait of DR. ELENA ROSTOVA"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-04.svg" alt="Portrait of DR. ELENA ROSTOVA" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">MEDTECH MENTOR</span>
                     </div>
@@ -1154,8 +1169,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-05.svg" alt="Portrait of ROHAN DESHMUKH"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-05.svg" alt="Portrait of ROHAN DESHMUKH" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">FINTECH JURY</span>
                     </div>
@@ -1218,8 +1233,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-06.svg" alt="Portrait of PRIYA SUNDARAM"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-06.svg" alt="Portrait of PRIYA SUNDARAM" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">ROBOTICS MENTOR</span>
                     </div>
@@ -1282,7 +1297,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-07.svg" alt="Portrait of MARCUS CHEN" class="page-mentor-photo"
+                        <img src="mentor-07.svg" alt="Portrait of MARCUS CHEN" class="page-mentor-photo"
                           loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">INVESTOR PANEL</span>
@@ -1346,7 +1361,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-08.svg" alt="Portrait of NEHA KAPOOR" class="page-mentor-photo"
+                        <img src="mentor-08.svg" alt="Portrait of NEHA KAPOOR" class="page-mentor-photo"
                           loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">CLOUD ADVISOR</span>
@@ -1410,8 +1425,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-09.svg" alt="Portrait of DAVID K. VANCE"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-09.svg" alt="Portrait of DAVID K. VANCE" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">QUANTUM JURY</span>
                     </div>
@@ -1474,7 +1489,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-10.svg" alt="Portrait of ANANYA ROY" class="page-mentor-photo"
+                        <img src="mentor-10.svg" alt="Portrait of ANANYA ROY" class="page-mentor-photo"
                           loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">DESIGN JURY</span>
@@ -1538,8 +1553,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-11.svg" alt="Portrait of ZAID AL-MANSOOR"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-11.svg" alt="Portrait of ZAID AL-MANSOOR" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">ZK MENTOR</span>
                     </div>
@@ -1602,8 +1617,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-12.svg" alt="Portrait of TARA SEN" class="page-mentor-photo"
-                          loading="lazy" />
+                        <img src="mentor-12.svg" alt="Portrait of TARA SEN" class="page-mentor-photo" loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">AI ADVISOR</span>
                     </div>
@@ -1666,7 +1680,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-13.svg" alt="Portrait of KABIR OBEROI" class="page-mentor-photo"
+                        <img src="mentor-13.svg" alt="Portrait of KABIR OBEROI" class="page-mentor-photo"
                           loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">OSS MENTOR</span>
@@ -1730,8 +1744,8 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-14.svg" alt="Portrait of DR. MEERA NAMBIAR"
-                          class="page-mentor-photo" loading="lazy" />
+                        <img src="mentor-14.svg" alt="Portrait of DR. MEERA NAMBIAR" class="page-mentor-photo"
+                          loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">CLINICAL JURY</span>
                     </div>
@@ -1794,7 +1808,7 @@
 
                     <div class="page-mentor-portrait-wrap">
                       <div class="page-mentor-portrait-frame">
-                        <img src="assets/mentors/mentor-15.svg" alt="Portrait of ALEX RIVERA" class="page-mentor-photo"
+                        <img src="mentor-15.svg" alt="Portrait of ALEX RIVERA" class="page-mentor-photo"
                           loading="lazy" />
                       </div>
                       <span class="page-portrait-caption">SPATIAL JURY</span>
@@ -1971,7 +1985,6 @@
             <ul role="list">
               <li><a href="#about">About</a></li>
               <li><a href="#highlights">Highlights</a></li>
-              <li><a href="domains.html">Hackathon Domains</a></li>
               <li><a href="hackathon.html#timeline">Event Timeline</a></li>
               <li><a href="#mentors">Mentors</a></li>
             </ul>
@@ -1980,8 +1993,6 @@
             <h4 class="footer-col-title">Participate</h4>
             <ul role="list">
               <li><a href="prizes.html">Prizes</a></li>
-              <li><a href="guide.html#how-to">How to Join</a></li>
-              <li><a href="guide.html#rules">Rules</a></li>
               <li><a href="register.html">Register</a></li>
             </ul>
           </div>
@@ -1989,7 +2000,6 @@
             <h4 class="footer-col-title">More</h4>
             <ul role="list">
               <li><a href="sponsors.html">Sponsors</a></li>
-              <li><a href="guide.html#faq">FAQ</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
@@ -2043,9 +2053,15 @@
     </div>
   </div>
 
-  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="lenis.min.js"></script>
   <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="metroverse-bg.js"></script>
+  <script src="side-rays.js"></script>
   <script src="script.js"></script>
 </body>
+
+</html>
 
 </html>
